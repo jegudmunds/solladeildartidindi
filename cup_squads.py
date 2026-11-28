@@ -11,7 +11,7 @@ def build_cup_squads(root):
         clubs[team] = [{key: player[key] for key in ('name', 'position', 'points')}
                        for player in ranked[:5]]
         if len(clubs[team]) != 5:
-            raise ValueError(f'{team} needs five players for Sollabikarinn')
+            raise ValueError(f'{team} needs five players for Söllabikarinn')
     data = json.dumps({'date': snapshot['date'], 'clubs': clubs}, ensure_ascii=False, indent=2)
     (root / 'bikar' / 'squads.js').write_text('export const snapshot = ' + data + ';\n')
 
