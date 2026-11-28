@@ -22,9 +22,9 @@
     const {managers, positions: stats} = data[season.value];
     const ranked = [...managers].sort((a,b) => b[sort.value] - a[sort.value] || b.surplus - a.surplus);
     const count = k => managers.reduce((n, team) => n + team[k], 0);
-    const note = season.value === 'all' ? 'Sex lokin tímabil.' : season.value === '2026' ? 'Bráðabirgðastaða 28. nóvember 2026.' : 'Lokastaða tímabilsins.';
-    document.getElementById('analysis-note').textContent = note + ' Þekkt stig fyrir ' + count('n') + ' af ' + count('picks') + ' völdum leikmönnum.';
-    table('manager-results',['Lið','Meðalfrávik á val','Meðalstig leikmanns','Meðal 24 efstu','Dröft yfir meðaltali','Val með þekkt stig'],
+    const note = season.value === 'all' ? 'Sex tímabil eru tekin saman.' : season.value === '2026' ? 'Bráðabirgðastaða 28. nóvember 2026.' : 'Lokastaða tímabilsins.';
+    document.getElementById('analysis-note').textContent = note + ' Fjöldi leikmanna sem fundust í stigaskránni: ' + count('n').toLocaleString('is-IS') + ' af ' + count('picks').toLocaleString('is-IS') + '.';
+    table('manager-results',['Lið','Meðalfrávik á val','Meðalstig á leikmann','Í hópi 24 stigahæstu','Dröft yfir meðaltali','Val með þekkt stig'],
       ranked.map(t => [fantasyTeamLabel(t.team),signed(t.surplus),fmt.format(t.points),t.stars,t.positive+' af '+t.seasons,t.n+' af '+t.picks]));
     const bars = document.getElementById('position-results');
     bars.replaceChildren();
@@ -35,7 +35,7 @@
       const label = document.createElement('b');
       label.textContent = positions[p.pos]; row.append(label);
       const pair = document.createElement('div');
-      for (const [key, caption] of [['early','valdir snemma'],['elite','meðal stigahæstu']]) {
+      for (const [key, caption] of [['early','valdir í fyrstu tveimur umferðum'],['elite','í hópi stigahæstu leikmanna']]) {
         const line = document.createElement('div');
         const bar = document.createElement('i');
         bar.className = key; bar.style.width = (p[key] / max * 85) + '%';
@@ -50,5 +50,5 @@
   fetch('/nylidaval/draftmat.json').then(r => {if (!r.ok) throw Error(); return r.json()}).then(data => {
     for (const el of [season,sort]) el.addEventListener('change', () => render(data));
     render(data);
-  }).catch(() => {document.getElementById('analysis-note').textContent = 'Ekki tókst að sækja draftgreininguna.'});
+  }).catch(() => {document.getElementById('analysis-note').textContent = 'Ekki tókst að sækja tölur um árangur í draftinu.'});
 })();

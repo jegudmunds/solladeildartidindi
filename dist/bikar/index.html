@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111f31">
   <title>Söllabikarinn · Sölladeildartíðindi</title>
-  <meta name="description" content="Veldu úr tíu liðum Sölladeildarinnar og spilaðu með fimm stigahæstu leikmönnum hvers liðs.">
+  <meta name="description" content="Veldu eitt af tíu liðum Sölladeildarinnar og tefldu fram fimm stigahæstu leikmönnum þess.">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="game.css">
   <script src="/myndir/team.js"></script>
@@ -24,7 +24,7 @@
         <div class="score-side away"><strong id="score-away">0</strong><b id="away-code">VIL</b><i id="color-away"></i></div>
       </div>
       <div class="field-frame">
-        <canvas id="field" width="640" height="360" tabindex="0" aria-label="Spila fótbolta. Örvatakkar stýra, A sendir, S skýtur. Þú sækir til hægri.">Vafrinn þarf að styðja Canvas til að keyra leikinn.</canvas>
+        <canvas id="field" width="640" height="360" tabindex="0" aria-label="Þú sækir til hægri. Stýrðu með örvatökkunum, sendu með A og skjóttu með S.">Til að spila leikinn þarftu vafra sem styður Canvas.</canvas>
         <div id="overlay" class="overlay" hidden><div class="overlay-card"><h2 id="overlay-title"></h2><p id="overlay-note"></p><button type="button" id="overlay-action" hidden></button></div></div>
       </div>
       <div class="game-tools">
@@ -38,7 +38,7 @@
         </div>
         <div class="touch-actions"><div><button type="button" id="touch-a">A</button><small id="touch-a-label">Senda</small></div><div><button type="button" id="touch-s">S</button><small id="touch-s-label">Skjóta</small></div></div>
       </div>
-      <div class="legend-controls"><span><kbd>↑↓←→</kbd> Hreyfa</span><span><kbd>A</kbd> Senda / skipta um mann</span><span><kbd>S</kbd> Skjóta / tækla</span><span>Haltu <kbd>S</kbd> inni fyrir sérskot.</span></div>
+      <div class="legend-controls"><span><kbd>↑↓←→</kbd> Stýra leikmanni</span><span><kbd>A</kbd> Senda / skipta um mann</span><span><kbd>S</kbd> Skjóta / tækla</span><span>Haltu <kbd>S</kbd> inni og slepptu takkanum til að hleypa af sérskoti.</span></div>
     </section>
     <section class="locker" aria-label="Uppstilling">
       <fieldset id="options">
@@ -51,16 +51,16 @@
           <span class="versus" aria-hidden="true">VS</span>
           <div class="duel-side visitor" id="away-card"></div>
         </div>
-        <div class="pick-heading"><h3 id="pick-title" aria-live="polite">Veldu þitt lið</h3>
+        <div class="pick-heading"><h3 id="pick-title" aria-live="polite">Veldu liðið þitt</h3>
           <button type="button" id="draw"><span aria-hidden="true">⚄</span> <span id="draw-label">Draga mótherja</span></button></div>
         <div class="club-grid" id="club-grid" role="group" aria-labelledby="pick-title"></div>
       </fieldset>
       <div class="launch-row"><p id="squad-note"></p><button type="button" class="kickoff" id="start">Hefja leik</button></div>
       <button type="button" class="secondary" id="new-game" hidden>Velja lið aftur</button>
       <p class="match-rules" id="rules">Leikið er í 90 sekúndur.</p>
-      <details><summary>Stjórntæki og stöður</summary><p>Ef enginn markvörður er í hópi fimm stigahæstu leikmanna fer sá fimmti í mark.</p><p>Gula merkið fylgir leikmanninum sem þú stýrir. Miðaðu sendingu með örvatökkunum. Í vörn skiptir A um mann og S reynir tæklingu. Á síma geturðu rennt þumlinum um stýripúðann.</p></details>
+      <details><summary>Stýring og leikstöður</summary><p>Sé enginn markvörður meðal fimm stigahæstu leikmannanna fer sá fimmti í markið.</p><p>Gula merkið fylgir leikmanninum sem þú stýrir. Veldu stefnu sendingarinnar með örvatökkunum. Í vörn skiptirðu um mann með A og tæklar með S. Í síma geturðu rennt þumlinum eftir stýripúðanum.</p></details>
     </section>
   </div>
-  <noscript>Kveiktu á JavaScript til að spila Söllabikarinn.</noscript>
+  <noscript>Virkjaðu JavaScript til að spila í Söllabikarnum.</noscript>
 </main>
 <script src="/myndir/team-paths.js"></script><script src="/myndir/team-links.js"></script></body></html>

@@ -60,7 +60,7 @@ fetch('/nylidaval/gogn.json').then(r => {
                            r.finish ?? '—',r.surplus == null ? '—' : draftDifference.format(r.surplus)]) row.insertCell().textContent = value;
       return row;
     }));
-    field('count').textContent = 'Fjöldi leikmanna í leitinni: ' + picks.length;
+    field('count').textContent = 'Leikmenn sem fundust: ' + picks.length;
   }
   for (const control of [seasonSelector,field('team'),field('query')]) {
     if (control) control.addEventListener('input',render);

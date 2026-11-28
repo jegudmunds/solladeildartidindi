@@ -68,8 +68,8 @@ export class ClubSelector {
       this.edit('away');
       this.onChange(false);
     });
-    const date = squadDate.split('-').reverse().join('.');
-    byId('squad-note').textContent = 'Fimm stigahæstu leikmenn hvers liðs byrja. Fantrax-stig miðast við '+date+'.';
+    const date = new Intl.DateTimeFormat('is-IS', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'}).format(new Date(squadDate));
+    byId('squad-note').textContent = 'Fimm stigahæstu leikmenn hvers liðs mynda byrjunarliðið. Stigin miðast við stöðuna á Fantrax '+date+'.';
   }
 
   edit(side) {
@@ -91,7 +91,7 @@ export class ClubSelector {
       button.setAttribute('aria-pressed', String(picked));
       button.setAttribute('aria-label',sideNames[side]+' · '+team.name);
       card.querySelector('.club-portrait').src = clubArt(team.name);
-      card.querySelector('.slot-label').textContent = locked ? 'Dreginn mótherji' : sideNames[side];
+      card.querySelector('.slot-label').textContent = locked ? 'Mótherji í bikarnum' : sideNames[side];
       card.querySelector('.club-name').textContent = team.name;
       card.querySelector('.shot span').textContent = team.shotName;
       const list = card.querySelector('ol');
@@ -110,7 +110,7 @@ export class ClubSelector {
         return row;
       }));
     }
-    byId('pick-title').textContent = this.side === 'home' ? 'Veldu þitt lið' : 'Veldu mótherja';
+    byId('pick-title').textContent = this.side === 'home' ? 'Veldu liðið þitt' : 'Veldu mótherja';
     byId('draw-label').textContent = cup ? 'Draga aftur' : 'Draga mótherja';
     for (const [index, tile] of this.tiles.entries()) {
       const team = teams[index];

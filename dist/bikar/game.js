@@ -47,7 +47,7 @@ function prepare(redrawDraw) {
   cup=mode()==='cup';
   if(cup && redrawDraw)chooseCupOpponents();
   picker.render(cup);
-  el('rules').textContent=cup?'Vinna þarf þrjá leiki til að lyfta bikarnum. Gullmark ræður úrslitum ef jafnt er eftir 90 sekúndur.':'Leikið er í 90 sekúndur.';
+  el('rules').textContent=cup?'Vinna þarf þrjá leiki til að lyfta bikarnum. Sé staðan jöfn eftir 90 sekúndur vinnur það lið sem skorar næsta mark.':'Leikið er í 90 sekúndur.';
   game=new Match(picker.home,picker.away,onEvent);
   board();drawStadium(field,game,0);
 }
@@ -73,7 +73,7 @@ function start() {
   el('pause').disabled=false;el('pause').textContent='Hlé';
   document.querySelector('.touch-controls').hidden=false;
   lastTime=0;accumulator=0;audio.start();game.start(cup);
-  call('Þú sækir til hægri. Taktu miðjuna!',2.6);
+  call('Þú átt upphafsspyrnuna og sækir til hægri!',2.6);
   field.focus({preventScroll:true});
   if(window.matchMedia('(max-width:800px), (max-height:550px)').matches)
     el('arena-top').scrollIntoView({block:'start'});
@@ -117,9 +117,9 @@ function onEvent(type,side) {
     call(title,99);board();clearInput();el('pause').disabled=true;el('new-game').hidden=false;
     return;
   }
-  if(type==='goal'){audio.effect('goal');board();goalMessage();call(game.teams[side].name+' skorar!',1.5);return;}
-  if(type==='kickoff'){message('');call('Miðja.',1);return;}
-  if(type==='extra'){audio.effect('whistle');call('Gullmark! Næsta mark ræður úrslitum.',3);board();return;}
+  if(type==='goal'){audio.effect('goal');board();goalMessage();call(side===0?'Þú skorar!':'Mótherjinn skorar!',1.5);return;}
+  if(type==='kickoff'){message('');call('Leikur hafinn að nýju.',1);return;}
+  if(type==='extra'){audio.effect('whistle');call('Framlenging! Næsta mark ræður úrslitum.',3);board();return;}
   if(type==='steal')return;
   audio.effect(type);
   if(type==='power'){
@@ -141,7 +141,7 @@ function fieldStatus(){
   if(game.charge && game.now-game.charge.at>=.36){
     call(game.teams[0].shotName+'! Slepptu S til að skjóta.',.18);
   }else if(game.now>callUntil){
-    call(attack?game.players[game.active].name+' með boltann.':game.ball.owner===null?'Laus bolti!':'Í vörn · A skiptir um mann.',.3);
+    call(attack?game.players[game.active].name+' er með boltann.':game.ball.owner===null?'Laus bolti!':'Í vörn. Ýttu á A til að skipta um mann.',.3);
   }
 }
 let prevClock;

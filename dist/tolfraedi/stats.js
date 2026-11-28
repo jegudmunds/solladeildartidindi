@@ -23,11 +23,11 @@ function renderPlayers(players,end,owners){
   el('leaders').innerHTML=[2,4].map(n=>{
     const list=lists.get(n);
     const jumps=list.filter(r=>r.rank<=100 && r.delta>0).sort((a,b)=>b.delta-a.delta || a.rank-b.rank);
-    return '<div class="card"><h3>Síðustu '+n+' umferðir</h3><h4>Stigahæstir</h4>'+topList(list.slice(0,5),r=>fmt.format(r.points)+' stig')+'<h4>Flest sæti upp listann</h4>'+topList(jumps.slice(0,3),r=>movement(r.delta))+'</div>';
+    return '<div class="card"><h3>Síðustu '+n+' umferðir</h3><h4>Stigahæstir</h4>'+topList(list.slice(0,5),r=>fmt.format(r.points)+' stig')+'<h4>Mest á uppleið</h4>'+topList(jumps.slice(0,3),r=>movement(r.delta))+'</div>';
   }).join('');
   function select(n){
     const data=lists.get(n).filter(r=>r.rank<=100);
-    el('period').textContent='Umferðir '+(end-n+1)+'–'+end+' · Samanburður við umferðir '+(end-n)+'–'+(end-1)+'. Allir sem deila 100. sæti komast á listann.';
+    el('period').textContent='Listinn nær yfir '+(end-n+1)+'.–'+end+'. umferð. Til samanburðar er miðað við '+(end-n)+'.–'+(end-1)+'. umferð. Allir sem deila 100. sæti komast á listann.';
     el('rankings').innerHTML='<table><thead><tr><th>Sæti</th><th>Leikmaður</th><th>Leikstaða og enskt félag</th><th>Sölladeildarlið</th><th>Stig</th><th>Breyting</th></tr></thead><tbody>'+data.map(r=>'<tr><td>'+r.rank+'</td><th scope="row">'+playerLabel(r.name, r.info.split(' - ').pop()).outerHTML+'</th><td>'+esc(r.info)+'</td><td>'+(owners[r.name] ? fantasyTeamLabel(owners[r.name]).outerHTML : 'Á lausu')+'</td><td>'+fmt.format(r.points)+'</td><td class="'+(r.delta>0?'rise':'fall')+'">'+movement(r.delta)+'</td></tr>').join('')+'</tbody></table>';
     for(const b of el('controls').children)b.setAttribute('aria-pressed',String(+b.value===n));
   }
@@ -53,7 +53,7 @@ function renderTeams(weeks, players, owners){
     weeks.forEach((_,i)=>{chart+='<text x="'+x(i)+'" y="246" text-anchor="middle">'+(i+1)+'</text>';});
     chart+='<polyline fill="none" stroke="#433f42" stroke-dasharray="8 6" stroke-width="3" points="'+points(mean)+'"/><polyline fill="none" stroke="var(--blue-dark)" stroke-width="4" points="'+points(values)+'"/>';
     values.forEach((v,i)=>chart+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="5" fill="var(--blue)" stroke="#123142" stroke-width="2"><title>'+esc(name)+' · '+(i+1)+'. umferð · '+fmt.format(v)+' stig</title></circle>');
-    el('plot').innerHTML='<svg viewBox="0 0 '+width+' 270" role="img" aria-label="'+esc(name)+', stig eftir umferðum og meðaltal deildarinnar"><g font-family="Source Sans 3, sans-serif" font-size="15">'+chart+'<text x="39" y="18">Stig</text><text x="'+right+'" y="266" text-anchor="end">Umferð</text></g></svg>';
+    el('plot').innerHTML='<svg viewBox="0 0 '+width+' 270" role="img" aria-label="'+esc(name)+' · stig liðsins og meðalstig deildarinnar í hverri umferð"><g font-family="Source Sans 3, sans-serif" font-size="15">'+chart+'<text x="39" y="18">Stig</text><text x="'+right+'" y="266" text-anchor="end">Umferð</text></g></svg>';
   }
   function selectTeam(name) {
     current=name;
@@ -67,7 +67,7 @@ function renderTeams(weeks, players, owners){
     el('selected-pitch').replaceChildren(...(template ? [template.content.cloneNode(true)] : []));
     const scores = weeks.map(w => w[name]);
     const best = Math.max(...scores);
-    const metrics = [['Síðasta umferð', scores.at(-1)], ['Meðaltal', sum(scores)/scores.length], ['Hæsta skor', best]];
+    const metrics = [['Síðasta umferð', scores.at(-1)], ['Meðalstig í umferð', sum(scores)/scores.length], ['Flest stig í umferð', best]];
     el('team-summary').innerHTML = metrics.map(([title,value]) => '<div><dt>'+title+'</dt><dd>'+fmt.format(value)+'</dd></div>').join('');
     const rows = players.filter(([player]) => owners[player]===name).map(([player,info]) => {
       const row=document.createElement('tr');
@@ -93,5 +93,5 @@ function renderTeams(weeks, players, owners){
 }
 fetch('gogn.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(d=>{
   renderTeams(d.teams,d.players,d.owners);renderPlayers(d.players,d.teams.length,d.owners);
-  el('status').textContent='2026–27 · Að lokinni '+d.teams.length+'. umferð · '+d.players.length+' leikmenn';
+  el('status').textContent='2026–27 · Að lokinni '+d.teams.length+'. umferð · '+d.players.length+(d.players.length%10===1 && d.players.length%100!==11 ? ' leikmaður' : ' leikmenn');
 }).catch(()=>{el('status').textContent='Ekki tókst að sækja tölurnar. Prófaðu að endurhlaða síðuna.';});

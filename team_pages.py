@@ -43,7 +43,7 @@ def build_team_pages(root, shell):
     aliases = dict(paths)
     for r in history:
         assert aliases.setdefault(r['team'],paths[r['manager']]) == paths[r['manager']]
-    for alias, name in {'Tevatninu':'Tevatnið','Tevatnsins':'Tevatnið','Heklu':'Hekla','Hjalteyri':'Hjalteyri FC','Beranda':'Berandi','Folarnir':'Folar Jóns','Fótakurlarinum':'Fótakurlarinn'}.items():
+    for alias, name in {'Tevatninu':'Tevatnið','Tevatnsins':'Tevatnið','Heklu':'Hekla','Hjalteyri':'Hjalteyri FC','Beranda':'Berandi','Folarnir':'Folar Jóns','Fótakurlaranum':'Fótakurlarinn'}.items():
         aliases[alias] = paths[name]
     (root/'myndir/team-paths.js').write_text('const fantasyTeamPaths = '+json.dumps(aliases,ensure_ascii=False,indent=2)+';\n')
 
@@ -81,7 +81,7 @@ def build_team_pages(root, shell):
             if r['team']==n:
                 picks[r['year']].append(r)
         if picks:
-            content += '<h2>Draft eftir tímabilum</h2>'
+            content += '<h2>Leikmenn valdir í draftinu</h2>'
         for year in sorted(picks,reverse=True):
-            content += f'<details><summary>{year}–{str(year+1)[-2:]}</summary>'+table(['Röð í draftinu','Leikmaður','Staða'],[(r['pick'],player(r['player'],r['club']),escape(r['pos'])) for r in sorted(picks[year],key=lambda r:r['pick'])])+'</details>'
+            content += f'<details><summary>{year}–{str(year+1)[-2:]}</summary>'+table(['Röð í draftinu','Leikmaður','Leikstaða'],[(r['pick'],player(r['player'],r['club']),escape(r['pos'])) for r in sorted(picks[year],key=lambda r:r['pick'])])+'</details>'
         write(paths[n],n,content)

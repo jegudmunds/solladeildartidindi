@@ -33,5 +33,5 @@ const fantasyTeamPaths = {
   "Hjalteyri": "/lid/hjalteyri-fc/",
   "Beranda": "/lid/berandi/",
   "Folarnir": "/lid/folar-jons/",
-  "Fótakurlarinum": "/lid/fotakurlarinn/"
+  "Fótakurlaranum": "/lid/fotakurlarinn/"
 };

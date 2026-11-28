@@ -36,7 +36,7 @@ def render_pitch(snapshot, team):
             f'<small>{snapshot["week"]}. umferð · <time datetime="{day}">{day:%d.%m.%Y}</time></small></figcaption>'
             f'<div class="formation-field">{rows}</div><div class="formation-dugout">'
             f'<p>Varamannabekkur</p><ul class="bench-row" aria-label="Varamenn">{bench}</ul></div>'
-            '<p class="formation-note">Tölurnar sýna Fantrax-stig leikmanna á tímabilinu.</p></figure>')
+            '<p class="formation-note">Við hvert nafn stendur hve mörg Fantrax-stig leikmaðurinn hefur fengið það sem af er tímabilinu.</p></figure>')
 
 
 def render_lineup(snapshot, team, player, table):
@@ -45,13 +45,13 @@ def render_lineup(snapshot, team, player, table):
               '<p class="source"><a href="https://www.fantrax.com/fantasy/league/8qomzc1pmr4opt2u/team/roster">Liðsuppstilling á Fantrax</a></p>']
     ranked = sorted(squad,key=lambda p:(-p['points'],p['name']))
     eligible = [p for p in ranked if p['games']>0]
-    blocks.append('<h2>Frammistaða leikmanna</h2><p>Hér sjást þeir leikmenn liðsins sem hafa fengið flest og fæst Fantrax-stig á tímabilinu. Aðeins þeir sem hafa komið við sögu í að minnsta kosti einum leik koma til greina. Leikmenn með jafnmörg stig deila sæti.</p><div class="performers">')
-    for title, group in [('Stigahæstir (MVP)',eligible),('Stigalægstir',eligible[::-1])]:
+    blocks.append('<h2>Frammistaða leikmanna</h2><p>Á hvorum lista eru þrír leikmenn. Ef tveir eða fleiri deila þriðja sætinu komast þeir allir á listann. Aðeins leikmenn sem hafa leikið að minnsta kosti einn leik á tímabilinu koma til greina.</p><div class="performers">')
+    for title, group in [('Flest Fantrax-stig',eligible),('Fæst Fantrax-stig',eligible[::-1])]:
         cutoff = group[min(2,len(group)-1)]['points'] if group else None
         items = [p for i,p in enumerate(group) if i<3 or p['points']==cutoff]
         blocks.append('<section><h3>'+title+'</h3><ul>'+''.join('<li>'+player(p['name'],p['club'])+f'<b>{number(p["points"])} stig</b></li>' for p in items)+'</ul></section>')
     blocks.append('</div><h2>Tölfræði leikmanna</h2>')
-    blocks.append(table(['Leikmaður','Staða','Hlutverk','Leikir','Stig','Stig í leik'],[
-        (player(p['name'],p['club']),p['position'],'Varamaður' if p['bench'] else 'Byrjunarlið',p['games'],
+    blocks.append(table(['Leikmaður','Leikstaða','Hlutverk','Leikir','Stig','Stig í leik'],[
+        (player(p['name'],p['club']),p['position'],'Á bekknum' if p['bench'] else 'Í byrjunarliði',p['games'],
          number(p['points']),number(p['points']/p['games']) if p['games'] else '—') for p in ranked]))
     return ''.join(blocks)

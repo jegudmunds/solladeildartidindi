@@ -1,36 +1,38 @@
 // Definitions follow the scoring rules of the table containing the header.
 (() => {
   const league = 'Þrjú stig fyrir sigur, eitt fyrir jafntefli og ekkert fyrir tap. Deildarstig = 3 × sigrar + jafntefli.';
-  const allPlay = 'Í hverri umferð eru fantasíustig liðsins borin saman við stig allra hinna liðanna. Allramótsstig umferðarinnar = (3 × sigrar + jafntefli) / fjöldi mótherja. Stig umferðanna eru síðan lögð saman.';
+  const allPlay = 'Í hverri umferð eru fantasíustig liðsins borin saman við stig allra hinna liðanna. Allramótsstig umferðarinnar = (3 × sigrar + jafntefli) / fjöldi mótherja. Allramótsstig tímabilsins eru summa stiganna úr hverri umferð.';
   const seasonPoints = 'Samanlögð Fantrax-stig leikmannsins á tímabilinu samkvæmt stigakerfi Sölladeildarinnar.';
-  const surplus = 'Fantrax-stig leikmannsins á tímabilinu að frádregnu meðaltali leikmanna með þekkt stig sem voru valdir í sömu draftumferð sama ár.';
-  const meanSurplus = 'Fyrir hvert val drögum við meðalstig sömu draftumferðar sama ár frá stigum leikmannsins. Síðan tökum við meðaltal frávikanna fyrir öll val liðsins með þekkt stig.';
+  const surplus = 'Frá stigum leikmannsins á tímabilinu drögum við meðalstig þeirra sem voru valdir í sömu draftumferð það ár. Aðeins leikmenn með skráð stig telja með í meðaltalinu.';
+  const meanSurplus = 'Við berum stig hvers leikmanns sem liðið valdi saman við meðalstig þeirra sem voru valdir í sömu umferð það ár. Talan sýnir meðalfrávikið hjá þeim leikmönnum liðsins sem eiga skráð stig.';
   const meanings = {
     'Lið':'Heiti liðsins í Sölladeildinni.',
     'Deildarstig':league, 'Allramótsstig':allPlay + ' Strik merkir að umferðargögn vantar.',
-    'Skoruð stig':'Fantrax-stig byrjunarliðsins eftir sjálfvirkar innáskiptingar, lögð saman yfir allar skráðar umferðir á völdu tímabili.',
-    'Mótstig':'Í hverri skráðri umferð eru tekin Fantrax-stig liðsins sem var mótherji samkvæmt leikjadagskrá. Mótstig eru summa þeirra.',
+    'Skoruð stig':'Samanlögð Fantrax-stig liðsins í skráðum leikjum. Miðað er við lokastigin eftir sjálfvirkar innáskiptingar.',
+    'Mótstig':'Samanlögð Fantrax-stig sem mótherjarnir skoruðu gegn liðinu í þeim leikjum sem taldir eru með.',
     'Deildarstig í leik':'Deildarstig deilt með fjölda skráðra leikja.',
     'Skoruð stig í leik':'Skoruð Fantrax-stig liðsins deilt með fjölda skráðra leikja.',
-    'Mótstig í leik':'Samanlögð Fantrax-stig mótherjanna gegn liðinu deilt með fjölda skráðra leikja.',
+    'Mótstig í leik':'Mótstig deilt með fjölda skráðra leikja.',
     'Sigurhlutfall (%)':'100 × (sigrar + 0,5 × jafntefli) / fjöldi leikja.',
     'Sæti í deild':'Sæti liðsins í deildartöflunni miðað við úrslit leikjanna sem það lék.',
-    'Munur':'Deildarstig mínus allramótsstig. Jákvæð tala merkir að liðið fékk fleiri stig úr leikjadagskrá sinni en að meðaltali gegn öllum mótherjum.',
+    'Munur':'Deildarstig mínus allramótsstig. Jákvæð tala merkir að liðið fékk fleiri stig í deildinni en það hefði fengið að meðaltali gegn öllum mögulegum mótherjum.',
     'Stig í leik':'Fantrax-stig leikmannsins á tímabilinu deilt með fjölda leikja sem hann tók þátt í.',
-    'Breyting':'Fyrra sæti mínus núverandi sæti. Báðir listar ná yfir jafnmargar umferðir en sá fyrri endar einni umferð fyrr.',
+    'Breyting':'Fyrra sæti mínus núverandi sæti. Báðir listar ná yfir jafnmargar umferðir. Sá fyrri miðast við stöðuna einni umferð fyrr.',
     'Fantrax-stig':seasonPoints, 'Stig 2022–23':seasonPoints,
-    'Umfram umferð':surplus, 'Frávik frá meðaltali':surplus,
+    'Frávik frá meðaltali':surplus,
     'Meðalfrávik á val':meanSurplus, 'Umfram meðaltal á hvert val':meanSurplus,
     'Bestu kaup liðsins':'Sá leikmaður liðsins sem skoraði flest stig umfram meðaltal sinnar draftumferðar.',
     'Sæti eftir stigum':'Sæti meðal allra leikmanna í stigaskrá Fantrax fyrir tímabilið. Leikmenn með jafnmörg stig deila sæti.',
-    'Meðalstig leikmanns':'Samanlögð tímabilsstig valinna leikmanna með þekkt stig deilt með fjölda þeirra.',
-    'Meðal 24 efstu':'Fjöldi vala þar sem leikmaðurinn var í 24. sæti eða ofar eftir Fantrax-stigum þess tímabils.',
-    'Dröft yfir meðaltali':'Fjöldi tímabila þar sem meðalfrávik liðsins á val var jákvætt, af þeim tímabilum sem hafa þekkt stig.',
-    'Val með þekkt stig':'Fjöldi vala sem fundust í stigaskrá Fantrax af heildarfjölda vala liðsins.',
-    'Fengin stig':'Fantrax-stig fyrir mörk og stoðsendingar. Varnarmenn fá 10 stig fyrir mark og 8 fyrir stoðsendingu. Miðjumenn og framherjar fá 9 og 6.',
+    'Meðalstig á leikmann':'Samanlögð tímabilsstig valinna leikmanna með þekkt stig deilt með fjölda þeirra.',
+    'Í hópi 24 stigahæstu':'Fjöldi leikmanna sem liðið valdi og náðu 24. sæti eða ofar á stigalista Fantrax á viðkomandi tímabili.',
+    'Dröft yfir meðaltali':'Fyrri talan sýnir á hve mörgum tímabilum meðalfrávik liðsins á val var jákvætt. Sú síðari sýnir hve mörg tímabil liggja að baki samanburðinum.',
+    'Val með þekkt stig':'Fyrri talan sýnir hve margir leikmenn sem liðið valdi fundust í stigaskrá Fantrax. Sú síðari sýnir hve marga liðið valdi alls.',
+    'Fengin stig':'Fantrax-stig fyrir mörk og stoðsendingar. Varnarmenn fá 10 stig fyrir mark og 8 fyrir stoðsendingu. Miðjumenn og framherjar fá 9 stig fyrir mark og 6 fyrir stoðsendingu.',
     'Vænt stig':'Varnarmenn: 10 × xG + 8 × xA. Miðjumenn og framherjar: 9 × xG + 6 × xA.',
-    'Frávik':'Fengin stig fyrir mörk og stoðsendingar að frádregnum væntum stigum fyrir sömu þætti.',
-    'Áætlað frávik í stigum fyrir vörslur':'Mörk varin umfram væntingar margfölduð með tveimur, þar sem hver varsla gefur tvö Fantrax-stig.'
+    'Frávik':'Við drögum vænt stig fyrir mörk og stoðsendingar frá þeim stigum sem leikmaðurinn fékk fyrir hvort tveggja.',
+    'Mörk fengin á sig':'Fjöldi marka sem markvörðurinn fékk á sig.',
+    'Mörkum afstýrt umfram væntingar':'Væntur fjöldi marka samkvæmt mati Opta á skotum á mark, að frádregnum mörkum sem markvörðurinn fékk á sig.',
+    'Áætlað frávik í stigum fyrir vörslur':'Hver varsla gefur tvö Fantrax-stig. Við margföldum því fjölda marka sem markvörðurinn afstýrði umfram væntingar með tveimur.'
   };
 
   function definition(label, table, headings) {
@@ -41,10 +43,10 @@
     }
     if (label === 'S–J–T') return headings.includes('Sæti í deild')
       ? 'Sigrar, jafntefli og töp þegar stig liðsins eru borin saman við stig allra hinna liðanna í hverri umferð.'
-      : 'Fjöldi sigra, jafntefla og tapa í skráðum deildarleikjum, í þessari röð.';
+      : 'Fyrsta talan sýnir sigra, önnur jafntefli og sú þriðja töp í skráðum deildarleikjum.';
     if (label === 'Tímabil') return table.closest('#stand')
-      ? 'Fjöldi tímabila sem eru talin með hjá liðinu í þessari samantekt.'
-      : 'Keppnistímabilið sem tölurnar eiga við.';
+      ? 'Fjöldi tímabila sem talin eru með hjá liðinu.'
+      : 'Keppnistímabilið sem tölurnar vísa til.';
     if (label === 'Leikir') return headings.includes('Leikmaður')
       ? 'Fjöldi leikja sem leikmaðurinn tók þátt í á tímabilinu.'
       : 'Fjöldi skráðra deildarleikja: sigrar + jafntefli + töp.';
@@ -54,7 +56,7 @@
       return seasonPoints;
     }
     if (table.closest('#scores') && /^\d+$/.test(label)) return 'Fantrax-stig liðsins í '+label+'. umferð.';
-    if (table.closest('#stage-results') && label !== 'Leikstaða') return 'Meðaltal frávika frá meðalstigum viðkomandi draftumferðar fyrir þessa leikstöðu. Í sviga sést fjöldi vala með þekkt stig.';
+    if (table.closest('#stage-results') && label !== 'Leikstaða') return 'Við berum stig hvers leikmanns í þessari stöðu saman við meðalstig þeirra sem voru valdir í sömu umferð það ár. Taflan sýnir meðalfrávikið og í sviga sést hve margir leikmenn liggja að baki því.';
     if (/^\d+ lið · \d+ mótherjar$/.test(label)) return allPlay;
     return meanings[label];
   }
