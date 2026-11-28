@@ -1,0 +1,12 @@
+.opta section {padding-top:1rem}
+.opta section > p {max-width:78ch;margin:.7rem 0}
+.opta .lead {max-width:60ch}
+.opta .card p {margin:.4rem 0}
+.opta .card strong {font-size:1.75rem}
+.opta-controls {display:flex;flex-wrap:wrap;gap:.8rem;margin:1.2rem 0}
+.opta-controls label {display:grid;gap:.25rem;font-weight:bold}
+.opta-controls input,.opta-controls select {font:inherit;padding:.4rem;min-height:44px;width:100%;max-width:100%}
+.opta .scroll th,.opta .scroll td {white-space:nowrap}
+.opta .scroll th[scope=row],.opta .scroll td:nth-child(2) {text-align:left}
+.opta .epl-player img {width:1.35em;height:1.35em;object-fit:contain}
+@media(max-width:640px){.opta-controls {display:grid}.opta .scroll {overflow-x:auto}}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="548" viewBox="0 0 600 548" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="ground" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#075046"/><stop offset="1" stop-color="#168369"/></linearGradient>
+    <clipPath id="touch"><path d="M82 34H518L603 541H-3Z"/></clipPath>
+    <pattern id="net" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0H6V6" stroke="#d7ede0" stroke-width=".65"/></pattern>
+  </defs>
+  <path fill="url(#ground)" d="M0 0h600v548H0z"/>
+  <g clip-path="url(#touch)">
+    <path fill="#fff" opacity=".065" d="M0 34h600v48H0zM0 130h600v57H0zM0 249h600v68H0zM0 389h600v76H0z"/>
+    <g stroke="#d6f1df" stroke-width="1.8" opacity=".69">
+      <path d="M0 250h600M172 34l-6 64h268l-6-64M243 34l-1 26h116l-1-26M127 541l10-79h326l10 79M230 541l2-36h136l2 36"/>
+      <path d="M269 98q31 20 62 0M260 462q40-26 80 0"/>
+      <ellipse cx="300" cy="250" rx="61" ry="35"/><path d="M17 529q9 0 11 12m544 0q2-12 12-12"/>
+    </g>
+    <circle cx="300" cy="250" r="3" fill="#d6f1df"/><circle cx="300" cy="78" r="2" fill="#d6f1df"/>
+  </g>
+  <path d="M82 34H518L603 541H-3Z" stroke="#d6f1df" stroke-width="2" opacity=".8"/>
+  <path d="M263 7h74l4 27h-82z" fill="url(#net)" stroke="#bcd7cb"/>
+  <path d="M258 34V17h84v17" stroke="#eef6ef" stroke-width="2.8"/>
+</svg>

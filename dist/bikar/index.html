@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="is">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111f31">
+  <title>Sollabikarinn · Sölladeildartíðindi</title>
+  <meta name="description" content="Veldu úr tíu liðum Sölladeildarinnar og spilaðu með fimm stigahæstu leikmönnum hvers liðs.">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="game.css">
+  <script src="/myndir/team.js"></script>
+  <script type="module" src="game.js"></script>
+</head>
+<body class="arcade">
+<header><div class="wrap head"><a class="brand" href="/">Sölladeildartíðindi<span>.</span></a><div>ÍÞRÓTTAFRÉTTIR <b>/</b> 2026–27</div></div></header>
+<nav aria-label="Aðalvalmynd"><div class="wrap"><a href="/">Fréttir</a><a href="/tolfraedi/">Tölfræði</a><a href="/opta/">Opta</a><a href="/saga/">Sögusafn</a><a href="/nylidaval/">Draft</a><a href="/lid/">Lið</a><a href="/bikar/" aria-current="page">Spila</a></div></nav>
+<main class="arcade-shell">
+  <div class="game-heading"><h1>Sollabikarinn</h1><p>Fimm manna fótbolti í Sölladeildinni</p></div>
+  <div class="cabinet">
+    <section class="arena" aria-label="Fótboltavöllur">
+      <div class="scoreboard" id="arena-top">
+        <div class="score-side"><i id="color-home"></i><b id="home-code">HEK</b><strong id="score-home">0</strong></div>
+        <div class="clock"><span id="stage">Stakur leikur</span><b id="clock">1:30</b></div>
+        <div class="score-side away"><strong id="score-away">0</strong><b id="away-code">VIL</b><i id="color-away"></i></div>
+      </div>
+      <div class="field-frame">
+        <canvas id="field" width="640" height="360" tabindex="0" aria-label="Spila fótbolta. Örvatakkar stýra, A sendir, S skýtur. Þú sækir til hægri.">Vafrinn þarf að styðja Canvas til að keyra leikinn.</canvas>
+        <div id="overlay" class="overlay" hidden><div class="overlay-card"><h2 id="overlay-title"></h2><p id="overlay-note"></p><button type="button" id="overlay-action" hidden></button></div></div>
+      </div>
+      <div class="game-tools">
+        <span id="play-call" role="status" aria-live="polite">Þú sækir til hægri.</span>
+        <div><button type="button" id="pause" disabled>Hlé</button><button type="button" id="sound" aria-pressed="true">Hljóð á</button></div>
+      </div>
+      <div class="touch-controls" aria-label="Snertistýring" hidden>
+        <div class="dpad" id="dpad" role="group" aria-label="Stýripúði">
+          <button type="button" data-dir="up" aria-label="Upp">▲</button><button type="button" data-dir="left" aria-label="Vinstri">◀</button>
+          <span aria-hidden="true"></span><button type="button" data-dir="right" aria-label="Hægri">▶</button><button type="button" data-dir="down" aria-label="Niður">▼</button>
+        </div>
+        <div class="touch-actions"><div><button type="button" id="touch-a">A</button><small id="touch-a-label">Senda</small></div><div><button type="button" id="touch-s">S</button><small id="touch-s-label">Skjóta</small></div></div>
+      </div>
+      <div class="legend-controls"><span><kbd>↑↓←→</kbd> Hreyfa</span><span><kbd>A</kbd> Senda / skipta um mann</span><span><kbd>S</kbd> Skjóta / tækla</span><span>Haltu <kbd>S</kbd> inni fyrir sérskot.</span></div>
+    </section>
+    <section class="locker" aria-label="Uppstilling">
+      <fieldset id="options">
+        <legend class="visually-hidden">Veldu lið og leikstillingu</legend>
+        <div class="select-header"><h2>Liðaval</h2>
+          <div class="modes"><label><input type="radio" name="mode" value="single" checked><span>Stakur leikur</span></label><label><input type="radio" name="mode" value="cup"><span>Bikarkeppni</span></label></div>
+        </div>
+        <div class="duel">
+          <div class="duel-side" id="home-card"></div>
+          <span class="versus" aria-hidden="true">VS</span>
+          <div class="duel-side visitor" id="away-card"></div>
+        </div>
+        <div class="pick-heading"><h3 id="pick-title" aria-live="polite">Veldu þitt lið</h3>
+          <button type="button" id="draw"><span aria-hidden="true">⚄</span> <span id="draw-label">Draga mótherja</span></button></div>
+        <div class="club-grid" id="club-grid" role="group" aria-labelledby="pick-title"></div>
+      </fieldset>
+      <div class="launch-row"><p id="squad-note"></p><button type="button" class="kickoff" id="start">Hefja leik</button></div>
+      <button type="button" class="secondary" id="new-game" hidden>Velja lið aftur</button>
+      <p class="match-rules" id="rules">Leikið er í 90 sekúndur.</p>
+      <details><summary>Stjórntæki og stöður</summary><p>Ef enginn markvörður er í hópi fimm stigahæstu leikmanna fer sá fimmti í mark.</p><p>Gula merkið fylgir leikmanninum sem þú stýrir. Miðaðu sendingu með örvatökkunum. Í vörn skiptir A um mann og S reynir tæklingu. Á síma geturðu rennt þumlinum um stýripúðann.</p></details>
+    </section>
+  </div>
+  <noscript>Kveiktu á JavaScript til að spila Sollabikarinn.</noscript>
+</main>
+<script src="/myndir/team-paths.js"></script><script src="/myndir/team-links.js"></script></body></html>

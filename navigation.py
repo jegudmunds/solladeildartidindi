@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 
 SECTIONS = [('/', 'Fréttir'), ('/tolfraedi/', 'Tölfræði'),
-            ('/saga/', 'Sögusafn'), ('/nylidaval/', 'Draft')]
+            ('/opta/', 'Opta'), ('/saga/', 'Sögusafn'), ('/nylidaval/', 'Draft'), ('/lid/', 'Lið'), ('/bikar/', 'Spila')]
 
 def update_navigation(root: Path):
     for page in root.rglob('*.html'):
@@ -18,4 +18,6 @@ def update_navigation(root: Path):
         html, count = re.subn(r'<nav\b[^>]*>.*?</nav>', nav, page.read_text(), count=1, flags=re.S)
         if count != 1:
             raise ValueError(f'Navigation missing in {page}')
+        if '/myndir/team-links.js' not in html:
+            html = html.replace('</body>', '<script src="/myndir/team-paths.js"></script><script src="/myndir/team-links.js"></script></body>')
         page.write_text(html)

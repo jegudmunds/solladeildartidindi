@@ -1,0 +1,3715 @@
+{
+  "date": "2026-11-28",
+  "squad_outfielders": 149,
+  "players": [
+    {
+      "name": "Aaron Hickey",
+      "team": null,
+      "club": "BRF",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Abdoul Ouattara",
+      "team": "Team villist",
+      "club": "IPS",
+      "position": "D",
+      "goals": 1,
+      "xG": 0.3,
+      "assists": 2,
+      "xA": 0.5
+    },
+    {
+      "name": "Abdukodir Khusanov",
+      "team": null,
+      "club": "MCI",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0.3
+    },
+    {
+      "name": "Abdul Fatawu",
+      "team": null,
+      "club": "IPS",
+      "position": "F",
+      "goals": 0,
+      "xG": 0.4,
+      "assists": 1,
+      "xA": 1.4
+    },
+    {
+      "name": "Adam Smith",
+      "team": null,
+      "club": "BOU",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.6,
+      "assists": 0,
+      "xA": 0.5
+    },
+    {
+      "name": "Adam Wharton",
+      "team": "Tevatnið",
+      "club": "CRY",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.4,
+      "assists": 1,
+      "xA": 1.5
+    },
+    {
+      "name": "Adrien Truffert",
+      "team": "Fótakurlarinn",
+      "club": "BOU",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 1,
+      "xA": 1.1
+    },
+    {
+      "name": "Ainsley Maitland-Niles",
+      "team": null,
+      "club": "EVE",
+      "position": "M",
+      "goals": 1,
+      "xG": 0.1,
+      "assists": 1,
+      "xA": 0.7
+    },
+    {
+      "name": "Alejandro Garnacho",
+      "team": null,
+      "club": "AVL",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Alex Iwobi",
+      "team": "Fludeskum",
+      "club": "FUL",
+      "position": "M",
+      "goals": 1,
+      "xG": 1.4,
+      "assists": 0,
+      "xA": 3
+    },
+    {
+      "name": "Alex Scott",
+      "team": "Team villist",
+      "club": "BOU",
+      "position": "M",
+      "goals": 1,
+      "xG": 0.7,
+      "assists": 0,
+      "xA": 0.4
+    },
+    {
+      "name": "Alexander Isak",
+      "team": "Berandi",
+      "club": "LIV",
+      "position": "F",
+      "goals": 7,
+      "xG": 6.2,
+      "assists": 0,
+      "xA": 0.3
+    },
+    {
+      "name": "Alexis Mac Allister",
+      "team": "Mosi frændi",
+      "club": "LIV",
+      "position": "M",
+      "goals": 1,
+      "xG": 1,
+      "assists": 0,
+      "xA": 1.1
+    },
+    {
+      "name": "Allan",
+      "team": null,
+      "club": "MCI",
+      "position": "F",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Alvaro Rodríguez",
+      "team": null,
+      "club": "BOU",
+      "position": "F",
+      "goals": 0,
+      "xG": 0.4,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Alysson",
+      "team": "Team villist",
+      "club": "AVL",
+      "position": "F",
+      "goals": 2,
+      "xG": 0.6,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Amad Diallo",
+      "team": "Team villist",
+      "club": "MUN",
+      "position": "M",
+      "goals": 0,
+      "xG": 1.1,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Amar Dedic",
+      "team": null,
+      "club": "NEW",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 2,
+      "xA": 0.4
+    },
+    {
+      "name": "Amine Adli",
+      "team": null,
+      "club": "BOU",
+      "position": "F",
+      "goals": 1,
+      "xG": 0.5,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Anan Khalaili",
+      "team": "Berandi",
+      "club": "CRY",
+      "position": "D",
+      "goals": 1,
+      "xG": 1.3,
+      "assists": 0,
+      "xA": 1
+    },
+    {
+      "name": "Andrew Robertson",
+      "team": "Hjalteyri FC",
+      "club": "TOT",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.3,
+      "assists": 2,
+      "xA": 1.5
+    },
+    {
+      "name": "Andrey Santos",
+      "team": null,
+      "club": "MUN",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.3
+    },
+    {
+      "name": "Anthony Elanga",
+      "team": null,
+      "club": "NEW",
+      "position": "F",
+      "goals": 2,
+      "xG": 0.8,
+      "assists": 0,
+      "xA": 0.4
+    },
+    {
+      "name": "Antoine Semenyo",
+      "team": "Boltavörðuheiði",
+      "club": "MCI",
+      "position": "F",
+      "goals": 2,
+      "xG": 0.3,
+      "assists": 3,
+      "xA": 1.5
+    },
+    {
+      "name": "Anton Stach",
+      "team": "Boltavörðuheiði",
+      "club": "LEE",
+      "position": "M",
+      "goals": 1,
+      "xG": 1.5,
+      "assists": 0,
+      "xA": 0.6
+    },
+    {
+      "name": "Antonee Robinson",
+      "team": null,
+      "club": "FUL",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.4,
+      "assists": 0,
+      "xA": 0.6
+    },
+    {
+      "name": "Antonio Silva",
+      "team": "Hekla",
+      "club": "BOU",
+      "position": "D",
+      "goals": 0,
+      "xG": 1.4,
+      "assists": 0,
+      "xA": 0.5
+    },
+    {
+      "name": "Ao Tanaka",
+      "team": null,
+      "club": "LEE",
+      "position": "M",
+      "goals": 0,
+      "xG": 1.8,
+      "assists": 1,
+      "xA": 0.1
+    },
+    {
+      "name": "Archie Gray",
+      "team": null,
+      "club": "TOT",
+      "position": "M",
+      "goals": 1,
+      "xG": 0.5,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Aurele Amenda",
+      "team": null,
+      "club": "COV",
+      "position": "D",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0.4
+    },
+    {
+      "name": "Axel Disasi",
+      "team": null,
+      "club": "CRY",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.3,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Ayden Heaven",
+      "team": null,
+      "club": "MUN",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Ayyoub Bouaddi",
+      "team": null,
+      "club": "MCI",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Bazoumana Touré",
+      "team": null,
+      "club": "NEW",
+      "position": "F",
+      "goals": 1,
+      "xG": 0.4,
+      "assists": 0,
+      "xA": 0.3
+    },
+    {
+      "name": "Ben Chilwell",
+      "team": null,
+      "club": "CRY",
+      "position": "D",
+      "goals": 1,
+      "xG": 0.3,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Ben Davies",
+      "team": null,
+      "club": "TOT",
+      "position": "D",
+      "goals": 1,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Ben White",
+      "team": null,
+      "club": "ARS",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 3,
+      "xA": 0.8
+    },
+    {
+      "name": "Benjamin Sesko",
+      "team": "Tevatnið",
+      "club": "MUN",
+      "position": "F",
+      "goals": 1,
+      "xG": 0.4,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Beto",
+      "team": null,
+      "club": "EVE",
+      "position": "F",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Bobby Thomas",
+      "team": null,
+      "club": "COV",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.6,
+      "assists": 0,
+      "xA": 0.8
+    },
+    {
+      "name": "Boubacar Kamara",
+      "team": null,
+      "club": "AVL",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 1,
+      "xA": 0.4
+    },
+    {
+      "name": "Bradley Barcola",
+      "team": "Boltavörðuheiði",
+      "club": "LIV",
+      "position": "F",
+      "goals": 0,
+      "xG": 2.1,
+      "assists": 4,
+      "xA": 1.5
+    },
+    {
+      "name": "Brandon Thomas-Asante",
+      "team": null,
+      "club": "COV",
+      "position": "F",
+      "goals": 0,
+      "xG": 1.3,
+      "assists": 2,
+      "xA": 0.1
+    },
+    {
+      "name": "Brenden Aaronson",
+      "team": null,
+      "club": "LEE",
+      "position": "M",
+      "goals": 1,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Brennan Johnson",
+      "team": null,
+      "club": "EVE",
+      "position": "F",
+      "goals": 0,
+      "xG": 1.2,
+      "assists": 0,
+      "xA": 0.4
+    },
+    {
+      "name": "Brian Brobbey",
+      "team": "Team villist",
+      "club": "SUN",
+      "position": "F",
+      "goals": 3,
+      "xG": 4.2,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Brooke Norton-Cuffy",
+      "team": null,
+      "club": "HUL",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Bruno Fernandes",
+      "team": "Tevatnið",
+      "club": "MUN",
+      "position": "M",
+      "goals": 4,
+      "xG": 4.4,
+      "assists": 2,
+      "xA": 2.3
+    },
+    {
+      "name": "Bruno Guimaraes",
+      "team": "Hekla",
+      "club": "ARS",
+      "position": "M",
+      "goals": 2,
+      "xG": 0.8,
+      "assists": 0,
+      "xA": 0.4
+    },
+    {
+      "name": "Bryan Mbeumo",
+      "team": "Team villist",
+      "club": "MUN",
+      "position": "F",
+      "goals": 4,
+      "xG": 4.6,
+      "assists": 0,
+      "xA": 1.3
+    },
+    {
+      "name": "Bukayo Saka",
+      "team": "Hekla",
+      "club": "ARS",
+      "position": "M",
+      "goals": 3,
+      "xG": 3.6,
+      "assists": 0,
+      "xA": 1.2
+    },
+    {
+      "name": "Caleb Yirenkyi",
+      "team": null,
+      "club": "COV",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Callum Hudson-Odoi",
+      "team": null,
+      "club": "NOT",
+      "position": "F",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Callum Wilson",
+      "team": null,
+      "club": "BRF",
+      "position": "F",
+      "goals": 0,
+      "xG": 0.3,
+      "assists": 0,
+      "xA": 0.3
+    },
+    {
+      "name": "Calvin Bassey",
+      "team": null,
+      "club": "FUL",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.5,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Carlos Baleba",
+      "team": null,
+      "club": "MUN",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Cesar Palacios",
+      "team": null,
+      "club": "FUL",
+      "position": "M",
+      "goals": 1,
+      "xG": 1,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Charalampos Kostoulas",
+      "team": "Folar Jóns",
+      "club": "BHA",
+      "position": "F",
+      "goals": 3,
+      "xG": 2.9,
+      "assists": 2,
+      "xA": 0.2
+    },
+    {
+      "name": "Chema Andres",
+      "team": null,
+      "club": "BHA",
+      "position": "M",
+      "goals": 1,
+      "xG": 0.5,
+      "assists": 1,
+      "xA": 0.3
+    },
+    {
+      "name": "Chemsdine Talbi",
+      "team": null,
+      "club": "SUN",
+      "position": "F",
+      "goals": 0,
+      "xG": 0.3,
+      "assists": 0,
+      "xA": 0.4
+    },
+    {
+      "name": "Chris Richards",
+      "team": "Berandi",
+      "club": "CRY",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.3,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Chris Rigg",
+      "team": null,
+      "club": "SUN",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Chris Wood",
+      "team": null,
+      "club": "NOT",
+      "position": "F",
+      "goals": 0,
+      "xG": 1.1,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Christos Tzolis",
+      "team": "Folar Jóns",
+      "club": "ARS",
+      "position": "F",
+      "goals": 0,
+      "xG": 0.4,
+      "assists": 1,
+      "xA": 0.9
+    },
+    {
+      "name": "Chuba Akpom",
+      "team": null,
+      "club": "IPS",
+      "position": "F",
+      "goals": 1,
+      "xG": 1.3,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Cody Drameh",
+      "team": null,
+      "club": "HUL",
+      "position": "D",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Cody Gakpo",
+      "team": "Mosi frændi",
+      "club": "LIV",
+      "position": "F",
+      "goals": 1,
+      "xG": 1.2,
+      "assists": 3,
+      "xA": 1.9
+    },
+    {
+      "name": "Cole Palmer",
+      "team": "Hjalteyri FC",
+      "club": "CHE",
+      "position": "M",
+      "goals": 3,
+      "xG": 2.6,
+      "assists": 3,
+      "xA": 1.3
+    },
+    {
+      "name": "Conor Gallagher",
+      "team": null,
+      "club": "TOT",
+      "position": "M",
+      "goals": 1,
+      "xG": 1.4,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Costinha",
+      "team": null,
+      "club": "BHA",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.6,
+      "assists": 0,
+      "xA": 0.7
+    },
+    {
+      "name": "Daichi Kamada",
+      "team": "Mosi frændi",
+      "club": "CRY",
+      "position": "M",
+      "goals": 1,
+      "xG": 1.4,
+      "assists": 3,
+      "xA": 0.8
+    },
+    {
+      "name": "Daizen Maeda",
+      "team": null,
+      "club": "IPS",
+      "position": "F",
+      "goals": 1,
+      "xG": 1.2,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Dan Ndoye",
+      "team": "Mosi frændi",
+      "club": "NOT",
+      "position": "F",
+      "goals": 2,
+      "xG": 2.4,
+      "assists": 0,
+      "xA": 1.4
+    },
+    {
+      "name": "Dango Ouattara",
+      "team": "Boltavörðuheiði",
+      "club": "BRF",
+      "position": "M",
+      "goals": 1,
+      "xG": 1.2,
+      "assists": 0,
+      "xA": 0.8
+    },
+    {
+      "name": "Daniel James",
+      "team": null,
+      "club": "LEE",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.3,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Daniel Jebbison",
+      "team": null,
+      "club": "BOU",
+      "position": "F",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Daniel Munoz",
+      "team": "Mosi frændi",
+      "club": "NOT",
+      "position": "D",
+      "goals": 0,
+      "xG": 1.1,
+      "assists": 2,
+      "xA": 0.8
+    },
+    {
+      "name": "Danny Ballard",
+      "team": "Hekla",
+      "club": "SUN",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.3,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Danny Welbeck",
+      "team": "Team villist",
+      "club": "CHE",
+      "position": "F",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Dara O'Shea",
+      "team": "Berandi",
+      "club": "IPS",
+      "position": "D",
+      "goals": 1,
+      "xG": 0.3,
+      "assists": 0,
+      "xA": 0.3
+    },
+    {
+      "name": "Dario Osorio",
+      "team": null,
+      "club": "CRY",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.3
+    },
+    {
+      "name": "David Affengruber",
+      "team": "Fludeskum",
+      "club": "FUL",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.3,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Dayann Méthalie",
+      "team": null,
+      "club": "SUN",
+      "position": "D",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Declan Rice",
+      "team": "Mosi frændi",
+      "club": "ARS",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.6,
+      "assists": 5,
+      "xA": 2.5
+    },
+    {
+      "name": "Dejan Kulusevski",
+      "team": null,
+      "club": "TOT",
+      "position": "M",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Diego Gomez",
+      "team": "Fótakurlarinn",
+      "club": "BHA",
+      "position": "M",
+      "goals": 2,
+      "xG": 2.1,
+      "assists": 2,
+      "xA": 1.4
+    },
+    {
+      "name": "Diogo Dalot",
+      "team": null,
+      "club": "MUN",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.3,
+      "assists": 0,
+      "xA": 0.4
+    },
+    {
+      "name": "Dominic Calvert-Lewin",
+      "team": "Hekla",
+      "club": "LEE",
+      "position": "F",
+      "goals": 5,
+      "xG": 5.8,
+      "assists": 1,
+      "xA": 0.4
+    },
+    {
+      "name": "Dominic Solanke",
+      "team": "Hekla",
+      "club": "TOT",
+      "position": "F",
+      "goals": 2,
+      "xG": 3.2,
+      "assists": 1,
+      "xA": 0.2
+    },
+    {
+      "name": "Dominik Szoboszlai",
+      "team": "Mosi frændi",
+      "club": "LIV",
+      "position": "M",
+      "goals": 2,
+      "xG": 1.9,
+      "assists": 1,
+      "xA": 1.7
+    },
+    {
+      "name": "Dwight McNeil",
+      "team": null,
+      "club": "CRY",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.3,
+      "assists": 0,
+      "xA": 0.4
+    },
+    {
+      "name": "Eberechi Eze",
+      "team": "Boltavörðuheiði",
+      "club": "ARS",
+      "position": "M",
+      "goals": 1,
+      "xG": 0.7,
+      "assists": 0,
+      "xA": 0.3
+    },
+    {
+      "name": "Elliot Anderson",
+      "team": "Fótakurlarinn",
+      "club": "MCI",
+      "position": "M",
+      "goals": 1,
+      "xG": 0.5,
+      "assists": 1,
+      "xA": 1.8
+    },
+    {
+      "name": "Elliot Stroud",
+      "team": null,
+      "club": "HUL",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 1,
+      "xA": 0.1
+    },
+    {
+      "name": "Ellis Simms",
+      "team": null,
+      "club": "COV",
+      "position": "F",
+      "goals": 1,
+      "xG": 0.4,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Emersonn",
+      "team": "Tevatnið",
+      "club": "IPS",
+      "position": "F",
+      "goals": 2,
+      "xG": 2.7,
+      "assists": 1,
+      "xA": 0.2
+    },
+    {
+      "name": "Emile Smith Rowe",
+      "team": null,
+      "club": "FUL",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Emiliano Buendia",
+      "team": "Team villist",
+      "club": "AVL",
+      "position": "M",
+      "goals": 1,
+      "xG": 1.8,
+      "assists": 0,
+      "xA": 0.6
+    },
+    {
+      "name": "Enzo Fernandez",
+      "team": "Boltavörðuheiði",
+      "club": "MCI",
+      "position": "M",
+      "goals": 1,
+      "xG": 1.6,
+      "assists": 0,
+      "xA": 1.4
+    },
+    {
+      "name": "Enzo Le Fée",
+      "team": "Fótakurlarinn",
+      "club": "SUN",
+      "position": "M",
+      "goals": 3,
+      "xG": 3.9,
+      "assists": 1,
+      "xA": 1.9
+    },
+    {
+      "name": "Ephron Mason-Clark",
+      "team": null,
+      "club": "COV",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.5,
+      "assists": 0,
+      "xA": 0.4
+    },
+    {
+      "name": "Erling Haaland",
+      "team": "Folar Jóns",
+      "club": "MCI",
+      "position": "F",
+      "goals": 9,
+      "xG": 8.1,
+      "assists": 0,
+      "xA": 0.9
+    },
+    {
+      "name": "Estevao",
+      "team": null,
+      "club": "CHE",
+      "position": "F",
+      "goals": 0,
+      "xG": 0.4,
+      "assists": 0,
+      "xA": 0.8
+    },
+    {
+      "name": "Ethan Ampadu",
+      "team": null,
+      "club": "LEE",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.6
+    },
+    {
+      "name": "Ethan Pinnock",
+      "team": null,
+      "club": "COV",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Evanilson",
+      "team": "Team villist",
+      "club": "BOU",
+      "position": "F",
+      "goals": 6,
+      "xG": 5.6,
+      "assists": 4,
+      "xA": 1.1
+    },
+    {
+      "name": "Evann Guessand",
+      "team": null,
+      "club": "CRY",
+      "position": "F",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Exequiel Palacios",
+      "team": null,
+      "club": "IPS",
+      "position": "M",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0.4
+    },
+    {
+      "name": "Ezri Konsa",
+      "team": "Team villist",
+      "club": "ARS",
+      "position": "D",
+      "goals": 1,
+      "xG": 0.6,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Fabian Schar",
+      "team": null,
+      "club": "NEW",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Fabio Carvalho",
+      "team": null,
+      "club": "BRF",
+      "position": "M",
+      "goals": 2,
+      "xG": 1.2,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Florentino",
+      "team": null,
+      "club": "IPS",
+      "position": "M",
+      "goals": 1,
+      "xG": 0.3,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Florian Wirtz",
+      "team": "Berandi",
+      "club": "LIV",
+      "position": "M",
+      "goals": 2,
+      "xG": 2.2,
+      "assists": 4,
+      "xA": 2.3
+    },
+    {
+      "name": "Frank Onyeka",
+      "team": null,
+      "club": "COV",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Gabriel Gudmundsson",
+      "team": null,
+      "club": "LEE",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 1,
+      "xA": 0.3
+    },
+    {
+      "name": "Gabriel Magalhaes",
+      "team": "Fótakurlarinn",
+      "club": "ARS",
+      "position": "D",
+      "goals": 1,
+      "xG": 1.5,
+      "assists": 0,
+      "xA": 0.3
+    },
+    {
+      "name": "George Hemmings",
+      "team": null,
+      "club": "AVL",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Georginio Rutter",
+      "team": "Folar Jóns",
+      "club": "BHA",
+      "position": "F",
+      "goals": 0,
+      "xG": 0.6,
+      "assists": 2,
+      "xA": 1
+    },
+    {
+      "name": "Geovany Quenda",
+      "team": null,
+      "club": "CHE",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Gonzalo García",
+      "team": null,
+      "club": "FUL",
+      "position": "F",
+      "goals": 1,
+      "xG": 4.1,
+      "assists": 0,
+      "xA": 0.8
+    },
+    {
+      "name": "Granit Xhaka",
+      "team": null,
+      "club": "SUN",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 1.8
+    },
+    {
+      "name": "Habib Diarra",
+      "team": null,
+      "club": "SUN",
+      "position": "M",
+      "goals": 0,
+      "xG": 0,
+      "assists": 1,
+      "xA": 0.2
+    },
+    {
+      "name": "Harrison Armstrong",
+      "team": null,
+      "club": "EVE",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.9,
+      "assists": 1,
+      "xA": 0.8
+    },
+    {
+      "name": "Harry Maguire",
+      "team": null,
+      "club": "MUN",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.4,
+      "assists": 0,
+      "xA": 0.5
+    },
+    {
+      "name": "Harry Wilson",
+      "team": null,
+      "club": "LEE",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.3,
+      "assists": 1,
+      "xA": 0.3
+    },
+    {
+      "name": "Harvey Barnes",
+      "team": "Fótakurlarinn",
+      "club": "NEW",
+      "position": "M",
+      "goals": 3,
+      "xG": 2.5,
+      "assists": 2,
+      "xA": 1.1
+    },
+    {
+      "name": "Hayden Hackney",
+      "team": null,
+      "club": "EVE",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 1,
+      "xA": 0.2
+    },
+    {
+      "name": "Hugo Larsson",
+      "team": null,
+      "club": "FUL",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Ian Maatsen",
+      "team": null,
+      "club": "AVL",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.5,
+      "assists": 0,
+      "xA": 0.5
+    },
+    {
+      "name": "Ibrahim Osman",
+      "team": null,
+      "club": "BHA",
+      "position": "F",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Ibrahim Sangare",
+      "team": null,
+      "club": "NOT",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Igor Jesus",
+      "team": null,
+      "club": "NOT",
+      "position": "F",
+      "goals": 1,
+      "xG": 1.9,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Igor Thiago",
+      "team": "Tevatnið",
+      "club": "BRF",
+      "position": "F",
+      "goals": 2,
+      "xG": 4.1,
+      "assists": 2,
+      "xA": 1.3
+    },
+    {
+      "name": "Iliman Ndiaye",
+      "team": "Folar Jóns",
+      "club": "MCI",
+      "position": "M",
+      "goals": 0,
+      "xG": 1.7,
+      "assists": 3,
+      "xA": 1.7
+    },
+    {
+      "name": "Issa Diop",
+      "team": null,
+      "club": "IPS",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Jack Clarke",
+      "team": null,
+      "club": "IPS",
+      "position": "M",
+      "goals": 2,
+      "xG": 1.3,
+      "assists": 1,
+      "xA": 0.4
+    },
+    {
+      "name": "Jack Grealish",
+      "team": "Hekla",
+      "club": "EVE",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0.8
+    },
+    {
+      "name": "Jack Hinshelwood",
+      "team": "Folar Jóns",
+      "club": "BHA",
+      "position": "M",
+      "goals": 3,
+      "xG": 2.5,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Jack Rudoni",
+      "team": "Berandi",
+      "club": "COV",
+      "position": "M",
+      "goals": 3,
+      "xG": 2.3,
+      "assists": 2,
+      "xA": 2
+    },
+    {
+      "name": "Jacob Greaves",
+      "team": null,
+      "club": "IPS",
+      "position": "D",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Jacob Murphy",
+      "team": null,
+      "club": "NEW",
+      "position": "M",
+      "goals": 1,
+      "xG": 0.3,
+      "assists": 1,
+      "xA": 1.1
+    },
+    {
+      "name": "Jacob Ramsey",
+      "team": null,
+      "club": "NEW",
+      "position": "M",
+      "goals": 1,
+      "xG": 0.3,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Jaidon Anthony",
+      "team": "Boltavörðuheiði",
+      "club": "BRF",
+      "position": "M",
+      "goals": 1,
+      "xG": 1.7,
+      "assists": 4,
+      "xA": 1
+    },
+    {
+      "name": "Jair Cunha",
+      "team": null,
+      "club": "NOT",
+      "position": "D",
+      "goals": 1,
+      "xG": 0.6,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Jaka Bijol",
+      "team": null,
+      "club": "LEE",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Jake O'Brien",
+      "team": null,
+      "club": "EVE",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "James Garner",
+      "team": "Hekla",
+      "club": "EVE",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.5,
+      "assists": 0,
+      "xA": 0.7
+    },
+    {
+      "name": "James Hill",
+      "team": "Boltavörðuheiði",
+      "club": "BOU",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.4,
+      "assists": 1,
+      "xA": 1
+    },
+    {
+      "name": "James Justin",
+      "team": "Hjalteyri FC",
+      "club": "LEE",
+      "position": "D",
+      "goals": 1,
+      "xG": 0.5,
+      "assists": 1,
+      "xA": 1.3
+    },
+    {
+      "name": "James Maddison",
+      "team": "Fludeskum",
+      "club": "TOT",
+      "position": "M",
+      "goals": 1,
+      "xG": 0.4,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "James Mcatee",
+      "team": "Fludeskum",
+      "club": "NOT",
+      "position": "M",
+      "goals": 0,
+      "xG": 1.3,
+      "assists": 0,
+      "xA": 1.9
+    },
+    {
+      "name": "James Tarkowski",
+      "team": "Fludeskum",
+      "club": "EVE",
+      "position": "D",
+      "goals": 1,
+      "xG": 0.2,
+      "assists": 1,
+      "xA": 0.1
+    },
+    {
+      "name": "Jan-Paul van Hecke",
+      "team": "Team villist",
+      "club": "TOT",
+      "position": "D",
+      "goals": 2,
+      "xG": 1.8,
+      "assists": 0,
+      "xA": 0.8
+    },
+    {
+      "name": "Jannik Schuster",
+      "team": null,
+      "club": "BRF",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 1,
+      "xA": 0.5
+    },
+    {
+      "name": "Jaouen Hadjam",
+      "team": null,
+      "club": "BHA",
+      "position": "D",
+      "goals": 1,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Jarrad Branthwaite",
+      "team": "Berandi",
+      "club": "EVE",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.3,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Jay da Silva",
+      "team": null,
+      "club": "COV",
+      "position": "D",
+      "goals": 1,
+      "xG": 0.5,
+      "assists": 1,
+      "xA": 0.8
+    },
+    {
+      "name": "Jaydee Canvot",
+      "team": null,
+      "club": "CRY",
+      "position": "D",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Jayden Bogle",
+      "team": "Mosi frændi",
+      "club": "LEE",
+      "position": "D",
+      "goals": 1,
+      "xG": 1.6,
+      "assists": 0,
+      "xA": 1
+    },
+    {
+      "name": "Jean-Matteo Bahoya",
+      "team": null,
+      "club": "LEE",
+      "position": "F",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Jean-Philippe Mateta",
+      "team": "Tevatnið",
+      "club": "CRY",
+      "position": "F",
+      "goals": 0,
+      "xG": 2,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Jefferson Lerma",
+      "team": null,
+      "club": "CRY",
+      "position": "M",
+      "goals": 1,
+      "xG": 1,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Jens Hjertø-Dahl",
+      "team": null,
+      "club": "HUL",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Jeremie Frimpong",
+      "team": null,
+      "club": "LIV",
+      "position": "D",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0.3
+    },
+    {
+      "name": "Jeremy Doku",
+      "team": "Hekla",
+      "club": "MCI",
+      "position": "M",
+      "goals": 1,
+      "xG": 0.9,
+      "assists": 1,
+      "xA": 1.8
+    },
+    {
+      "name": "Jeremy Jacquet",
+      "team": "Hjalteyri FC",
+      "club": "LIV",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.5,
+      "assists": 0,
+      "xA": 0.3
+    },
+    {
+      "name": "Joao Pedro",
+      "team": "Fludeskum",
+      "club": "CHE",
+      "position": "F",
+      "goals": 5,
+      "xG": 3,
+      "assists": 3,
+      "xA": 0.3
+    },
+    {
+      "name": "Joe Gelhardt",
+      "team": null,
+      "club": "HUL",
+      "position": "F",
+      "goals": 1,
+      "xG": 1.2,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Joe Rodon",
+      "team": null,
+      "club": "LEE",
+      "position": "D",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Joelinton",
+      "team": null,
+      "club": "NEW",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Johan Manzambi",
+      "team": "Fludeskum",
+      "club": "AVL",
+      "position": "M",
+      "goals": 2,
+      "xG": 1.8,
+      "assists": 3,
+      "xA": 0.9
+    },
+    {
+      "name": "John Egan",
+      "team": null,
+      "club": "HUL",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.3,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "John McGinn",
+      "team": "Team villist",
+      "club": "AVL",
+      "position": "M",
+      "goals": 2,
+      "xG": 3.3,
+      "assists": 4,
+      "xA": 1
+    },
+    {
+      "name": "Jordan Henderson",
+      "team": null,
+      "club": "CHE",
+      "position": "M",
+      "goals": 2,
+      "xG": 0.5,
+      "assists": 1,
+      "xA": 0.6
+    },
+    {
+      "name": "Jorgen Strand Larsen",
+      "team": "Team villist",
+      "club": "CRY",
+      "position": "F",
+      "goals": 2,
+      "xG": 2.3,
+      "assists": 1,
+      "xA": 0.5
+    },
+    {
+      "name": "Jorrel Hato",
+      "team": null,
+      "club": "CHE",
+      "position": "D",
+      "goals": 0,
+      "xG": 0,
+      "assists": 2,
+      "xA": 0.2
+    },
+    {
+      "name": "Josh Acheampong",
+      "team": null,
+      "club": "CHE",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Joshua King",
+      "team": "Berandi",
+      "club": "FUL",
+      "position": "M",
+      "goals": 2,
+      "xG": 2,
+      "assists": 1,
+      "xA": 1.4
+    },
+    {
+      "name": "Joshua Zirkzee",
+      "team": null,
+      "club": "MUN",
+      "position": "F",
+      "goals": 1,
+      "xG": 0.6,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Josko Gvardiol",
+      "team": "Hjalteyri FC",
+      "club": "MCI",
+      "position": "D",
+      "goals": 1,
+      "xG": 0.8,
+      "assists": 3,
+      "xA": 1
+    },
+    {
+      "name": "Jules Ahoka",
+      "team": null,
+      "club": "SUN",
+      "position": "M",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Julio Enciso",
+      "team": "Mosi frændi",
+      "club": "IPS",
+      "position": "M",
+      "goals": 2,
+      "xG": 2.2,
+      "assists": 2,
+      "xA": 2.3
+    },
+    {
+      "name": "Jurrien Timber",
+      "team": "Tevatnið",
+      "club": "ARS",
+      "position": "D",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0.6
+    },
+    {
+      "name": "Justin Kluivert",
+      "team": "Fludeskum",
+      "club": "BOU",
+      "position": "M",
+      "goals": 2,
+      "xG": 2.3,
+      "assists": 2,
+      "xA": 0.5
+    },
+    {
+      "name": "Kai Havertz",
+      "team": "Mosi frændi",
+      "club": "ARS",
+      "position": "F",
+      "goals": 3,
+      "xG": 2.8,
+      "assists": 1,
+      "xA": 0.8
+    },
+    {
+      "name": "Kasey McAteer",
+      "team": null,
+      "club": "IPS",
+      "position": "M",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Keane Lewis-Potter",
+      "team": "Folar Jóns",
+      "club": "BRF",
+      "position": "M",
+      "goals": 4,
+      "xG": 2.2,
+      "assists": 1,
+      "xA": 1.1
+    },
+    {
+      "name": "Kevin",
+      "team": null,
+      "club": "FUL",
+      "position": "F",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Kevin Danso",
+      "team": null,
+      "club": "SUN",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.3,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Kevin Schade",
+      "team": "Fludeskum",
+      "club": "BRF",
+      "position": "F",
+      "goals": 3,
+      "xG": 2.5,
+      "assists": 0,
+      "xA": 0.4
+    },
+    {
+      "name": "Kiernan Dewsbury-Hall",
+      "team": "Fótakurlarinn",
+      "club": "EVE",
+      "position": "M",
+      "goals": 3,
+      "xG": 1.8,
+      "assists": 1,
+      "xA": 1.4
+    },
+    {
+      "name": "Kobbie Mainoo",
+      "team": null,
+      "club": "MUN",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.4,
+      "assists": 1,
+      "xA": 0.7
+    },
+    {
+      "name": "Konstantinos Tsimikas",
+      "team": null,
+      "club": "LIV",
+      "position": "D",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Kristoffer Ajer",
+      "team": "Tevatnið",
+      "club": "BRF",
+      "position": "D",
+      "goals": 1,
+      "xG": 0.5,
+      "assists": 0,
+      "xA": 0.3
+    },
+    {
+      "name": "Leif Davis",
+      "team": null,
+      "club": "IPS",
+      "position": "D",
+      "goals": 2,
+      "xG": 1.6,
+      "assists": 1,
+      "xA": 0.7
+    },
+    {
+      "name": "Leny Yoro",
+      "team": null,
+      "club": "MUN",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.3
+    },
+    {
+      "name": "Leon Goretzka",
+      "team": null,
+      "club": "AVL",
+      "position": "M",
+      "goals": 1,
+      "xG": 0.6,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Levi Colwill",
+      "team": null,
+      "club": "CHE",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.3
+    },
+    {
+      "name": "Lewie Coyle",
+      "team": null,
+      "club": "HUL",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Lewis Cook",
+      "team": null,
+      "club": "BOU",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 1,
+      "xA": 0.4
+    },
+    {
+      "name": "Lewis Dunk",
+      "team": "Folar Jóns",
+      "club": "BHA",
+      "position": "D",
+      "goals": 1,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Lewis Hall",
+      "team": "Tevatnið",
+      "club": "NEW",
+      "position": "D",
+      "goals": 1,
+      "xG": 0.5,
+      "assists": 1,
+      "xA": 1.1
+    },
+    {
+      "name": "Lewis Miley",
+      "team": null,
+      "club": "NEW",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0.5
+    },
+    {
+      "name": "Liam Delap",
+      "team": "Hjalteyri FC",
+      "club": "NOT",
+      "position": "F",
+      "goals": 3,
+      "xG": 3,
+      "assists": 0,
+      "xA": 0.8
+    },
+    {
+      "name": "Liam Millar",
+      "team": null,
+      "club": "HUL",
+      "position": "M",
+      "goals": 1,
+      "xG": 0.6,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Lisandro Martinez",
+      "team": null,
+      "club": "MUN",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.9
+    },
+    {
+      "name": "Loum Tchaouna",
+      "team": null,
+      "club": "COV",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.4,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Luca Williams-Barnett",
+      "team": "Fótakurlarinn",
+      "club": "TOT",
+      "position": "M",
+      "goals": 1,
+      "xG": 0.8,
+      "assists": 1,
+      "xA": 0.4
+    },
+    {
+      "name": "Lucas Bergvall",
+      "team": null,
+      "club": "TOT",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0.3
+    },
+    {
+      "name": "Lucas Gourna-Douath",
+      "team": null,
+      "club": "HUL",
+      "position": "M",
+      "goals": 0,
+      "xG": 0,
+      "assists": 1,
+      "xA": 0.3
+    },
+    {
+      "name": "Lucas Herrington",
+      "team": null,
+      "club": "HUL",
+      "position": "D",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Luka Vuskovic",
+      "team": "Hjalteyri FC",
+      "club": "BHA",
+      "position": "D",
+      "goals": 1,
+      "xG": 1.3,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Lukas Nmecha",
+      "team": null,
+      "club": "LEE",
+      "position": "F",
+      "goals": 0,
+      "xG": 0.7,
+      "assists": 1,
+      "xA": 0.2
+    },
+    {
+      "name": "Luke O'Nien",
+      "team": null,
+      "club": "SUN",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.3,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Luke Shaw",
+      "team": null,
+      "club": "MUN",
+      "position": "D",
+      "goals": 0,
+      "xG": 0,
+      "assists": 1,
+      "xA": 0.6
+    },
+    {
+      "name": "Malick Fofana",
+      "team": null,
+      "club": "SUN",
+      "position": "F",
+      "goals": 0,
+      "xG": 0.4,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Malick Thiaw",
+      "team": null,
+      "club": "NEW",
+      "position": "D",
+      "goals": 1,
+      "xG": 0.3,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Malo Gusto",
+      "team": null,
+      "club": "CHE",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0.4
+    },
+    {
+      "name": "Mamadou Sangaré",
+      "team": "Tevatnið",
+      "club": "BRF",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.5,
+      "assists": 1,
+      "xA": 0.8
+    },
+    {
+      "name": "Marc Guehi",
+      "team": "Hekla",
+      "club": "MCI",
+      "position": "D",
+      "goals": 1,
+      "xG": 1,
+      "assists": 1,
+      "xA": 0.9
+    },
+    {
+      "name": "Marcelino Núñez",
+      "team": null,
+      "club": "IPS",
+      "position": "M",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Marcus Rashford",
+      "team": "Tevatnið",
+      "club": "MUN",
+      "position": "F",
+      "goals": 0,
+      "xG": 0.8,
+      "assists": 0,
+      "xA": 0.4
+    },
+    {
+      "name": "Marcus Tavernier",
+      "team": "Fludeskum",
+      "club": "BOU",
+      "position": "M",
+      "goals": 5,
+      "xG": 4.3,
+      "assists": 1,
+      "xA": 2.4
+    },
+    {
+      "name": "Martin Odegaard",
+      "team": "Hjalteyri FC",
+      "club": "ARS",
+      "position": "M",
+      "goals": 3,
+      "xG": 2.4,
+      "assists": 1,
+      "xA": 2.9
+    },
+    {
+      "name": "Martin Zubimendi",
+      "team": null,
+      "club": "ARS",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Mason Mount",
+      "team": null,
+      "club": "MUN",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.9,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Mateus Fernandes",
+      "team": "Boltavörðuheiði",
+      "club": "TOT",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.3,
+      "assists": 0,
+      "xA": 1
+    },
+    {
+      "name": "Matheus Cunha",
+      "team": "Fótakurlarinn",
+      "club": "MUN",
+      "position": "F",
+      "goals": 1,
+      "xG": 1.5,
+      "assists": 2,
+      "xA": 1.3
+    },
+    {
+      "name": "Matheus Nunes",
+      "team": null,
+      "club": "MCI",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0.6
+    },
+    {
+      "name": "Mathias Jensen",
+      "team": null,
+      "club": "BRF",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 1,
+      "xA": 0.7
+    },
+    {
+      "name": "Mathys Tel",
+      "team": null,
+      "club": "TOT",
+      "position": "F",
+      "goals": 1,
+      "xG": 0.6,
+      "assists": 0,
+      "xA": 0.5
+    },
+    {
+      "name": "Matias Fernandez-Pardo",
+      "team": "Mosi frændi",
+      "club": "NEW",
+      "position": "F",
+      "goals": 0,
+      "xG": 0.6,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Mats Wieffer",
+      "team": null,
+      "club": "BHA",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Matt Crooks",
+      "team": null,
+      "club": "HUL",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Matt Grimes",
+      "team": null,
+      "club": "COV",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.3
+    },
+    {
+      "name": "Matteo Ruggeri",
+      "team": null,
+      "club": "AVL",
+      "position": "D",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Matthijs de Ligt",
+      "team": null,
+      "club": "MUN",
+      "position": "D",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Matty Cash",
+      "team": null,
+      "club": "AVL",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Maxence Lacroix",
+      "team": null,
+      "club": "CHE",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.4,
+      "assists": 1,
+      "xA": 0.2
+    },
+    {
+      "name": "Maxim De Cuyper",
+      "team": "Boltavörðuheiði",
+      "club": "BHA",
+      "position": "D",
+      "goals": 2,
+      "xG": 2.4,
+      "assists": 3,
+      "xA": 1.9
+    },
+    {
+      "name": "Merlin Röhl",
+      "team": null,
+      "club": "EVE",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0.3
+    },
+    {
+      "name": "Michael Kayode",
+      "team": "Hekla",
+      "club": "BRF",
+      "position": "D",
+      "goals": 1,
+      "xG": 1,
+      "assists": 0,
+      "xA": 0.8
+    },
+    {
+      "name": "Michael Keane",
+      "team": null,
+      "club": "EVE",
+      "position": "D",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Micky van de Ven",
+      "team": null,
+      "club": "TOT",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.7,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Mikel Merino",
+      "team": null,
+      "club": "ARS",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.8,
+      "assists": 0,
+      "xA": 0.4
+    },
+    {
+      "name": "Mikey Moore",
+      "team": null,
+      "club": "TOT",
+      "position": "F",
+      "goals": 0,
+      "xG": 0.4,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Mikkel Damsgaard",
+      "team": "Berandi",
+      "club": "BRF",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.3,
+      "assists": 0,
+      "xA": 1.7
+    },
+    {
+      "name": "Milan van Ewijk",
+      "team": null,
+      "club": "COV",
+      "position": "D",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0.6
+    },
+    {
+      "name": "Milos Kerkez",
+      "team": "Mosi frændi",
+      "club": "LIV",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.4
+    },
+    {
+      "name": "Mohamed Belloumi",
+      "team": "Fótakurlarinn",
+      "club": "HUL",
+      "position": "M",
+      "goals": 3,
+      "xG": 1.7,
+      "assists": 3,
+      "xA": 1.4
+    },
+    {
+      "name": "Mohamed-Ali Cho",
+      "team": null,
+      "club": "HUL",
+      "position": "F",
+      "goals": 1,
+      "xG": 0.9,
+      "assists": 0,
+      "xA": 0.9
+    },
+    {
+      "name": "Mohammed Kudus",
+      "team": "Berandi",
+      "club": "TOT",
+      "position": "M",
+      "goals": 0,
+      "xG": 1.3,
+      "assists": 3,
+      "xA": 1.1
+    },
+    {
+      "name": "Moises Caicedo",
+      "team": "Tevatnið",
+      "club": "CHE",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Morgan Gibbs-White",
+      "team": "Fótakurlarinn",
+      "club": "NOT",
+      "position": "M",
+      "goals": 1,
+      "xG": 2.8,
+      "assists": 3,
+      "xA": 2.7
+    },
+    {
+      "name": "Morgan Rogers",
+      "team": "Team villist",
+      "club": "CHE",
+      "position": "M",
+      "goals": 5,
+      "xG": 3.3,
+      "assists": 2,
+      "xA": 1.7
+    },
+    {
+      "name": "Murillo",
+      "team": "Folar Jóns",
+      "club": "NOT",
+      "position": "D",
+      "goals": 0,
+      "xG": 1.3,
+      "assists": 1,
+      "xA": 0.7
+    },
+    {
+      "name": "Myles Lewis-Skelly",
+      "team": null,
+      "club": "ARS",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.6
+    },
+    {
+      "name": "Nathan Collins",
+      "team": null,
+      "club": "BRF",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.5,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Neco Williams",
+      "team": "Berandi",
+      "club": "NOT",
+      "position": "D",
+      "goals": 1,
+      "xG": 1,
+      "assists": 0,
+      "xA": 1.2
+    },
+    {
+      "name": "Nick Woltemade",
+      "team": null,
+      "club": "NEW",
+      "position": "F",
+      "goals": 0,
+      "xG": 0,
+      "assists": 1,
+      "xA": 0
+    },
+    {
+      "name": "Nico Elvedi",
+      "team": null,
+      "club": "LEE",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.6,
+      "assists": 0,
+      "xA": 0.8
+    },
+    {
+      "name": "Nico González",
+      "team": null,
+      "club": "NEW",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 1,
+      "xA": 0.6
+    },
+    {
+      "name": "Nico O'Reilly",
+      "team": "Fludeskum",
+      "club": "MCI",
+      "position": "D",
+      "goals": 0,
+      "xG": 1.5,
+      "assists": 0,
+      "xA": 0.7
+    },
+    {
+      "name": "Nicolas Jackson",
+      "team": "Fludeskum",
+      "club": "AVL",
+      "position": "F",
+      "goals": 6,
+      "xG": 3.7,
+      "assists": 1,
+      "xA": 1.1
+    },
+    {
+      "name": "Nikola Milenkovic",
+      "team": null,
+      "club": "NOT",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Nilson Angulo",
+      "team": null,
+      "club": "SUN",
+      "position": "M",
+      "goals": 1,
+      "xG": 0.8,
+      "assists": 1,
+      "xA": 0.3
+    },
+    {
+      "name": "Noah Okafor",
+      "team": "Folar Jóns",
+      "club": "LEE",
+      "position": "F",
+      "goals": 4,
+      "xG": 1.1,
+      "assists": 0,
+      "xA": 0.5
+    },
+    {
+      "name": "Noah Sadiki",
+      "team": null,
+      "club": "SUN",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.4,
+      "assists": 0,
+      "xA": 0.4
+    },
+    {
+      "name": "Nobel Mendy",
+      "team": null,
+      "club": "HUL",
+      "position": "D",
+      "goals": 1,
+      "xG": 0.7,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Noni Madueke",
+      "team": "Boltavörðuheiði",
+      "club": "ARS",
+      "position": "M",
+      "goals": 2,
+      "xG": 1.3,
+      "assists": 0,
+      "xA": 1.6
+    },
+    {
+      "name": "Nordi Mukiele",
+      "team": "Boltavörðuheiði",
+      "club": "SUN",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.8,
+      "assists": 0,
+      "xA": 0.4
+    },
+    {
+      "name": "Noussair Mazraoui",
+      "team": null,
+      "club": "MUN",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 1,
+      "xA": 0.1
+    },
+    {
+      "name": "Ola Aina",
+      "team": null,
+      "club": "NOT",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0.6
+    },
+    {
+      "name": "Oliver McBurnie",
+      "team": "Hekla",
+      "club": "HUL",
+      "position": "F",
+      "goals": 4,
+      "xG": 3.4,
+      "assists": 2,
+      "xA": 0.3
+    },
+    {
+      "name": "Olivier Boscagli",
+      "team": "Berandi",
+      "club": "BHA",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 1,
+      "xA": 1.3
+    },
+    {
+      "name": "Omar Alderete",
+      "team": null,
+      "club": "SUN",
+      "position": "D",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Omar Marmoush",
+      "team": null,
+      "club": "TOT",
+      "position": "F",
+      "goals": 1,
+      "xG": 1.1,
+      "assists": 0,
+      "xA": 0.3
+    },
+    {
+      "name": "Oscar Bobb",
+      "team": "Hjalteyri FC",
+      "club": "FUL",
+      "position": "M",
+      "goals": 1,
+      "xG": 2.1,
+      "assists": 1,
+      "xA": 1.8
+    },
+    {
+      "name": "Ousmane Diomande",
+      "team": null,
+      "club": "NOT",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Pascal Gross",
+      "team": "Hekla",
+      "club": "BHA",
+      "position": "M",
+      "goals": 4,
+      "xG": 3.1,
+      "assists": 4,
+      "xA": 2.6
+    },
+    {
+      "name": "Pascal Struijk",
+      "team": null,
+      "club": "BHA",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.3,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Patrick Dorgu",
+      "team": "Fótakurlarinn",
+      "club": "MUN",
+      "position": "D",
+      "goals": 1,
+      "xG": 1.1,
+      "assists": 2,
+      "xA": 0.3
+    },
+    {
+      "name": "Pau Torres",
+      "team": null,
+      "club": "AVL",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.4,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Pedro Neto",
+      "team": "Fótakurlarinn",
+      "club": "CHE",
+      "position": "F",
+      "goals": 3,
+      "xG": 1.8,
+      "assists": 2,
+      "xA": 1.4
+    },
+    {
+      "name": "Pedro Porro",
+      "team": "Boltavörðuheiði",
+      "club": "TOT",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.6,
+      "assists": 1,
+      "xA": 0.6
+    },
+    {
+      "name": "Pep Chavarría",
+      "team": null,
+      "club": "CHE",
+      "position": "D",
+      "goals": 0,
+      "xG": 0,
+      "assists": 1,
+      "xA": 0.5
+    },
+    {
+      "name": "Phil Foden",
+      "team": "Hjalteyri FC",
+      "club": "MCI",
+      "position": "M",
+      "goals": 1,
+      "xG": 2.4,
+      "assists": 2,
+      "xA": 1.7
+    },
+    {
+      "name": "Promise David",
+      "team": null,
+      "club": "BHA",
+      "position": "F",
+      "goals": 0,
+      "xG": 0.4,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Quinten Timber",
+      "team": null,
+      "club": "CRY",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.5,
+      "assists": 1,
+      "xA": 0.2
+    },
+    {
+      "name": "Rayan",
+      "team": "Folar Jóns",
+      "club": "BOU",
+      "position": "F",
+      "goals": 1,
+      "xG": 3.1,
+      "assists": 0,
+      "xA": 0.9
+    },
+    {
+      "name": "Rayan Cherki",
+      "team": "Tevatnið",
+      "club": "MCI",
+      "position": "M",
+      "goals": 5,
+      "xG": 2,
+      "assists": 2,
+      "xA": 1.9
+    },
+    {
+      "name": "Reece James",
+      "team": null,
+      "club": "CHE",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.3,
+      "assists": 0,
+      "xA": 0.3
+    },
+    {
+      "name": "Regan Slater",
+      "team": null,
+      "club": "HUL",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.3,
+      "assists": 1,
+      "xA": 0.9
+    },
+    {
+      "name": "Reinildo",
+      "team": null,
+      "club": "SUN",
+      "position": "D",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0.4
+    },
+    {
+      "name": "Riccardo Calafiori",
+      "team": "Folar Jóns",
+      "club": "ARS",
+      "position": "D",
+      "goals": 1,
+      "xG": 1.3,
+      "assists": 2,
+      "xA": 1
+    },
+    {
+      "name": "Rico Lewis",
+      "team": null,
+      "club": "MCI",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Rio Ngumoha",
+      "team": "Boltavörðuheiði",
+      "club": "LIV",
+      "position": "F",
+      "goals": 1,
+      "xG": 1,
+      "assists": 1,
+      "xA": 1.3
+    },
+    {
+      "name": "Rodrigo Bentancur",
+      "team": null,
+      "club": "TOT",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.4,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Rodrigo Muniz",
+      "team": null,
+      "club": "FUL",
+      "position": "F",
+      "goals": 2,
+      "xG": 1,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Romaine Mundle",
+      "team": null,
+      "club": "SUN",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Romeo Lavia",
+      "team": "Mosi frændi",
+      "club": "CHE",
+      "position": "M",
+      "goals": 1,
+      "xG": 0.8,
+      "assists": 1,
+      "xA": 0.2
+    },
+    {
+      "name": "Ronald Araujo",
+      "team": "Hekla",
+      "club": "LIV",
+      "position": "D",
+      "goals": 0,
+      "xG": 1,
+      "assists": 0,
+      "xA": 0.3
+    },
+    {
+      "name": "Ross Barkley",
+      "team": null,
+      "club": "AVL",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.7,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Ruben Dias",
+      "team": null,
+      "club": "MCI",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.9,
+      "assists": 0,
+      "xA": 0.9
+    },
+    {
+      "name": "Ryan Christie",
+      "team": null,
+      "club": "BOU",
+      "position": "M",
+      "goals": 0,
+      "xG": 1.1,
+      "assists": 0,
+      "xA": 0.8
+    },
+    {
+      "name": "Ryan Giles",
+      "team": null,
+      "club": "HUL",
+      "position": "D",
+      "goals": 0,
+      "xG": 0,
+      "assists": 1,
+      "xA": 0.5
+    },
+    {
+      "name": "Ryan Gravenberch",
+      "team": null,
+      "club": "LIV",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 1,
+      "xA": 0.2
+    },
+    {
+      "name": "Ryan McAidoo",
+      "team": null,
+      "club": "MCI",
+      "position": "F",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Ryan Sessegnon",
+      "team": null,
+      "club": "FUL",
+      "position": "D",
+      "goals": 1,
+      "xG": 0.3,
+      "assists": 0,
+      "xA": 0.5
+    },
+    {
+      "name": "Ryan Yates",
+      "team": null,
+      "club": "NOT",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.3,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Sander Berge",
+      "team": null,
+      "club": "FUL",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.3,
+      "assists": 1,
+      "xA": 0.6
+    },
+    {
+      "name": "Sandro Tonali",
+      "team": "Mosi frændi",
+      "club": "TOT",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.4,
+      "assists": 1,
+      "xA": 1.3
+    },
+    {
+      "name": "Sasa Lukic",
+      "team": null,
+      "club": "IPS",
+      "position": "M",
+      "goals": 0,
+      "xG": 0,
+      "assists": 1,
+      "xA": 0.5
+    },
+    {
+      "name": "Savio",
+      "team": "Boltavörðuheiði",
+      "club": "TOT",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.6,
+      "assists": 0,
+      "xA": 1
+    },
+    {
+      "name": "Sean Longstaff",
+      "team": null,
+      "club": "LEE",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.5,
+      "assists": 0,
+      "xA": 0.4
+    },
+    {
+      "name": "Sean Steur",
+      "team": null,
+      "club": "NEW",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Semi Ajayi",
+      "team": "Fludeskum",
+      "club": "HUL",
+      "position": "D",
+      "goals": 1,
+      "xG": 0.8,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Sepp van den Berg",
+      "team": "Hekla",
+      "club": "BRF",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Shea Charles",
+      "team": null,
+      "club": "FUL",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.7,
+      "assists": 0,
+      "xA": 0.8
+    },
+    {
+      "name": "Shea Lacey",
+      "team": null,
+      "club": "MUN",
+      "position": "F",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Sidiki Cherif",
+      "team": null,
+      "club": "COV",
+      "position": "F",
+      "goals": 1,
+      "xG": 0.4,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Sorba Thomas",
+      "team": null,
+      "club": "HUL",
+      "position": "F",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 1,
+      "xA": 0.7
+    },
+    {
+      "name": "Stephen Mfuni",
+      "team": null,
+      "club": "COV",
+      "position": "D",
+      "goals": 1,
+      "xG": 0.4,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Sven Botman",
+      "team": null,
+      "club": "NEW",
+      "position": "D",
+      "goals": 1,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Taiwo Awoniyi",
+      "team": null,
+      "club": "COV",
+      "position": "F",
+      "goals": 2,
+      "xG": 2.9,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Tarik Muharemovic",
+      "team": "Mosi frændi",
+      "club": "LEE",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.6,
+      "assists": 2,
+      "xA": 0.2
+    },
+    {
+      "name": "Tatsuhiro Sakamoto",
+      "team": null,
+      "club": "COV",
+      "position": "M",
+      "goals": 2,
+      "xG": 0.7,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Taylor Harwood-Bellis",
+      "team": null,
+      "club": "AVL",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Thierno Barry",
+      "team": "Fótakurlarinn",
+      "club": "EVE",
+      "position": "F",
+      "goals": 6,
+      "xG": 7.4,
+      "assists": 1,
+      "xA": 0.5
+    },
+    {
+      "name": "Thomas Meunier",
+      "team": null,
+      "club": "SUN",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.5,
+      "assists": 1,
+      "xA": 0.7
+    },
+    {
+      "name": "Tim Iroegbunam",
+      "team": null,
+      "club": "HUL",
+      "position": "M",
+      "goals": 1,
+      "xG": 0.5,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Timothy Castagne",
+      "team": null,
+      "club": "FUL",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.8,
+      "assists": 1,
+      "xA": 1
+    },
+    {
+      "name": "Tom Cairney",
+      "team": null,
+      "club": "FUL",
+      "position": "M",
+      "goals": 0,
+      "xG": 0,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Trai Hume",
+      "team": null,
+      "club": "SUN",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.6,
+      "assists": 0,
+      "xA": 0.4
+    },
+    {
+      "name": "Tyler Adams",
+      "team": null,
+      "club": "BOU",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Tyler Dibling",
+      "team": null,
+      "club": "EVE",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.6
+    },
+    {
+      "name": "Tyrick Mitchell",
+      "team": null,
+      "club": "CRY",
+      "position": "D",
+      "goals": 2,
+      "xG": 0.8,
+      "assists": 0,
+      "xA": 1
+    },
+    {
+      "name": "Tyrique George",
+      "team": "Berandi",
+      "club": "EVE",
+      "position": "F",
+      "goals": 1,
+      "xG": 0.6,
+      "assists": 0,
+      "xA": 1.2
+    },
+    {
+      "name": "Tyrone Mings",
+      "team": null,
+      "club": "AVL",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0
+    },
+    {
+      "name": "Valentin Barco",
+      "team": null,
+      "club": "CHE",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.6,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Victor Muñoz",
+      "team": "Hjalteyri FC",
+      "club": "LIV",
+      "position": "F",
+      "goals": 3,
+      "xG": 1.3,
+      "assists": 0,
+      "xA": 0.5
+    },
+    {
+      "name": "Victor Torp",
+      "team": null,
+      "club": "COV",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.3,
+      "assists": 1,
+      "xA": 0.3
+    },
+    {
+      "name": "Viktor Gyökeres",
+      "team": "Team villist",
+      "club": "ARS",
+      "position": "F",
+      "goals": 0,
+      "xG": 0.1,
+      "assists": 1,
+      "xA": 0.5
+    },
+    {
+      "name": "Virgil van Dijk",
+      "team": "Berandi",
+      "club": "LIV",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.6,
+      "assists": 0,
+      "xA": 0.3
+    },
+    {
+      "name": "Vitalii Mykolenko",
+      "team": "Tevatnið",
+      "club": "EVE",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 1,
+      "xA": 0.6
+    },
+    {
+      "name": "Vitaly Janelt",
+      "team": "Tevatnið",
+      "club": "BRF",
+      "position": "M",
+      "goals": 3,
+      "xG": 0.5,
+      "assists": 0,
+      "xA": 0.8
+    },
+    {
+      "name": "Wesley Fofana",
+      "team": null,
+      "club": "CHE",
+      "position": "D",
+      "goals": 0,
+      "xG": 0.2,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "William Osula",
+      "team": null,
+      "club": "NEW",
+      "position": "F",
+      "goals": 1,
+      "xG": 0.8,
+      "assists": 2,
+      "xA": 0.3
+    },
+    {
+      "name": "Wilson Isidor",
+      "team": null,
+      "club": "SUN",
+      "position": "F",
+      "goals": 1,
+      "xG": 2.3,
+      "assists": 0,
+      "xA": 0.1
+    },
+    {
+      "name": "Xaver Schlager",
+      "team": null,
+      "club": "NOT",
+      "position": "M",
+      "goals": 0,
+      "xG": 0.5,
+      "assists": 2,
+      "xA": 1
+    },
+    {
+      "name": "Yann Gboho",
+      "team": null,
+      "club": "COV",
+      "position": "F",
+      "goals": 1,
+      "xG": 0.3,
+      "assists": 0,
+      "xA": 0.2
+    },
+    {
+      "name": "Yasin Ayari",
+      "team": "Folar Jóns",
+      "club": "BHA",
+      "position": "M",
+      "goals": 3,
+      "xG": 2.6,
+      "assists": 0,
+      "xA": 0.5
+    },
+    {
+      "name": "Yeremy Pino",
+      "team": "Berandi",
+      "club": "CRY",
+      "position": "M",
+      "goals": 2,
+      "xG": 2.1,
+      "assists": 1,
+      "xA": 1.5
+    },
+    {
+      "name": "Yoane Wissa",
+      "team": null,
+      "club": "NEW",
+      "position": "F",
+      "goals": 1,
+      "xG": 3.4,
+      "assists": 1,
+      "xA": 0.2
+    },
+    {
+      "name": "Youri Tielemans",
+      "team": "Hjalteyri FC",
+      "club": "MUN",
+      "position": "M",
+      "goals": 1,
+      "xG": 1,
+      "assists": 1,
+      "xA": 1.2
+    },
+    {
+      "name": "Zian Flemming",
+      "team": null,
+      "club": "IPS",
+      "position": "F",
+      "goals": 2,
+      "xG": 1.8,
+      "assists": 0,
+      "xA": 0
+    }
+  ],
+  "keepers": [
+    {
+      "name": "Alisson Becker",
+      "team": "Fótakurlarinn",
+      "club": "LIV",
+      "conceded": 10,
+      "prevented": 2.1
+    },
+    {
+      "name": "Antonin Kinsky",
+      "team": null,
+      "club": "TOT",
+      "conceded": 11,
+      "prevented": -1.3
+    },
+    {
+      "name": "Bart Verbruggen",
+      "team": "Berandi",
+      "club": "BHA",
+      "conceded": 9,
+      "prevented": 4.8
+    },
+    {
+      "name": "Bernd Leno",
+      "team": null,
+      "club": "FUL",
+      "conceded": 13,
+      "prevented": -0.3
+    },
+    {
+      "name": "Caoimhin Kelleher",
+      "team": "Hjalteyri FC",
+      "club": "BRF",
+      "conceded": 11,
+      "prevented": 1.2
+    },
+    {
+      "name": "Carl Rushworth",
+      "team": null,
+      "club": "COV",
+      "conceded": 21,
+      "prevented": -5.2
+    },
+    {
+      "name": "Christian Walton",
+      "team": null,
+      "club": "IPS",
+      "conceded": 12,
+      "prevented": 1
+    },
+    {
+      "name": "David Raya",
+      "team": "Tevatnið",
+      "club": "ARS",
+      "conceded": 7,
+      "prevented": 1.5
+    },
+    {
+      "name": "Dean Henderson",
+      "team": null,
+      "club": "CRY",
+      "conceded": 16,
+      "prevented": -1.4
+    },
+    {
+      "name": "Djordje Petrovic",
+      "team": "Hekla",
+      "club": "BOU",
+      "conceded": 14,
+      "prevented": -2.1
+    },
+    {
+      "name": "Emiliano Martinez",
+      "team": "Folar Jóns",
+      "club": "CHE",
+      "conceded": 15,
+      "prevented": -0.3
+    },
+    {
+      "name": "Gianluigi Donnarumma",
+      "team": null,
+      "club": "MCI",
+      "conceded": 14,
+      "prevented": 0.2
+    },
+    {
+      "name": "James Trafford",
+      "team": "Mosi frændi",
+      "club": "LEE",
+      "conceded": 9,
+      "prevented": 3.9
+    },
+    {
+      "name": "Jordan Pickford",
+      "team": "Fludeskum",
+      "club": "EVE",
+      "conceded": 14,
+      "prevented": -0.6
+    },
+    {
+      "name": "Konstantinos Tzolakis",
+      "team": "Boltavörðuheiði",
+      "club": "HUL",
+      "conceded": 11,
+      "prevented": 1.9
+    },
+    {
+      "name": "Lukas Hornícek",
+      "team": null,
+      "club": "NEW",
+      "conceded": 18,
+      "prevented": 3.8
+    },
+    {
+      "name": "Matz Sels",
+      "team": null,
+      "club": "NOT",
+      "conceded": 15,
+      "prevented": -1.1
+    },
+    {
+      "name": "Robin Roefs",
+      "team": null,
+      "club": "SUN",
+      "conceded": 17,
+      "prevented": -3
+    },
+    {
+      "name": "Senne Lammens",
+      "team": null,
+      "club": "MUN",
+      "conceded": 23,
+      "prevented": 0
+    },
+    {
+      "name": "Walter Benítez",
+      "team": null,
+      "club": "CRY",
+      "conceded": 11,
+      "prevented": 1
+    },
+    {
+      "name": "Zion Suzuki",
+      "team": "Team villist",
+      "club": "AVL",
+      "conceded": 13,
+      "prevented": 3.7
+    }
+  ]
+}

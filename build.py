@@ -14,36 +14,58 @@ for i,(name,rank,real,w,d,p) in enumerate(teams):
 bars.sort(reverse=True)
 article=f"""
 <div class="meta"><strong>GREINING</strong><span>28. nóvember 2026</span><span>1.–11. umferð</span></div>
-<section class="hero"><div><h1>Dagskráin fyrir dóm</h1><p class="lead">Boltavörðuheiði er í sjötta sæti. Við skiptum um leikjadagskrá og liðið varð efst. Einhver nái í lögfræðing.</p><p class="by"><b class="mark">S</b> Íþróttadeild Sölladeildartíðinda</p></div>
+<section class="hero"><div><h1>Dagskráin fyrir dóm</h1><p class="lead">Boltavörðuheiði er í sjötta sæti. Látum alla mæta öllum og þá er liðið komið í efsta sæti. Einhver nái í lögfræðing.</p><p class="by"><b class="mark">S</b> Íþróttadeild Sölladeildartíðinda</p></div>
 <figure class="pitch"><div class="pitchlines"></div><figcaption>HAPP OG HRAKFÖLL <span>● &nbsp; 11 UMFERÐIR</span></figcaption><div class="versus">
-<div>{badge(1)}<b>+5,2</b><strong>Berandi</strong></div><div>{badge(0)}<b>−5,8</b><strong>Boltavörðuheiði</strong></div></div><small>Deildarstig umfram eða undir væntingum</small></figure></section>
+<div>{badge(1)}<b>+5,2</b><strong>Berandi</strong></div><div>{badge(0)}<b>−5,8</b><strong>Boltavörðuheiði</strong></div></div><small>Munur á deildarstigum og allramótsstigum</small></figure></section>
 <div class="columns"><aside><b>Í fréttinni</b><a href="#drottning">Heppni Beranda</a><a href="#kaera">Kæra af heiðinni</a><a href="#folar">Folarnir sleppa</a><a href="#myndrit">Heppnismælirinn</a><a href="#tafla">Stigataflan</a></aside><div class="story">
-<p class="intro">Hvað ef allir mættu öllum í hverri viku? Þá gæti maður loksins kennt sjálfum sér um tapið. Við prófuðum þetta á fyrstu ellefu umferðum Sölladeildarinnar. Berandi má þakka fyrir að tilraunin hefur engin áhrif á opinberu töfluna.</p>
-<h2 id="drottning">Berandi fær óskamótherjann</h2><p>Í fjórðu umferð skilaði Berandi inn 90,5 stigum. Sjö af níu mögulegum mótherjum hefðu tekið við gjöfinni og kvittað fyrir. Hver bankaði upp á? Tevatnið, með 68,5. Þrjú stig í hús. Það hlýtur að vera gott að þekkja mann í leikjaskrárnefndinni.</p>
-<p>Reyndar skoraði Berandi mest allra í áttundu og elleftu umferð. Þar má leikjadagskráin alveg hætta að taka heiðurinn. En yfir tímabilið hefur hún fært liðinu <strong>5,2 deildarstig umfram væntingar</strong>. Jólakortið skrifar sig sjálft.</p>
-<h2 id="kaera">Boltavörðuheiði leggur fram gögn</h2><p>Fylgiskjal A er þriðja umferð. Boltavörðuheiði skoraði 121 stig og hefði unnið sjö lið. Á hinum vallarhelmingnum stóð hins vegar Mosi frændi með 128,5 og hæsta skor umferðarinnar. Það er nú meira hvað frændfólk getur verið fyrir manni.</p>
-<p>Fylgiskjal B er önnur umferð. Þar dugðu 118,75 stig til að tapa með tveimur gegn Hjalteyri. Eftir ellefu umferðir er Boltavörðuheiði tíu deildarstigum á eftir Beranda. Ef allir mæta öllum er heiðin <em>einu stigi á undan</em>. Kærunefndinni er bent á að taka með sér nesti.</p>
-<h2 id="folar">Folarnir sleppa með skrekkinn</h2><p>Folar Jóns skoruðu 91,5 í sjöttu umferð. Það dugði gegn nákvæmlega tveimur liðum. Annað þeirra var Tevatnið. Lesendur mega giska einu sinni á andstæðinginn. Viku síðar skoruðu Folarnir hins vegar 151,25 og hefðu getað boðið allri deildinni í einu.</p>
-<p>Uppskeran? Áttunda sæti hér. Áttunda sæti í hliðarheiminum. Eftir 99 samanburði hefur vísindunum loksins tekist að staðfesta hvar Folar Jóns eru.</p>
+<p class="intro">Hvað ef allir mættu öllum í hverri viku? Þá gæti maður loksins kennt sjálfum sér um tapið. Við reiknuðum fyrstu ellefu umferðirnar upp á nýtt. Berandi má þakka fyrir að við ráðum engu um stigatöfluna.</p>
+<h2 id="drottning">Berandi fær óskamótherjann</h2><p>Berandi skoraði 90,5 stig í fjórðu umferð. Sjö af níu mótherjum hefðu unnið Beranda þá vikuna. En hver kom í heimsókn? Tevatnið með sín 68,5 stig. Þrjú deildarstig í hús. Það borgar sig að þekkja manninn sem raðar niður leikjunum.</p>
+<p>Í áttundu og elleftu umferð skoraði Berandi reyndar mest allra. Fyrir það á liðið sjálft heiðurinn. Eftir ellefu umferðir hefur Berandi samt fengið <strong>5,2 deildarstig umfram það</strong> sem búast mætti við ef dregið væri um mótherja. Það er víst óhætt að senda manninum jólakort.</p>
+<h2 id="kaera">Boltavörðuheiði fær erfiða mótherja</h2><p>Ef Boltavörðuheiði kærði leikjadagskrána þyrfti liðið ekki að leita lengi að dæmum. Í annarri umferð skoraði Boltavörðuheiði 118,75 stig en tapaði samt fyrir Hjalteyri með tveggja stiga mun.</p>
+<p>Viku síðar skoraði Boltavörðuheiði 121 stig. Það hefði dugað til sigurs gegn sjö af níu mótherjum. En hver beið hinum megin á vellinum? Mosi frændi með 128,5 stig, mest allra í umferðinni. Eftir ellefu umferðir er Boltavörðuheiði tíu deildarstigum á eftir Beranda. Hefðu allir mætt öllum væri Boltavörðuheiði <em>einu stigi á undan Beranda</em>.</p>
+<h2 id="folar">Folarnir sleppa með skrekkinn</h2><p>Í sjöttu umferð skoruðu Folar Jóns 91,5 stig. Það hefði dugað til sigurs gegn tveimur liðum. Annað þeirra var Tevatnið. Hverjum ætli Folarnir hafi mætt? Viku síðar skoruðu þeir 151,25 stig og hefðu getað boðið allri deildinni byrginn í einu.</p>
+<p>Og hvar enda Folar Jóns? Í áttunda sæti í báðum töflum. Það þurfti ekki nema 99 samanburði til að finna þá nákvæmlega þar sem við skildum við þá.</p>
 </div></div>
-<section class="stats" id="myndrit"><h2>Heppnismælirinn</h2><p>Munurinn á fengnum deildarstigum og væntum stigum með handahófskenndum mótherja.</p><div class="legend"><span>● &nbsp; Óheppni</span><span>● &nbsp; Heppni</span></div>{''.join(b for _,b in bars)}</section>
-<section id="tafla"><h2>Stigataflan úr hliðarheiminum</h2><p>Allramótsstig eru meðaltal deildarstiga gegn öllum mögulegum mótherjum í hverri umferð, lögð saman yfir tímabilið. <a href="/saga/#allramotsstig">Sjá formúlu og dæmi fyrir 10 og 12 lið.</a> 99 viðureignir á lið. Berandi og Team villist deila öðru sæti.</p><div class="scroll" tabindex="0" aria-label="Stigatafla, flettanleg til hliðar"><table><thead><tr><th>Sæti</th><th>Lið</th><th>S–J–T</th><th>Raunsæti</th><th>Deildarstig</th><th>Allramótsstig</th><th>Munur</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div><details><summary>Hvernig reiknuðum við þetta?</summary><p>Við bárum lokaskor hvers liðs saman við skor hinna níu í sömu umferð, með sjálfvirkum innáskiptingum Fantrax. Sigur gefur þrjú stig, jafntefli eitt og tap ekkert. Allramótsstig eru samanlögð stig úr þessum 99 viðureignum deilt með níu. Munurinn sýnir hve mörgum stigum meira eða minna liðið fékk gegn raunverulegum mótherjum sínum. S–J–T stendur fyrir sigra, jafntefli og töp.</p></details><p class="source">Heimild: <a href="https://www.fantrax.com/fantasy/league/8qomzc1pmr4opt2u/standings;view=SCHEDULE">Úrslit Sölladeildarinnar á Fantrax</a></p></section>
+<section class="stats" id="myndrit"><h2>Heppnismælirinn</h2><p>Hve miklu munaði um leikjadagskrána? Jákvæð tala merkir að liðið fékk fleiri deildarstig en búast mætti við ef dregið væri um mótherja í hverri umferð.</p><div class="legend"><span>● &nbsp; Óheppni</span><span>● &nbsp; Heppni</span></div>{''.join(b for _,b in bars)}</section>
+<section id="tafla"><h2>Stigataflan úr hliðarheiminum</h2><p>Í hverri umferð reiknum við hve mörg deildarstig liðið hefði fengið að meðaltali gegn hinum níu liðunum. Við leggjum þessi meðaltöl saman og köllum útkomuna allramótsstig. <a href="/saga/#allramotsstig">Sjá formúlu og dæmi fyrir 10 og 12 lið.</a> Eftir ellefu umferðir eru viðureignirnar orðnar 99 á hvert lið. Berandi og Team villist deila öðru sæti.</p><div class="scroll" tabindex="0" aria-label="Stigatafla sem má fletta til hliðar"><table><thead><tr><th>Sæti</th><th>Lið</th><th>S–J–T</th><th>Sæti í deild</th><th>Deildarstig</th><th>Allramótsstig</th><th>Munur</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div><details><summary>Hvernig reiknuðum við þetta?</summary><p>Við bárum stig hvers liðs saman við stig hinna níu í sömu umferð. Sjálfvirkar innáskiptingar á Fantrax eru teknar með í reikninginn. Sigur gefur þrjú stig, jafntefli eitt og tap ekkert. Til að fá allramótsstigin deilum við samanlögðum stigum úr þessum 99 viðureignum með níu. Í síðasta dálkinum drögum við allramótsstigin frá deildarstigunum. S–J–T stendur fyrir sigra, jafntefli og töp.</p></details><p class="source">Heimild: <a href="https://www.fantrax.com/fantasy/league/8qomzc1pmr4opt2u/standings;view=SCHEDULE">Úrslit Sölladeildarinnar á Fantrax</a></p></section>
 """
-html=f'''<!doctype html><html lang="is"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dagskráin fyrir dóm · Sölladeildartíðindi</title><meta name="description" content="Hver græðir á leikjadagskránni í Sölladeildinni? Öll tíu liðin mætast í hverri umferð í nýrri stigatöflu."><link rel="stylesheet" href="/style.css"><body><header><div class="wrap head"><a class="brand" href="/">Sölladeildartíðindi<span>.</span></a><div>ÍÞRÓTTAFRÉTTIR <b>/</b> 2026–27</div></div></header><nav></nav><main class="wrap"><article>{article}</article></main><footer><div class="wrap"><strong>Sölladeildartíðindi.</strong><span>Keppnistímabilið 2026–27</span></div></footer></body></html>'''
+html=f'''<!doctype html><html lang="is"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dagskráin fyrir dóm · Sölladeildartíðindi</title><meta name="description" content="Hver græðir á leikjadagskránni í Sölladeildinni? Við reiknum út hvernig taflan liti út ef öll tíu liðin mættust í hverri umferð."><link rel="stylesheet" href="/style.css"><body><header><div class="wrap head"><a class="brand" href="/">Sölladeildartíðindi<span>.</span></a><div>ÍÞRÓTTAFRÉTTIR <b>/</b> 2026–27</div></div></header><nav></nav><main class="wrap"><article>{article}</article></main><footer><div class="wrap"><strong>Sölladeildartíðindi.</strong><span>Keppnistímabilið 2026–27</span></div></footer></body></html>'''
 (root/post).mkdir(parents=True,exist_ok=True)
 (root/post/'index.html').write_text(html)
 opener_slug = "frettir/hver-tekur-hornid"
 opener_title = "Hver tekur hornið?"
 opener = Path(__file__).with_name("opener.html").read_text()
 opener_link = f'<h2><a href="/{opener_slug}/">{opener_title}</a></h2>'
-(root/'index.html').write_text(html.replace('</main>', opener.replace('{headline}', opener_link) + '</main>'))
+draft_title = "McGinn fór á vitlausa bryggju"
+draft_path = "frettir/draftid-2026"
+draft_dir = root / draft_path
+draft_dir.mkdir(parents=True, exist_ok=True)
+draft = Path(__file__).with_name("draft_news.html").read_text()
+draft_description = "Bruno fór fyrstur og Wood síðastur. Á Hjalteyri vantar einn Skota."
+def draft_metadata(page):
+    page = page.replace("<title>Dagskráin fyrir dóm ·", f"<title>{draft_title} ·")
+    return page.replace('Hver græðir á leikjadagskránni í Sölladeildinni? Við reiknum út hvernig taflan liti út ef öll tíu liðin mættust í hverri umferð.', draft_description)
+
+draft_story = draft.replace("{headline}", f"<h1>{draft_title}</h1>")
+(draft_dir/"index.html").write_text(draft_metadata(html.replace(f"<article>{article}</article>", draft_story)))
+draft_link = f'<h2><a href="/{draft_path}/">{draft_title}</a></h2>'
+older_stories = opener.replace("{headline}", opener_link) + draft.replace("{headline}", draft_link)
+front = html.replace("<h1>Dagskráin fyrir dóm</h1>", f'<h1><a href="/{post}/">Dagskráin fyrir dóm</a></h1>')
+(root/"index.html").write_text(front.replace("</main>", older_stories + "</main>"))
 opener_directory = root / opener_slug
 opener_directory.mkdir(parents=True, exist_ok=True)
 opener_page = html.replace(f"<article>{article}</article>", opener.replace('{headline}', f'<h1>{opener_title}</h1>'))
 opener_page = opener_page.replace('Dagskráin fyrir dóm ·', opener_title + ' ·').replace(
-    'Hver græðir á leikjadagskránni í Sölladeildinni? Öll tíu liðin mætast í hverri umferð í nýrri stigatöflu.',
+    'Hver græðir á leikjadagskránni í Sölladeildinni? Við reiknum út hvernig taflan liti út ef öll tíu liðin mættust í hverri umferð.',
     'Upphitun fyrir fyrstu umferð Sölladeildarinnar eftir draftið 2026.')
 (opener_directory/'index.html').write_text(opener_page)
 
 from navigation import update_navigation
+from team_pages import build_team_pages
+from opta import build_opta
+build_team_pages(root, html)
+build_opta(root, html)
 update_navigation(root)
+
+from cup_squads import build_cup_squads
+build_cup_squads(root)

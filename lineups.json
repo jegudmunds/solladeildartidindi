@@ -1,0 +1,1298 @@
+{
+  "week": 12,
+  "date": "2026-11-28",
+  "teams": {
+    "Berandi": [
+      {
+        "name": "Bart Verbruggen",
+        "position": "G",
+        "bench": false,
+        "points": 118.25,
+        "games": 11,
+        "club": "BHA"
+      },
+      {
+        "name": "Olivier Boscagli",
+        "position": "D",
+        "bench": false,
+        "points": 125.25,
+        "games": 11,
+        "club": "BHA"
+      },
+      {
+        "name": "Anan Khalaili",
+        "position": "D",
+        "bench": false,
+        "points": 97.25,
+        "games": 11,
+        "club": "CRY"
+      },
+      {
+        "name": "Chris Richards",
+        "position": "D",
+        "bench": false,
+        "points": 73.25,
+        "games": 11,
+        "club": "CRY"
+      },
+      {
+        "name": "Virgil van Dijk",
+        "position": "D",
+        "bench": false,
+        "points": 117.75,
+        "games": 11,
+        "club": "LIV"
+      },
+      {
+        "name": "Neco Williams",
+        "position": "D",
+        "bench": false,
+        "points": 120.25,
+        "games": 12,
+        "club": "NOT"
+      },
+      {
+        "name": "Mohammed Kudus",
+        "position": "M",
+        "bench": false,
+        "points": 88.0,
+        "games": 10,
+        "club": "TOT"
+      },
+      {
+        "name": "Yeremy Pino",
+        "position": "M",
+        "bench": false,
+        "points": 95.0,
+        "games": 11,
+        "club": "CRY"
+      },
+      {
+        "name": "Florian Wirtz",
+        "position": "M",
+        "bench": false,
+        "points": 159.0,
+        "games": 11,
+        "club": "LIV"
+      },
+      {
+        "name": "Tyrique George",
+        "position": "F",
+        "bench": false,
+        "points": 83.0,
+        "games": 11,
+        "club": "EVE"
+      },
+      {
+        "name": "Alexander Isak",
+        "position": "F",
+        "bench": false,
+        "points": 123.0,
+        "games": 10,
+        "club": "LIV"
+      },
+      {
+        "name": "Jarrad Branthwaite",
+        "position": "D",
+        "bench": true,
+        "points": 114.25,
+        "games": 10,
+        "club": "EVE"
+      },
+      {
+        "name": "Dara O'Shea",
+        "position": "D",
+        "bench": true,
+        "points": 97.5,
+        "games": 12,
+        "club": "IPS"
+      },
+      {
+        "name": "Mikkel Damsgaard",
+        "position": "M",
+        "bench": true,
+        "points": 69.0,
+        "games": 10,
+        "club": "BRF"
+      },
+      {
+        "name": "Joshua King",
+        "position": "M",
+        "bench": true,
+        "points": 85.5,
+        "games": 11,
+        "club": "FUL"
+      },
+      {
+        "name": "Jack Rudoni",
+        "position": "M",
+        "bench": true,
+        "points": 136.5,
+        "games": 12,
+        "club": "COV"
+      }
+    ],
+    "Boltavörðuheiði": [
+      {
+        "name": "Konstantinos Tzolakis",
+        "position": "G",
+        "bench": false,
+        "points": 156.0,
+        "games": 11,
+        "club": "HUL"
+      },
+      {
+        "name": "Maxim De Cuyper",
+        "position": "D",
+        "bench": false,
+        "points": 148.5,
+        "games": 11,
+        "club": "BHA"
+      },
+      {
+        "name": "James Hill",
+        "position": "D",
+        "bench": false,
+        "points": 142.75,
+        "games": 11,
+        "club": "BOU"
+      },
+      {
+        "name": "Nordi Mukiele",
+        "position": "D",
+        "bench": false,
+        "points": 94.75,
+        "games": 9,
+        "club": "SUN"
+      },
+      {
+        "name": "Pedro Porro",
+        "position": "D",
+        "bench": false,
+        "points": 52.75,
+        "games": 7,
+        "club": "TOT"
+      },
+      {
+        "name": "Eberechi Eze",
+        "position": "M",
+        "bench": false,
+        "points": 27.5,
+        "games": 8,
+        "club": "ARS"
+      },
+      {
+        "name": "Noni Madueke",
+        "position": "M",
+        "bench": false,
+        "points": 95.5,
+        "games": 8,
+        "club": "ARS"
+      },
+      {
+        "name": "Mateus Fernandes",
+        "position": "M",
+        "bench": false,
+        "points": 60.0,
+        "games": 11,
+        "club": "TOT"
+      },
+      {
+        "name": "Savio",
+        "position": "M",
+        "bench": false,
+        "points": 53.5,
+        "games": 5,
+        "club": "TOT"
+      },
+      {
+        "name": "Bradley Barcola",
+        "position": "F",
+        "bench": false,
+        "points": 71.5,
+        "games": 9,
+        "club": "LIV"
+      },
+      {
+        "name": "Antoine Semenyo",
+        "position": "F",
+        "bench": false,
+        "points": 77.0,
+        "games": 7,
+        "club": "MCI"
+      },
+      {
+        "name": "Jaidon Anthony",
+        "position": "M",
+        "bench": true,
+        "points": 89.0,
+        "games": 11,
+        "club": "BRF"
+      },
+      {
+        "name": "Enzo Fernandez",
+        "position": "M",
+        "bench": true,
+        "points": 65.0,
+        "games": 10,
+        "club": "MCI"
+      },
+      {
+        "name": "Dango Ouattara",
+        "position": "M",
+        "bench": true,
+        "points": 95.0,
+        "games": 12,
+        "club": "BRF"
+      },
+      {
+        "name": "Anton Stach",
+        "position": "M",
+        "bench": true,
+        "points": 86.5,
+        "games": 11,
+        "club": "LEE"
+      },
+      {
+        "name": "Rio Ngumoha",
+        "position": "F",
+        "bench": true,
+        "points": 43.5,
+        "games": 9,
+        "club": "LIV"
+      }
+    ],
+    "Fludeskum": [
+      {
+        "name": "Jordan Pickford",
+        "position": "G",
+        "bench": false,
+        "points": 91.75,
+        "games": 11,
+        "club": "EVE"
+      },
+      {
+        "name": "David Affengruber",
+        "position": "D",
+        "bench": false,
+        "points": 73.25,
+        "games": 8,
+        "club": "FUL"
+      },
+      {
+        "name": "Semi Ajayi",
+        "position": "D",
+        "bench": false,
+        "points": 94.5,
+        "games": 11,
+        "club": "HUL"
+      },
+      {
+        "name": "James Tarkowski",
+        "position": "D",
+        "bench": false,
+        "points": 132.0,
+        "games": 11,
+        "club": "EVE"
+      },
+      {
+        "name": "Ismaila Sarr",
+        "position": "M",
+        "bench": false,
+        "points": 0.0,
+        "games": 2,
+        "club": "CRY"
+      },
+      {
+        "name": "Alex Iwobi",
+        "position": "M",
+        "bench": false,
+        "points": 108.0,
+        "games": 11,
+        "club": "FUL"
+      },
+      {
+        "name": "Justin Kluivert",
+        "position": "M",
+        "bench": false,
+        "points": 84.0,
+        "games": 9,
+        "club": "BOU"
+      },
+      {
+        "name": "Johan Manzambi",
+        "position": "M",
+        "bench": false,
+        "points": 85.5,
+        "games": 9,
+        "club": "AVL"
+      },
+      {
+        "name": "Marcus Tavernier",
+        "position": "M",
+        "bench": false,
+        "points": 149.0,
+        "games": 11,
+        "club": "BOU"
+      },
+      {
+        "name": "Nicolas Jackson",
+        "position": "F",
+        "bench": false,
+        "points": 123.0,
+        "games": 11,
+        "club": "AVL"
+      },
+      {
+        "name": "Joao Pedro",
+        "position": "F",
+        "bench": false,
+        "points": 98.5,
+        "games": 6,
+        "club": "CHE"
+      },
+      {
+        "name": "Nico O'Reilly",
+        "position": "D",
+        "bench": true,
+        "points": 38.25,
+        "games": 9,
+        "club": "MCI"
+      },
+      {
+        "name": "James Maddison",
+        "position": "M",
+        "bench": true,
+        "points": 27.5,
+        "games": 7,
+        "club": "TOT"
+      },
+      {
+        "name": "James Mcatee",
+        "position": "M",
+        "bench": true,
+        "points": 91.0,
+        "games": 12,
+        "club": "NOT"
+      },
+      {
+        "name": "Eli Kroupi",
+        "position": "F",
+        "bench": true,
+        "points": 17.0,
+        "games": 4,
+        "club": "BOU"
+      },
+      {
+        "name": "Kevin Schade",
+        "position": "F",
+        "bench": true,
+        "points": 91.0,
+        "games": 12,
+        "club": "BRF"
+      }
+    ],
+    "Folar Jóns": [
+      {
+        "name": "Emiliano Martinez",
+        "position": "G",
+        "bench": false,
+        "points": 93.0,
+        "games": 8,
+        "club": "CHE"
+      },
+      {
+        "name": "Riccardo Calafiori",
+        "position": "D",
+        "bench": false,
+        "points": 119.75,
+        "games": 11,
+        "club": "ARS"
+      },
+      {
+        "name": "Lewis Dunk",
+        "position": "D",
+        "bench": false,
+        "points": 91.5,
+        "games": 10,
+        "club": "BHA"
+      },
+      {
+        "name": "Murillo",
+        "position": "D",
+        "bench": false,
+        "points": 105.75,
+        "games": 12,
+        "club": "NOT"
+      },
+      {
+        "name": "Marcos Senesi",
+        "position": "D",
+        "bench": false,
+        "points": 33.25,
+        "games": 3,
+        "club": "TOT"
+      },
+      {
+        "name": "Yasin Ayari",
+        "position": "M",
+        "bench": false,
+        "points": 85.5,
+        "games": 10,
+        "club": "BHA"
+      },
+      {
+        "name": "Iliman Ndiaye",
+        "position": "M",
+        "bench": false,
+        "points": 98.0,
+        "games": 11,
+        "club": "MCI"
+      },
+      {
+        "name": "Keane Lewis-Potter",
+        "position": "M",
+        "bench": false,
+        "points": 142.5,
+        "games": 12,
+        "club": "BRF"
+      },
+      {
+        "name": "Erling Haaland",
+        "position": "F",
+        "bench": false,
+        "points": 147.0,
+        "games": 11,
+        "club": "MCI"
+      },
+      {
+        "name": "Rayan",
+        "position": "F",
+        "bench": false,
+        "points": 99.0,
+        "games": 11,
+        "club": "BOU"
+      },
+      {
+        "name": "Georginio Rutter",
+        "position": "F",
+        "bench": false,
+        "points": 38.0,
+        "games": 8,
+        "club": "BHA"
+      },
+      {
+        "name": "Jack Hinshelwood",
+        "position": "M",
+        "bench": true,
+        "points": 40.5,
+        "games": 6,
+        "club": "BHA"
+      },
+      {
+        "name": "Yankuba Minteh",
+        "position": "M",
+        "bench": true,
+        "points": 1.0,
+        "games": 2,
+        "club": "BHA"
+      },
+      {
+        "name": "Charalampos Kostoulas",
+        "position": "F",
+        "bench": true,
+        "points": 105.5,
+        "games": 11,
+        "club": "BHA"
+      },
+      {
+        "name": "Noah Okafor",
+        "position": "F",
+        "bench": true,
+        "points": 91.0,
+        "games": 11,
+        "club": "LEE"
+      },
+      {
+        "name": "Christos Tzolis",
+        "position": "F",
+        "bench": true,
+        "points": 60.0,
+        "games": 8,
+        "club": "ARS"
+      }
+    ],
+    "Fótakurlarinn": [
+      {
+        "name": "Alisson Becker",
+        "position": "G",
+        "bench": false,
+        "points": 103.5,
+        "games": 11,
+        "club": "LIV"
+      },
+      {
+        "name": "Patrick Dorgu",
+        "position": "D",
+        "bench": false,
+        "points": 69.75,
+        "games": 8,
+        "club": "MUN"
+      },
+      {
+        "name": "Gabriel Magalhaes",
+        "position": "D",
+        "bench": false,
+        "points": 120.5,
+        "games": 11,
+        "club": "ARS"
+      },
+      {
+        "name": "Adrien Truffert",
+        "position": "D",
+        "bench": false,
+        "points": 94.75,
+        "games": 11,
+        "club": "BOU"
+      },
+      {
+        "name": "Elliot Anderson",
+        "position": "M",
+        "bench": false,
+        "points": 96.0,
+        "games": 11,
+        "club": "MCI"
+      },
+      {
+        "name": "Mohamed Belloumi",
+        "position": "M",
+        "bench": false,
+        "points": 141.5,
+        "games": 10,
+        "club": "HUL"
+      },
+      {
+        "name": "Diego Gomez",
+        "position": "M",
+        "bench": false,
+        "points": 139.5,
+        "games": 11,
+        "club": "BHA"
+      },
+      {
+        "name": "Morgan Gibbs-White",
+        "position": "M",
+        "bench": false,
+        "points": 147.5,
+        "games": 11,
+        "club": "NOT"
+      },
+      {
+        "name": "Enzo Le Fée",
+        "position": "M",
+        "bench": false,
+        "points": 121.0,
+        "games": 11,
+        "club": "SUN"
+      },
+      {
+        "name": "Thierno Barry",
+        "position": "F",
+        "bench": false,
+        "points": 147.5,
+        "games": 11,
+        "club": "EVE"
+      },
+      {
+        "name": "Pedro Neto",
+        "position": "F",
+        "bench": false,
+        "points": 142.5,
+        "games": 12,
+        "club": "CHE"
+      },
+      {
+        "name": "Harvey Barnes",
+        "position": "M",
+        "bench": true,
+        "points": 108.5,
+        "games": 11,
+        "club": "NEW"
+      },
+      {
+        "name": "Kiernan Dewsbury-Hall",
+        "position": "M",
+        "bench": true,
+        "points": 121.5,
+        "games": 11,
+        "club": "EVE"
+      },
+      {
+        "name": "Luca Williams-Barnett",
+        "position": "M",
+        "bench": true,
+        "points": 30.5,
+        "games": 3,
+        "club": "TOT"
+      },
+      {
+        "name": "Matheus Cunha",
+        "position": "F",
+        "bench": true,
+        "points": 106.0,
+        "games": 12,
+        "club": "MUN"
+      }
+    ],
+    "Hekla": [
+      {
+        "name": "Djordje Petrovic",
+        "position": "G",
+        "bench": false,
+        "points": 75.0,
+        "games": 11,
+        "club": "BOU"
+      },
+      {
+        "name": "Antonio Silva",
+        "position": "D",
+        "bench": false,
+        "points": 108.5,
+        "games": 11,
+        "club": "BOU"
+      },
+      {
+        "name": "Ronald Araujo",
+        "position": "D",
+        "bench": false,
+        "points": 100.5,
+        "games": 11,
+        "club": "LIV"
+      },
+      {
+        "name": "Danny Ballard",
+        "position": "D",
+        "bench": false,
+        "points": 42.25,
+        "games": 5,
+        "club": "SUN"
+      },
+      {
+        "name": "Jeremy Doku",
+        "position": "M",
+        "bench": false,
+        "points": 86.5,
+        "games": 7,
+        "club": "MCI"
+      },
+      {
+        "name": "Jack Grealish",
+        "position": "M",
+        "bench": false,
+        "points": 30.5,
+        "games": 7,
+        "club": "EVE"
+      },
+      {
+        "name": "Pascal Gross",
+        "position": "M",
+        "bench": false,
+        "points": 170.5,
+        "games": 11,
+        "club": "BHA"
+      },
+      {
+        "name": "Bukayo Saka",
+        "position": "M",
+        "bench": false,
+        "points": 101.0,
+        "games": 7,
+        "club": "ARS"
+      },
+      {
+        "name": "Dominic Calvert-Lewin",
+        "position": "F",
+        "bench": false,
+        "points": 127.0,
+        "games": 12,
+        "club": "LEE"
+      },
+      {
+        "name": "Oliver McBurnie",
+        "position": "F",
+        "bench": false,
+        "points": 119.0,
+        "games": 11,
+        "club": "HUL"
+      },
+      {
+        "name": "Dominic Solanke",
+        "position": "F",
+        "bench": false,
+        "points": 60.5,
+        "games": 11,
+        "club": "TOT"
+      },
+      {
+        "name": "Marc Guehi",
+        "position": "D",
+        "bench": true,
+        "points": 89.0,
+        "games": 10,
+        "club": "MCI"
+      },
+      {
+        "name": "Michael Kayode",
+        "position": "D",
+        "bench": true,
+        "points": 118.75,
+        "games": 12,
+        "club": "BRF"
+      },
+      {
+        "name": "Sepp van den Berg",
+        "position": "D",
+        "bench": true,
+        "points": 55.0,
+        "games": 6,
+        "club": "BRF"
+      },
+      {
+        "name": "Bruno Guimaraes",
+        "position": "M",
+        "bench": true,
+        "points": 47.5,
+        "games": 9,
+        "club": "ARS"
+      },
+      {
+        "name": "James Garner",
+        "position": "M",
+        "bench": true,
+        "points": 61.0,
+        "games": 11,
+        "club": "EVE"
+      }
+    ],
+    "Hjalteyri FC": [
+      {
+        "name": "Caoimhin Kelleher",
+        "position": "G",
+        "bench": false,
+        "points": 122.0,
+        "games": 12,
+        "club": "BRF"
+      },
+      {
+        "name": "Josko Gvardiol",
+        "position": "D",
+        "bench": false,
+        "points": 120.5,
+        "games": 11,
+        "club": "MCI"
+      },
+      {
+        "name": "Jeremy Jacquet",
+        "position": "D",
+        "bench": false,
+        "points": 119.25,
+        "games": 11,
+        "club": "LIV"
+      },
+      {
+        "name": "James Justin",
+        "position": "D",
+        "bench": false,
+        "points": 143.25,
+        "games": 12,
+        "club": "LEE"
+      },
+      {
+        "name": "Andrew Robertson",
+        "position": "D",
+        "bench": false,
+        "points": 92.75,
+        "games": 10,
+        "club": "TOT"
+      },
+      {
+        "name": "Luka Vuskovic",
+        "position": "D",
+        "bench": false,
+        "points": 153.25,
+        "games": 11,
+        "club": "BHA"
+      },
+      {
+        "name": "Oscar Bobb",
+        "position": "M",
+        "bench": false,
+        "points": 99.5,
+        "games": 11,
+        "club": "FUL"
+      },
+      {
+        "name": "Kaoru Mitoma",
+        "position": "M",
+        "bench": false,
+        "points": 0.0,
+        "games": 0,
+        "club": "BHA"
+      },
+      {
+        "name": "Martin Odegaard",
+        "position": "M",
+        "bench": false,
+        "points": 111.5,
+        "games": 11,
+        "club": "ARS"
+      },
+      {
+        "name": "Cole Palmer",
+        "position": "M",
+        "bench": false,
+        "points": 135.0,
+        "games": 12,
+        "club": "CHE"
+      },
+      {
+        "name": "Hugo Ekitiké",
+        "position": "F",
+        "bench": false,
+        "points": 0.0,
+        "games": 0,
+        "club": "LIV"
+      },
+      {
+        "name": "Phil Foden",
+        "position": "M",
+        "bench": true,
+        "points": 58.0,
+        "games": 9,
+        "club": "MCI"
+      },
+      {
+        "name": "Youri Tielemans",
+        "position": "M",
+        "bench": true,
+        "points": 82.5,
+        "games": 11,
+        "club": "MUN"
+      },
+      {
+        "name": "Liam Delap",
+        "position": "F",
+        "bench": true,
+        "points": 74.5,
+        "games": 11,
+        "club": "NOT"
+      },
+      {
+        "name": "Brian Madjo",
+        "position": "F",
+        "bench": true,
+        "points": 1.0,
+        "games": 3,
+        "club": "AVL"
+      },
+      {
+        "name": "Victor Muñoz",
+        "position": "F",
+        "bench": true,
+        "points": 77.5,
+        "games": 10,
+        "club": "LIV"
+      }
+    ],
+    "Mosi frændi": [
+      {
+        "name": "James Trafford",
+        "position": "G",
+        "bench": false,
+        "points": 142.75,
+        "games": 12,
+        "club": "LEE"
+      },
+      {
+        "name": "Jayden Bogle",
+        "position": "D",
+        "bench": false,
+        "points": 91.75,
+        "games": 12,
+        "club": "LEE"
+      },
+      {
+        "name": "Milos Kerkez",
+        "position": "D",
+        "bench": false,
+        "points": 80.25,
+        "games": 11,
+        "club": "LIV"
+      },
+      {
+        "name": "Tarik Muharemovic",
+        "position": "D",
+        "bench": false,
+        "points": 157.75,
+        "games": 12,
+        "club": "LEE"
+      },
+      {
+        "name": "Daniel Munoz",
+        "position": "D",
+        "bench": false,
+        "points": 102.25,
+        "games": 11,
+        "club": "NOT"
+      },
+      {
+        "name": "Julio Enciso",
+        "position": "M",
+        "bench": false,
+        "points": 99.0,
+        "games": 12,
+        "club": "IPS"
+      },
+      {
+        "name": "Daichi Kamada",
+        "position": "M",
+        "bench": false,
+        "points": 77.5,
+        "games": 11,
+        "club": "CRY"
+      },
+      {
+        "name": "Alexis Mac Allister",
+        "position": "M",
+        "bench": false,
+        "points": 74.5,
+        "games": 11,
+        "club": "LIV"
+      },
+      {
+        "name": "Declan Rice",
+        "position": "M",
+        "bench": false,
+        "points": 120.0,
+        "games": 11,
+        "club": "ARS"
+      },
+      {
+        "name": "Dominik Szoboszlai",
+        "position": "M",
+        "bench": false,
+        "points": 117.5,
+        "games": 9,
+        "club": "LIV"
+      },
+      {
+        "name": "Cody Gakpo",
+        "position": "F",
+        "bench": false,
+        "points": 93.5,
+        "games": 8,
+        "club": "LIV"
+      },
+      {
+        "name": "Romeo Lavia",
+        "position": "M",
+        "bench": true,
+        "points": 59.0,
+        "games": 10,
+        "club": "CHE"
+      },
+      {
+        "name": "Sandro Tonali",
+        "position": "M",
+        "bench": true,
+        "points": 52.5,
+        "games": 10,
+        "club": "TOT"
+      },
+      {
+        "name": "Matias Fernandez-Pardo",
+        "position": "F",
+        "bench": true,
+        "points": 14.5,
+        "games": 6,
+        "club": "NEW"
+      },
+      {
+        "name": "Kai Havertz",
+        "position": "F",
+        "bench": true,
+        "points": 77.5,
+        "games": 11,
+        "club": "ARS"
+      },
+      {
+        "name": "Dan Ndoye",
+        "position": "F",
+        "bench": true,
+        "points": 45.5,
+        "games": 12,
+        "club": "NOT"
+      }
+    ],
+    "Team villist": [
+      {
+        "name": "Zion Suzuki",
+        "position": "G",
+        "bench": false,
+        "points": 96.25,
+        "games": 11,
+        "club": "AVL"
+      },
+      {
+        "name": "Ezri Konsa",
+        "position": "D",
+        "bench": false,
+        "points": 97.25,
+        "games": 10,
+        "club": "ARS"
+      },
+      {
+        "name": "Abdoul Ouattara",
+        "position": "D",
+        "bench": false,
+        "points": 82.5,
+        "games": 12,
+        "club": "IPS"
+      },
+      {
+        "name": "Jan-Paul van Hecke",
+        "position": "D",
+        "bench": false,
+        "points": 157.75,
+        "games": 11,
+        "club": "TOT"
+      },
+      {
+        "name": "Emiliano Buendia",
+        "position": "M",
+        "bench": false,
+        "points": 70.5,
+        "games": 10,
+        "club": "AVL"
+      },
+      {
+        "name": "Amad Diallo",
+        "position": "M",
+        "bench": false,
+        "points": 36.5,
+        "games": 6,
+        "club": "MUN"
+      },
+      {
+        "name": "John McGinn",
+        "position": "M",
+        "bench": false,
+        "points": 103.0,
+        "games": 12,
+        "club": "AVL"
+      },
+      {
+        "name": "Morgan Rogers",
+        "position": "M",
+        "bench": false,
+        "points": 139.5,
+        "games": 12,
+        "club": "CHE"
+      },
+      {
+        "name": "Brian Brobbey",
+        "position": "F",
+        "bench": false,
+        "points": 67.0,
+        "games": 8,
+        "club": "SUN"
+      },
+      {
+        "name": "Evanilson",
+        "position": "F",
+        "bench": false,
+        "points": 153.0,
+        "games": 11,
+        "club": "BOU"
+      },
+      {
+        "name": "Jorgen Strand Larsen",
+        "position": "F",
+        "bench": false,
+        "points": 60.5,
+        "games": 9,
+        "club": "CRY"
+      },
+      {
+        "name": "Alex Scott",
+        "position": "M",
+        "bench": true,
+        "points": 60.0,
+        "games": 6,
+        "club": "BOU"
+      },
+      {
+        "name": "Alysson",
+        "position": "F",
+        "bench": true,
+        "points": 64.5,
+        "games": 11,
+        "club": "AVL"
+      },
+      {
+        "name": "Viktor Gyökeres",
+        "position": "F",
+        "bench": true,
+        "points": 19.0,
+        "games": 8,
+        "club": "ARS"
+      },
+      {
+        "name": "Bryan Mbeumo",
+        "position": "F",
+        "bench": true,
+        "points": 132.5,
+        "games": 12,
+        "club": "MUN"
+      },
+      {
+        "name": "Danny Welbeck",
+        "position": "F",
+        "bench": true,
+        "points": 8.0,
+        "games": 10,
+        "club": "CHE"
+      }
+    ],
+    "Tevatnið": [
+      {
+        "name": "David Raya",
+        "position": "G",
+        "bench": false,
+        "points": 123.75,
+        "games": 11,
+        "club": "ARS"
+      },
+      {
+        "name": "Kristoffer Ajer",
+        "position": "D",
+        "bench": false,
+        "points": 133.5,
+        "games": 12,
+        "club": "BRF"
+      },
+      {
+        "name": "Lewis Hall",
+        "position": "D",
+        "bench": false,
+        "points": 119.0,
+        "games": 11,
+        "club": "NEW"
+      },
+      {
+        "name": "Jurrien Timber",
+        "position": "D",
+        "bench": false,
+        "points": 37.0,
+        "games": 7,
+        "club": "ARS"
+      },
+      {
+        "name": "Vitalii Mykolenko",
+        "position": "D",
+        "bench": false,
+        "points": 103.25,
+        "games": 10,
+        "club": "EVE"
+      },
+      {
+        "name": "Bruno Fernandes",
+        "position": "M",
+        "bench": false,
+        "points": 161.0,
+        "games": 11,
+        "club": "MUN"
+      },
+      {
+        "name": "Rayan Cherki",
+        "position": "M",
+        "bench": false,
+        "points": 125.5,
+        "games": 10,
+        "club": "MCI"
+      },
+      {
+        "name": "Vitaly Janelt",
+        "position": "M",
+        "bench": false,
+        "points": 109.0,
+        "games": 11,
+        "club": "BRF"
+      },
+      {
+        "name": "Adam Wharton",
+        "position": "M",
+        "bench": false,
+        "points": 69.5,
+        "games": 11,
+        "club": "CRY"
+      },
+      {
+        "name": "Emersonn",
+        "position": "F",
+        "bench": false,
+        "points": 71.5,
+        "games": 12,
+        "club": "IPS"
+      },
+      {
+        "name": "Igor Thiago",
+        "position": "F",
+        "bench": false,
+        "points": 70.0,
+        "games": 10,
+        "club": "BRF"
+      },
+      {
+        "name": "Moises Caicedo",
+        "position": "M",
+        "bench": true,
+        "points": 31.0,
+        "games": 8,
+        "club": "CHE"
+      },
+      {
+        "name": "Mamadou Sangaré",
+        "position": "M",
+        "bench": true,
+        "points": 71.0,
+        "games": 12,
+        "club": "BRF"
+      },
+      {
+        "name": "Jean-Philippe Mateta",
+        "position": "F",
+        "bench": true,
+        "points": 5.5,
+        "games": 4,
+        "club": "CRY"
+      },
+      {
+        "name": "Marcus Rashford",
+        "position": "F",
+        "bench": true,
+        "points": 47.0,
+        "games": 6,
+        "club": "MUN"
+      },
+      {
+        "name": "Benjamin Sesko",
+        "position": "F",
+        "bench": true,
+        "points": 14.0,
+        "games": 4,
+        "club": "MUN"
+      }
+    ]
+  }
+}
