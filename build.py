@@ -29,7 +29,8 @@ article=f"""
 <section class="stats" id="myndrit"><h2>Heppnismælirinn</h2><p>Hve miklu munaði um leikjadagskrána? Jákvæð tala merkir að liðið fékk fleiri stig en búast mætti við ef dregið væri um mótherja í hverri umferð.</p><div class="legend"><span>● &nbsp; Óheppni</span><span>● &nbsp; Heppni</span></div>{''.join(b for _,b in bars)}</section>
 <section id="tafla"><h2>Stigataflan úr hliðarheiminum</h2><p>Fyrir hverja umferð reiknum við hve mörg stig hvert lið hefði fengið að meðaltali gegn hinum níu liðunum. Summan af þessum meðaltölum gefur allramótsstig liðsins. <a href="/saga/#allramotsstig">Sjá hvernig stigin eru reiknuð í deild með tíu eða tólf liðum.</a> Eftir ellefu umferðir eru þetta því 99 samanburðir fyrir hvert lið. Berandi og Team villist deila öðru sæti.</p><div class="scroll" tabindex="0" aria-label="Stigatafla sem má fletta til hliðar"><table><thead><tr><th>Sæti</th><th>Lið</th><th>S–J–T</th><th>Sæti í deild</th><th>Stig</th><th>Allramótsstig</th><th>Munur</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div><details><summary>Hvernig reiknuðum við þetta?</summary><p>Við notuðum lokatölur Fantrax eftir sjálfvirkar innáskiptingar og bárum stig hvers liðs saman við stig hinna níu í sömu umferð. Sigur gefur þrjú stig, jafntefli eitt og tap ekkert. Til að fá allramótsstigin deilum við samanlögðum stigum úr þessum 99 viðureignum með níu. Í síðasta dálkinum drögum við allramótsstigin frá stigunum. S–J–T stendur fyrir sigra, jafntefli og töp.</p></details><p class="source">Heimild: <a href="https://www.fantrax.com/fantasy/league/8qomzc1pmr4opt2u/standings;view=SCHEDULE">Úrslit Sölladeildarinnar á Fantrax</a></p></section>
 """
-html=f'''<!doctype html><html lang="is"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dagskráin fyrir dóm · Sölladeildartíðindi</title><meta name="description" content="Hver græðir á leikjadagskránni í Sölladeildinni? Við reiknum út hvernig taflan liti út ef öll tíu liðin mættust í hverri umferð."><link rel="stylesheet" href="/style.css"><body><header><div class="wrap head"><a class="brand" href="/">Sölladeildartíðindi<span>.</span></a><div>ÍÞRÓTTAFRÉTTIR <b>/</b> 2026–27</div></div></header><nav></nav><main class="wrap"><article>{article}</article></main><footer><div class="wrap"><strong>Sölladeildartíðindi.</strong><span>Keppnistímabilið 2026–27</span></div></footer></body></html>'''
+schedule_description = 'Hver græðir á leikjadagskránni í Sölladeildinni? Við reiknum út hvernig taflan liti út ef öll tíu liðin mættust í hverri umferð.'
+html=f'''<!doctype html><html lang="is"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dagskráin fyrir dóm · Sölladeildartíðindi</title><meta name="description" content="{schedule_description}"><link rel="stylesheet" href="/style.css"><body><header><div class="wrap head"><a class="brand" href="/">Sölladeildartíðindi<span>.</span></a><div>ÍÞRÓTTAFRÉTTIR <b>/</b> 2026–27</div></div></header><nav></nav><main class="wrap"><article>{article}</article></main><footer><div class="wrap"><strong>Sölladeildartíðindi.</strong><span>Keppnistímabilið 2026–27</span></div></footer></body></html>'''
 (root/post).mkdir(parents=True,exist_ok=True)
 (root/post/'index.html').write_text(html)
 opener_slug = "frettir/hver-tekur-hornid"
@@ -44,19 +45,37 @@ draft = Path(__file__).with_name("draft_news.html").read_text()
 draft_description = "Bruno fór fyrstur og Wood síðastur. Á Hjalteyri vantar einn Skota."
 def draft_metadata(page):
     page = page.replace("<title>Dagskráin fyrir dóm ·", f"<title>{draft_title} ·")
-    return page.replace('Hver græðir á leikjadagskránni í Sölladeildinni? Við reiknum út hvernig taflan liti út ef öll tíu liðin mættust í hverri umferð.', draft_description)
+    return page.replace(schedule_description, draft_description)
 
 draft_story = draft.replace("{headline}", f"<h1>{draft_title}</h1>")
 (draft_dir/"index.html").write_text(draft_metadata(html.replace(f"<article>{article}</article>", draft_story)))
 draft_link = f'<h2><a href="/{draft_path}/">{draft_title}</a></h2>'
 older_stories = opener.replace("{headline}", opener_link) + draft.replace("{headline}", draft_link)
-front = html.replace("<h1>Dagskráin fyrir dóm</h1>", f'<h1><a href="/{post}/">Dagskráin fyrir dóm</a></h1>')
+weekend_slug = "frettir/eitt-stig-skilur-lidin-ad"
+weekend_title = "Eitt stig skilur Hjalteyri og Folana að"
+weekend_lead = ("Hjalteyri hefur eins stigs forskot á Fola Jóns og Erling Haaland á enn eftir að spila. "
+                "Í leik Boltavörðuheiðar og Mosa frænda munar heldur meiru. Þar er staðan 0 gegn 70,25.")
+weekend = Path(__file__).with_name("weekend_preview.html").read_text().replace("{lead}", weekend_lead)
+weekend_dir = root / weekend_slug
+weekend_dir.mkdir(parents=True, exist_ok=True)
+weekend_story = weekend.replace("{headline}", f"<h1>{weekend_title}</h1>")
+weekend_page = html.replace(f"<article>{article}</article>", weekend_story)
+weekend_page = weekend_page.replace("Dagskráin fyrir dóm ·", f"{weekend_title} ·", 1)
+weekend_page = weekend_page.replace(schedule_description, weekend_lead, 1)
+(weekend_dir / "index.html").write_text(weekend_page)
+weekend_intro = weekend_story.split('</p>', 1)[0] + '</p>'
+weekend_intro = weekend_intro.replace(weekend_title, f'<a href="/{weekend_slug}/">{weekend_title}</a>')
+weekend_intro += f'<p><a href="/{weekend_slug}/">Staðan í leikjunum fimm og dagskrá sunnudagsins</a></p></article>'
+front = html.replace("<h1>Dagskráin fyrir dóm</h1>", f'<h2><a href="/{post}/">Dagskráin fyrir dóm</a></h2>')
+front = front.replace('<main class="wrap">', '<main class="wrap">' + weekend_intro)
+front = front.replace("<title>Dagskráin fyrir dóm · Sölladeildartíðindi</title>", "<title>Sölladeildartíðindi</title>")
+front = front.replace(schedule_description, weekend_lead, 1)
 (root/"index.html").write_text(front.replace("</main>", older_stories + "</main>"))
 opener_directory = root / opener_slug
 opener_directory.mkdir(parents=True, exist_ok=True)
 opener_page = html.replace(f"<article>{article}</article>", opener.replace('{headline}', f'<h1>{opener_title}</h1>'))
 opener_page = opener_page.replace('Dagskráin fyrir dóm ·', opener_title + ' ·').replace(
-    'Hver græðir á leikjadagskránni í Sölladeildinni? Við reiknum út hvernig taflan liti út ef öll tíu liðin mættust í hverri umferð.',
+    schedule_description,
     'Upphitun fyrir fyrstu umferð Sölladeildarinnar eftir draftið 2026.')
 (opener_directory/'index.html').write_text(opener_page)
 
