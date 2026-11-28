@@ -1,6 +1,10 @@
 // The pitch and terrace are fixed pixel scenery. Only the pennants, ball and
 // footballers need to be repainted at game speed.
-const scenery = new WeakMap();
+const renderers = new WeakMap();
+const WIDTH = 640, HEIGHT = 360;
+// Scale the same pixel grid in both directions for the touchline camera.
+const VIEW_WIDTH = 400, VIEW_HEIGHT = 225;
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const INK = '#162937';
 const CHALK = '#d4edb9';
 const faces = [
@@ -165,7 +169,7 @@ function shadow(c,x,y,w) {
   rect(c,x-w/2,y-1,w,2,'#245c4c73');
 }
 
-function footballer(c,p,team,t) {
+function footballer(c,p,team,t,kicking) {
   const x=Math.round(p.x), y=Math.round(p.y);
   const keeper=p.role===0;
   const kit=keeper?(p.side===0?'#ffd759':'#ba96e4'):team.kit;
@@ -174,21 +178,53 @@ function footballer(c,p,team,t) {
   const face=(Math.abs(Math.round(p.face??p.role)) % 5);
   const palette=faces[Math.min(5,Math.floor((p.look??.4)*6))];
   const [skin,shade,hair]=palette;
-  const gait=p.moving?Math.sin(t*14 + p.number*1.8):0;
-  const bob=(Math.abs(gait)>.70)?-1:0;
-  const leftStep=gait>.35?-2:gait<-.35?1:0;
-  const rightStep=gait<-.35?-2:gait>.35?1:0;
+  const gait=p.moving?Math.sin(t*15 + p.number*1.8):0;
+  const bob=Math.abs(gait)>.70?-1:0;
+  const stride=gait>.35?2:gait<-.35?-2:0;
   c.save(); c.translate(x,y); c.scale(p.dir<0?-1:1,1);
-  shadow(c,1,0,19);
-  function leg(lx,step) {
-    rect(c,lx,-6+step,5,6,INK);
-    rect(c,lx+1,-6+step,3,2,skin);
-    rect(c,lx+1,-4+step,3,3,kit);
-    rect(c,lx,-1+step,7,2,INK);
-    rect(c,lx+3,-1+step,3,1,'#e0dcae');
+  shadow(c,1,0,p.slide>0 || p.down>0 ? 26 : 19);
+
+  // All rotations happen on the small pixel backing canvas. The final crop
+  // is enlarged with nearest-neighbour sampling, including moving silhouettes.
+  if (p.down>0) {
+    c.translate(4,-4);
+    c.rotate(-Math.PI*.48*Math.min(1,p.down/.13));
+  } else if (p.volley>0) {
+    const u=clamp(1-p.volley/.44,0,1);
+    const arcHeight=19*Math.sin(Math.PI*u);
+    c.translate(0,-13-arcHeight);
+    c.rotate(-2*Math.PI*u);
+    c.translate(0,13);
+  } else if (p.slide>0) {
+    for (let i=0; i<3; i++) {
+      const trail=(1-p.slide/.32)*8;
+      rect(c,-11-i*4-trail,-(i%2),3,1,'#c8d992');
+    }
+    c.translate(0,-3);
+    c.rotate(-1.05);
+  } else if (p.check>0) {
+    c.translate(2,-1);
+    c.rotate(.32);
   }
-  leg(-6,leftStep); leg(2,rightStep);
-  c.translate(0,bob);
+
+  function leg(lx,step,reach) {
+    c.save();
+    c.translate(lx,-7+step);
+    c.rotate(-reach);
+    rect(c,-2,0,5,7,INK);
+    rect(c,-1,1,3,2,skin);
+    rect(c,-1,3,3,3,kit);
+    rect(c,-2,6,7,2,INK);
+    rect(c,1,6,3,1,'#e0dcae');
+    c.restore();
+  }
+  if (p.volley>0 || p.slide>0 || kicking) {
+    leg(-4,0,-.24); leg(4,-1,p.slide>0 ? .33 : 1.25);
+  } else {
+    leg(-4,Math.min(0,stride),-.13*stride);
+    leg(4,Math.min(0,-stride),.13*stride);
+  }
+  c.translate(0,p.down>0 || p.slide>0 || p.volley>0 ? 0 : bob);
   // Shorts, shirt, badge, sleeve edges, hands and a folded collar.
   rect(c,-6,-10,13,6,INK);
   rect(c,-5,-9,11,4,shorts);
@@ -228,9 +264,17 @@ function drawBall(c,b) {
   shadow(c,x,y,9);
   if(b.powered) {
     const speed=Math.hypot(b.vx,b.vy)||1;
-    for(let i=5;i>0;i--) {
-      const tx=x-b.vx/speed*i*3, ty=cy-b.vy/speed*i*3;
-      rect(c,tx-2,ty-1,Math.max(1,7-i),Math.max(2,5-i),i>2?'#fbab43':'#ffe36a');
+    const dx=b.vx/speed, dy=b.vy/speed, age=b.loose||0;
+    const trail=b.kind==='curve' ? ['#59c9ad','#d8f6a9'] :
+      b.kind==='knuckle' ? ['#a882e1','#efd1ff'] :
+      b.kind==='lob' ? ['#70ccec','#dcfaff'] : ['#f28c40','#ffdf63'];
+    for(let i=6;i>0;i--) {
+      const bend=b.kind==='curve' ? i*i*.23*Math.sign(b.curve||1) :
+        b.kind==='knuckle' ? Math.sin(age*23+i*1.6)*i*.7 : 0;
+      const tx=x-dx*i*3-dy*bend, ty=cy-dy*i*3+dx*bend;
+      const size=2+Math.floor((6-i)/2);
+      if (b.kind==='lob' && i%2===0) continue;
+      rect(c,tx-size/2,ty-size/2,size,size,trail[i>3?0:1]);
     }
   }
   rect(c,x-3,cy-4,6,9,INK); rect(c,x-4,cy-2,9,5,INK);
@@ -239,42 +283,103 @@ function drawBall(c,b) {
   rect(c,x-1,cy-3,2,2,'#718079'); rect(c,x-1,cy+3,3,1,'#829292');
 }
 
-function indicator(c,p) {
-  const y=Math.round(p.y)-32, x=Math.round(p.x);
-  const words=String(p.name||'').trim().split(/\s+/);
-  const name=words[words.length-1].toLocaleUpperCase('is');
+function indicator(c,p,view) {
+  const x=Math.round(p.x);
+  const jump=p.volley>0?Math.sin(Math.PI*clamp(p.volley/.44,0,1))*19:0;
+  const height=p.down>0?14:p.slide>0?24:32;
+  const y=Math.max(view.top+15, Math.round(p.y-height-jump));
+  const surname=String(p.name||'').trim().split(/\s+/).pop().toLocaleUpperCase('is');
   c.font='bold 9px monospace'; c.textAlign='center'; c.textBaseline='middle';
-  const w=Math.ceil(c.measureText(name).width)+8;
-  const cx=Math.max(w/2+2, Math.min(638-w/2,x));
+  const w=Math.ceil(c.measureText(surname).width)+8;
+  if (x<view.left || x>view.left+view.width || p.y<view.top || p.y>view.top+view.height+12) return;
+  const cx=clamp(x,view.left+w/2+2,view.left+view.width-w/2-2);
   rect(c,cx-w/2,y-14,w,11,'#172d37');
   rect(c,cx-w/2,y-14,w,1,'#f5dd67');
-  c.fillStyle='#fff2bf'; c.fillText(name,cx,y-8);
+  c.fillStyle='#fff2bf'; c.fillText(surname,cx,y-8);
   rect(c,x-4,y-2,9,2,'#193239'); rect(c,x-3,y-2,7,1,'#ffe956');
   rect(c,x-2,y-1,5,2,'#ffe956'); rect(c,x-1,y+1,3,1,'#ffe956');
 }
 
+function camera(renderer,state,t) {
+  const ball=state.ball;
+  if (state.phase==='ready' || renderer.reduced?.matches || !ball) {
+    renderer.view=null;
+    return {left:0,top:0,width:WIDTH,height:HEIGHT};
+  }
+  const captain=state.players[state.active]||ball;
+  const speedAhead=clamp((ball.vx||0)*.1,-24,24);
+  const left=clamp(.75*ball.x+.25*captain.x+speedAhead-VIEW_WIDTH/2,0,WIDTH-VIEW_WIDTH);
+  const top=clamp(.75*ball.y+.25*captain.y-19-VIEW_HEIGHT/2,0,HEIGHT-VIEW_HEIGHT);
+  let view=renderer.view;
+  if (!view || view.match!==state || t<view.time) {
+    view={x:left,y:top,match:state,time:t,width:VIEW_WIDTH,height:VIEW_HEIGHT};
+    renderer.view=view;
+  }
+  const factor=1-Math.exp(-7*Math.max(0,t-view.time));
+  view.x+=factor*(left-view.x);
+  view.y+=factor*(top-view.y);
+  // Keep a fast clearance or a new kickoff in shot while the view catches up.
+  view.x=clamp(view.x, Math.max(0,ball.x+24-VIEW_WIDTH),Math.min(WIDTH-VIEW_WIDTH,ball.x-24));
+  view.y=clamp(view.y, Math.max(0,ball.y+14-VIEW_HEIGHT),Math.min(HEIGHT-VIEW_HEIGHT,ball.y-24));
+  view.left=Math.round(view.x); view.top=Math.round(view.y); view.time=t;
+  return view;
+}
+
+function radar(c,state,view) {
+  const w=93,h=44;
+  // Keep the map clear of play near the upper-right corner.
+  const inCorner=state.ball.y-view.top<46 && state.ball.x-view.left>view.width-82;
+  const left=inCorner?9:WIDTH-w-9, top=9;
+  rect(c,left-3,top-3,w+6,h+6,'#122c36cf');
+  c.save(); c.translate(left,top);
+  const x=value=>Math.round((value-32)/576*(w-1));
+  const y=value=>Math.round((value-54)/275*(h-1));
+  const edge='#9cb59f';
+  rect(c,0,0,w,1,edge); rect(c,0,h-1,w,1,edge);
+  rect(c,0,0,1,h,edge); rect(c,w-1,0,1,h,edge);
+  rect(c,Math.floor(w/2),0,1,h,'#6e8d83');
+  rect(c,-2,Math.round(h*.37),2,Math.round(h*.26),edge);
+  rect(c,w,Math.round(h*.37),2,Math.round(h*.26),edge);
+  for(const [i,p] of state.players.entries()) {
+    const px=x(p.x),py=y(p.y);
+    if(i===state.active) rect(c,px-3,py-3,7,7,'#ffdc58');
+    rect(c,px-2,py-2,5,5,INK);
+    rect(c,px-1,py-1,3,3,state.teams[p.side].kit);
+  }
+  const bx=x(state.ball.x),by=y(state.ball.y);
+  rect(c,bx-1,by-1,4,4,INK); rect(c,bx,by,2,2,'#fff9dd');
+  c.restore();
+}
+
 export function drawStadium(canvas,state,timeSeconds=0) {
-  const c=canvas.getContext('2d');
-  let layer=scenery.get(canvas);
-  if(!layer) {layer=background(canvas);scenery.set(canvas,layer);}
-  c.save();
-  c.setTransform(1,0,0,1,0,0);
-  c.imageSmoothingEnabled=false;
-  c.drawImage(layer,0,0);
+  let renderer=renderers.get(canvas);
+  if(!renderer) {
+    const frame=canvas.ownerDocument.createElement('canvas');
+    frame.width=WIDTH;
+    frame.height=HEIGHT;
+    renderer={frame,background:background(canvas),view:null,
+      reduced:canvas.ownerDocument.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)')};
+    renderers.set(canvas,renderer);
+  }
+  const c=renderer.frame.getContext('2d');
   const t=timeSeconds;
+  const view=camera(renderer,state,t);
+  c.imageSmoothingEnabled=false;
+  c.drawImage(renderer.background,0,0);
   for(const x of [32,607]) for(const y of [54,328]) pennant(c,x,y,'#ffe071',t*5+x);
   const {players,teams,ball}=state;
-  if(players.length) {
-    // Sort by feet so two crossing players overlap in the correct order.
-    const order=[...players].sort((a,b)=>a.y-b.y);
-    const active=players[state.active];
-    if(active) {
-      rect(c,active.x-8,active.y+2,17,2,'#123c3d');
-      rect(c,active.x-6,active.y+2,13,1,'#ffe66c');
-    }
-    for(const p of order) footballer(c,p,teams[p.side],t);
-    if(ball) drawBall(c,ball);
-    if(active) indicator(c,active);
-  } else if(ball) drawBall(c,ball);
-  c.restore();
+  const active=players[state.active];
+  if(active) {
+    rect(c,active.x-8,active.y+2,17,2,'#123c3d');
+    rect(c,active.x-6,active.y+2,13,1,'#ffe66c');
+  }
+  const kicker=ball?.owner===null && ball.loose<.15 ? players[ball.kicker] : null;
+  for(const p of [...players].sort((a,b)=>a.y-b.y)) footballer(c,p,teams[p.side],t,p===kicker);
+  if(ball) drawBall(c,ball);
+  if(active) indicator(c,active,view);
+
+  const screen=canvas.getContext('2d');
+  screen.imageSmoothingEnabled=false;
+  screen.drawImage(renderer.frame,view.left,view.top,view.width,view.height,0,0,WIDTH,HEIGHT);
+  if(view.width<WIDTH) radar(screen,state,view);
 }

@@ -1,55 +1,170 @@
-// An original eight-bar call-and-response, scored in eighth notes at 140 BPM.
-// Each lead note specifies its beat within the bar, MIDI pitch and length.
-const bars = [
-  {bass: 50, lead: [[0,74,1.4],[2,69,.65],[3,74,.75],[4,78,1.4],[6,76,.7],[7,74,.65]]},
-  {bass: 55, lead: [[0,71,1.7],[2,74,.7],[4,79,1.1],[6,78,.7]]},
-  {bass: 47, lead: [[0,78,1.4],[2,74,.65],[3,78,.75],[4,81,1.4],[6,79,.7],[7,78,.65]]},
-  {bass: 45, lead: [[0,76,1.4],[2,73,.7],[4,69,2.1],[7,73,.7]]},
-  {bass: 50, lead: [[0,74,.8],[1,78,.8],[3,81,.7],[4,83,1.5],[6,81,.8]]},
-  {bass: 55, lead: [[0,79,1.3],[2,78,.7],[3,74,.7],[5,71,1.2],[7,74,.7]]},
-  {bass: 45, lead: [[0,76,.7],[1,73,.7],[3,69,.8],[4,73,.8],[5,76,.8],[6,81,1.5]]},
-  {bass: 50, lead: [[0,78,1.4],[2,76,.8],[4,74,2.6]]}
+// Original Söllabikarinn score. Each row is one bar of sixteenth notes.
+// The four groups are the four beats; "." rests and "-" holds the previous note.
+const pitchClasses = {C:0, D:2, E:4, F:5, G:7, A:9, B:11};
+function pitch(name) {
+  const [, letter, sharp, octave] = /^([A-G])(#?)(\d)$/.exec(name);
+  return 12 * (Number(octave) + 1) + pitchClasses[letter] + Number(Boolean(sharp));
+}
+const frequency = midi => 440 * 2 ** ((midi - 69) / 12);
+
+function melody(pattern) {
+  const cells = pattern.trim().split(/\s+/);
+  if (cells.length !== 16) throw new Error('Each score bar needs sixteen steps.');
+  return cells.map((cell, i) => {
+    if (cell === '.' || cell === '-') return null;
+    let length = 1;
+    while (cells[i + length] === '-') length++;
+    return {note:pitch(cell), length};
+  });
+}
+function bar(bass, chord, pattern) {
+  return {bass:pitch(bass), chord:chord.split(' ').map(pitch), lead:melody(pattern)};
+}
+
+// The selection tune answers a clipped two-note pickup with a longer, falling line.
+const menu = [
+  bar('D2','F4 A4 C5', '. . A4 D5   F5 - - .   E5 - C5 .   D5 - - .'),
+  bar('G2','B3 D4 G4', 'B4 - . G4   . A4 B4 -   D5 - - -   . . B4 A4'),
+  bar('C2','E4 G4 B4', 'G4 - . C5   E5 - - .   D5 . B4 G4   A4 - - .'),
+  bar('A2','G4 C#5 E5','. E5 D5 .   C#5 - A4 .   E4 - - -   . . G4 A4'),
+  bar('D2','F4 A4 D5', 'F5 - . D5   . A4 C5 D5   A5 - - G5   F5 - . D5'),
+  bar('B1','D4 F4 A4', 'E5 - D5 .   A4 - . F4   G4 A4 . D5   F5 - - .'),
+  bar('G2','D4 G4 B4', 'G5 - F5 D5   B4 - . A4   G4 . B4 D5   E5 - . G5'),
+  bar('A2','E4 G4 C#5','E5 - . C#5   A4 - - .   G4 . E4 .   . . . .')
 ];
-const eighth = 30 / 140;
-const frequency = midi => 440 * Math.pow(2, (midi - 69) / 12);
+
+// The match hook starts off the beat and leaves space for the second pulse to answer.
+const matchHead = [
+  bar('F#2','A3 C#4 E4', '. C#5 F#5 -   . A5 - G#5   F#5 - . C#5   E5 . C#5 .'),
+  bar('D2','A3 D4 F#4', 'D5 - - A4   . D5 F#5 -   A5 - F#5 .   . E5 D5 .'),
+  bar('A2','C#4 E4 A4', '. E5 A5 -   G#5 . E5 C#5   B4 - . E5   C#5 - - .'),
+  bar('E2','B3 E4 G#4', 'B4 . E5 G#5   . F#5 E5 .   B4 - - -   . . B4 C#5'),
+  bar('F#2','A3 C#4 F#4','F#5 - . C#5   . A4 C#5 -   E5 F#5 . A5   C#6 - - .'),
+  bar('D2','A3 D4 F#4', 'A5 - . F#5   E5 D5 . A4   F#4 - . D5   F#5 A5 . .'),
+  bar('B1','B3 D4 F#4', 'B5 - A5 F#5   . D5 B4 .   F#5 - E5 .   D5 - . B4'),
+  bar('C#2','G#3 C#4 F4','G#4 . C#5 F5   G#5 - . F5   C#5 - - .   . . G#4 C#5')
+];
+const matchBridge = [
+  bar('D2','F#4 A4 C#5', 'D5 - - -   . A4 . D5   F#5 - . E5   D5 - - .'),
+  bar('E2','G#4 B4 D5', 'B4 - - -   . G#4 . B4   E5 - F#5 .   G#5 - - .'),
+  bar('F#2','A4 C#5 E5', 'A5 - - -   C#6 . B5 A5   . E5 F#5 -   C#5 - - .'),
+  bar('A2','C#4 E4 G#4','E5 - . C#5   B4 - A4 .   E5 . A5 -   . G#5 E5 .')
+];
+const matchTurn = [
+  bar('B1','D4 F#4 A4', '. B4 D5 F#5   A5 - . B5   F#5 - D5 .   B4 - . A4'),
+  bar('D2','F#4 A4 D5', 'D5 - F#5 A5   . D6 - C#6   A5 . F#5 .   E5 - D5 .'),
+  bar('C#2','F4 G#4 C#5','C#5 - . G#4   . C#5 F5 G#5   B5 - G#5 F5   C#5 . B4 .'),
+  bar('F#2','A3 C#4 F#4','A4 . C#5 F#5   A5 - - .   F#5 - - -   . . . .')
+];
+
+// A separate cup opening gives tournament matches a brass-band answer to the hook.
+const cupHead = [
+  bar('F#2','A3 C#4 F#4','F#5 - . A5   C#6 - A5 .   . E5 . F#5   A5 - . C#5'),
+  bar('A2','A3 C#4 E4', 'E5 - A5 .   B5 C#6 - .   A5 - E5 .   C#5 - . E5'),
+  bar('D2','A3 D4 F#4', 'D5 F#5 A5 .   D6 - - .   C#6 A5 . F#5   E5 - D5 .'),
+  bar('C#2','G#3 C#4 F4','F5 . G#5 C#6   B5 - . G#5   C#5 - . .   . G#4 B4 C#5')
+];
+const extraTime = [
+  bar('B1','D4 F#4 B4', 'B4 . F#5 B5   . A5 F#5 .   B4 D5 . F#5   D5 - . F#5'),
+  bar('G2','B3 D4 G4', 'G5 - . D5   B4 D5 G5 .   . B5 A5 G5   D5 - . .'),
+  bar('E2','G4 B4 E5', '. B4 E5 G5   . B5 G5 E5   G5 - . B4   E5 G5 F#5 .'),
+  bar('F#2','A#3 C#4 E4','F#5 . C#5 .   A#4 C#5 F#5 .   A#5 - G#5 F#5   E5 C#5 . .')
+];
+const scores = {
+  menu: {bars:menu, tempo:111, swing:.13, sound:'wide', transpose:0},
+  match:{bars:[...matchHead,...matchBridge,...matchTurn],tempo:146,swing:0,sound:'narrow',transpose:0},
+  cup:  {bars:[...cupHead,...matchHead.slice(4),...matchBridge,...matchTurn],tempo:151,swing:0,sound:'wide',transpose:2},
+  urgent:{bars:extraTime,tempo:164,swing:0,sound:'narrow',transpose:0}
+};
+const jingles = {
+  goal:[[0,73,1],[1,78,1],[2,81,2],[4,80,1],[5,85,3]],
+  win: [[0,66,1],[1,73,1],[2,78,2],[4,76,1],[5,81,1],[6,85,1],[7,90,5]],
+  loss:[[0,66,2],[2,64,1],[3,61,2],[5,59,2],[7,54,4]],
+  draw:[[0,66,2],[2,71,1],[3,69,2],[5,64,2],[7,66,4]]
+};
+
+// A band-limited pulse wave and a 32-sample, four-bit bass waveform.
+function pulse(ctx, width) {
+  const real = new Float32Array(64);
+  const imag = new Float32Array(64);
+  for (let h=1; h<real.length; h++) real[h] = 2 * Math.sin(Math.PI*h*width) / (Math.PI*h);
+  return ctx.createPeriodicWave(real,imag);
+}
+function bassWave(ctx) {
+  const shape = [6,10,13,15,15,14,13,11,10,9,9,8,7,7,6,5,
+                 4,3,2,1,0,0,1,2,3,4,5,5,5,5,5,5];
+  const real = new Float32Array(16);
+  const imag = new Float32Array(16);
+  for (let h=1; h<real.length; h++) {
+    for (let i=0; i<shape.length; i++) {
+      const phase = 2*Math.PI*h*i/shape.length;
+      real[h] += (shape[i]-7.5)*Math.cos(phase);
+      imag[h] += (shape[i]-7.5)*Math.sin(phase);
+    }
+  }
+  return ctx.createPeriodicWave(real,imag);
+}
 
 export class ArcadeAudio {
   constructor() {
     this.ctx = null;
+    this.cue = 'match';
     this.muted = false;
     this.playing = false;
     this.timer = null;
     this.voices = new Set();
     this.step = 0;
+    this.resuming = false;
   }
 
-  start() {
+  start(cue=this.cue, restart=false) {
+    if (cue !== this.cue || restart) {
+      this.silence();
+      this.step = 0;
+    }
+    this.cue = cue;
     this.playing = true;
     if (this.muted) return;
     try {
       if (!this.ctx) {
         const Audio = window.AudioContext || window.webkitAudioContext;
-        if (!Audio) return;
+        if (!Audio || window.navigator?.userActivation?.hasBeenActive === false) return;
         const ctx = new Audio();
         this.master = ctx.createGain();
-        this.master.gain.value = .44;
+        this.master.gain.value = .65;
         this.master.connect(ctx.destination);
-        this.noise = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * .22), ctx.sampleRate);
+        this.music = ctx.createGain();
+        this.music.gain.value = .78;
+        this.music.connect(this.master);
+        this.waves = {narrow:pulse(ctx,.125), wide:pulse(ctx,.25), bass:bassWave(ctx)};
+        this.noise = ctx.createBuffer(1,32767,ctx.sampleRate);
         const samples = this.noise.getChannelData(0);
-        for (let i = 0; i < samples.length; i++) samples[i] = 2 * Math.random() - 1;
+        let reg = 1;
+        for (let i=0; i<samples.length; i++) {
+          samples[i] = (reg & 1) ? .9 : -.9;
+          reg = (reg >>> 1) | (((reg ^ (reg >>> 1)) & 1) << 14);
+        }
         this.ctx = ctx;
+        ctx.onstatechange = () => {
+          if (ctx.state === 'running') this.run();
+          else this.silence();
+        };
       }
-      const run = () => {
-        if (!this.playing || this.muted || this.timer !== null || this.ctx.state !== 'running') return;
-        this.nextBeat = this.ctx.currentTime + .035;
-        this.tick();
-        this.timer = window.setInterval(() => this.tick(), 65);
-      };
-      if (this.ctx.state === 'running') run();
-      else Promise.resolve(this.ctx.resume()).then(run).catch(() => {});
+      if (this.ctx.state === 'running') this.run();
+      else if (!this.resuming) {
+        this.resuming = true;
+        Promise.resolve(this.ctx.resume()).then(() => this.run()).catch(() => {}).finally(() => {this.resuming=false;});
+      }
     } catch {
-      // Browsers that disallow audio can still run the match.
+      // Sound is optional when a browser does not expose a usable audio device.
     }
+  }
+
+  run() {
+    if (!this.playing || this.muted || this.timer !== null || this.ctx.state !== 'running') return;
+    this.next = this.ctx.currentTime+.035;
+    this.tick();
+    this.timer = window.setInterval(() => this.tick(),40);
   }
 
   setMuted(muted) {
@@ -67,102 +182,139 @@ export class ArcadeAudio {
     if (this.timer !== null) window.clearInterval(this.timer);
     this.timer = null;
     if (!this.ctx) return;
-    const t = this.ctx.currentTime;
-    for (const {source, envelope} of this.voices) {
+    const now = this.ctx.currentTime;
+    this.music.gain.cancelScheduledValues(now);
+    this.music.gain.value = .78;
+    for (const {source,envelope} of this.voices) {
       const gain = envelope.gain;
-      if (gain.cancelAndHoldAtTime) gain.cancelAndHoldAtTime(t);
-      else gain.cancelScheduledValues(t);
-      gain.setTargetAtTime(.0001, t, .003);
-      source.stop(t + .016);
+      if (gain.cancelAndHoldAtTime) gain.cancelAndHoldAtTime(now);
+      else gain.cancelScheduledValues(now);
+      gain.setTargetAtTime(.00001,now,.002);
+      source.stop(now+.012);
     }
   }
 
-  playVoice(source, t, duration, volume) {
+  voice(source, at, duration, level, bus, percussive=false) {
     const envelope = this.ctx.createGain();
-    envelope.gain.value = .0001;
-    envelope.gain.setValueAtTime(.0001, t);
-    envelope.gain.exponentialRampToValueAtTime(volume, t + .006);
-    envelope.gain.exponentialRampToValueAtTime(.0001, t + duration);
+    const gain = envelope.gain;
+    gain.setValueAtTime(.00001,at);
+    gain.linearRampToValueAtTime(level,at+.003);
+    if (!percussive) gain.exponentialRampToValueAtTime(level*.68, at+duration*.78);
+    gain.exponentialRampToValueAtTime(.00001,at+duration);
     source.connect(envelope);
-    envelope.connect(this.master);
-    const voice = {source, envelope};
+    envelope.connect(bus);
+    const voice = {source,envelope};
     this.voices.add(voice);
     source.onended = () => {
       source.disconnect();
       envelope.disconnect();
       this.voices.delete(voice);
     };
-    source.start(t);
-    source.stop(t + duration + .008);
+    source.start(at);
+    source.stop(at+duration+.002);
   }
 
-  tone(t, hz, duration, volume, wave = 'square', endHz = hz) {
-    const source = this.ctx.createOscillator();
-    source.type = wave;
-    source.frequency.setValueAtTime(hz, t);
-    if (hz !== endHz) source.frequency.exponentialRampToValueAtTime(endHz, t + duration);
-    this.playVoice(source, t, duration, volume);
+  tone(at, note, duration, level, wave, bus=this.music) {
+    const osc = this.ctx.createOscillator();
+    if (this.waves[wave]) osc.setPeriodicWave(this.waves[wave]);
+    else osc.type = wave;
+    osc.frequency.setValueAtTime(frequency(note),at);
+    this.voice(osc,at,duration,level,bus);
   }
 
-  hiss(t, duration, volume) {
+  sweep(at, from, to, duration, level, type, bus) {
+    const osc = this.ctx.createOscillator();
+    osc.type = type;
+    osc.frequency.setValueAtTime(from,at);
+    osc.frequency.exponentialRampToValueAtTime(to,at+duration);
+    this.voice(osc,at,duration,level,bus,true);
+  }
+
+  hiss(at, duration, level, speed, bus) {
     const source = this.ctx.createBufferSource();
     source.buffer = this.noise;
-    this.playVoice(source, t, duration, volume);
+    source.loop = true;
+    source.playbackRate.value = speed;
+    this.voice(source,at,duration,level,bus,true);
   }
 
   tick() {
     const now = this.ctx.currentTime;
-    // Discard elapsed time if a browser throttled the tab.
-    if (this.nextBeat < now) this.nextBeat = now + .015;
-    while (this.nextBeat < now + .15) {
-      const step = this.step;
-      const beat = step % 8;
-      const bar = bars[Math.floor(step / 8)];
-      const t = this.nextBeat;
-      const note = bar.lead.find(([onset]) => onset === beat);
-      if (note) this.tone(t, frequency(note[1]), eighth * note[2], .065);
-      if (beat % 2 === 0) {
-        const bass = bar.bass + [0,7,0,12][beat / 2];
-        this.tone(t, frequency(bass), eighth * 1.45, .17, 'triangle');
-      }
-      if (beat === 0 || beat === 4) this.tone(t, 124, .12, .19, 'sine', 43);
-      if (beat === 2 || beat === 6) this.hiss(t, .085, .10);
-      if (beat % 2 === 1) this.hiss(t, .024, .045);
-      this.step = (step + 1) % (bars.length * 8);
-      this.nextBeat += eighth;
+    if (this.next < now) this.next = now+.012;
+    const score = scores[this.cue];
+    const beat = 15/score.tempo;
+    while (this.next < now+.13) {
+      const barIndex = Math.floor(this.step/16);
+      const row = score.bars[barIndex], step = this.step%16, t = this.next;
+      const note = row.lead[step];
+      if (note) this.tone(t,note.note+score.transpose,note.length*beat*.91,.16,score.sound);
+      this.accompany(row, score, barIndex, step, t, beat);
+      this.step = (this.step+1)%(score.bars.length*16);
+      this.next += beat*(1+(step%2 ? -score.swing : score.swing));
+    }
+  }
+
+  accompany(row, score, bar, step, t, beat) {
+    const menu = this.cue === 'menu', urgent = this.cue === 'urgent';
+    const root = row.bass+score.transpose;
+    // Bass figures shift at the backbeat; the lighter menu part has more rests.
+    if (step===0 || step===8) this.tone(t,root,beat*(menu?2.6:1.65),.24,'bass');
+    if (step===6 || step===14) this.tone(t,root+(step===6?7:12),beat*.84,.19,'bass');
+    if (!menu && (step===3 || step===10)) this.tone(t,root+(step===3?12:7),beat*.8,.17,'bass');
+    if (urgent && step===12) this.tone(t,root,beat*.84,.19,'bass');
+
+    // A second pulse plays clipped offbeat chords one note at a time. Every
+    // fourth bar ends with a three-note answer rather than another offbeat.
+    const answer = bar%4===3 && step>=13;
+    if (answer || step%4===2 || (!menu && step%4===3 && bar%4!==3)) {
+      const degree = answer ? 15-step : (Math.floor(step/4)+(step%4===3?1:0))%3;
+      this.tone(t,row.chord[degree]+score.transpose,beat*(menu?.76:.67),answer?.089:.069,'wide');
+    }
+    if (step===0 || (!menu && step===8) || (urgent && step===11))
+      this.sweep(t,147,43,.089,.26,'triangle',this.music);
+    if (step===4 || step===12) {
+      this.hiss(t,menu?.068:.089,.134,.57,this.music);
+      this.sweep(t,170,91,.044,.114,'triangle',this.music);
+    } else if (bar%4===3 && step>=13) {
+      this.hiss(t,.039,.077+(step-13)*.019,.43+(step-13)*.19,this.music);
+    } else if (step%4===2 || (!menu && step%2===0)) {
+      this.hiss(t,.029,.067,1.55,this.music);
     }
   }
 
   effect(type) {
-    if ((!this.playing && type !== 'end') || this.muted || !this.ctx || this.ctx.state !== 'running') return;
-    const t = this.ctx.currentTime + .005;
+    const result = type==='end' || type==='win' || type==='loss' || type==='draw';
+    if ((!this.playing && !result) || this.muted || !this.ctx || this.ctx.state!=='running') return;
+    const t = this.ctx.currentTime+.004, bus = this.master;
     switch (type) {
-      case 'pass':
-        this.tone(t, 390, .065, .19, 'triangle', 165);
-        break;
+      case 'pass': this.sweep(t,363,172,.065,.22,'triangle',bus); break;
       case 'shot':
-        this.tone(t, 280, .14, .29, 'triangle', 72);
-        this.hiss(t, .06, .12);
-        break;
+        this.sweep(t,360,74,.13,.28,'triangle',bus);
+        this.hiss(t,.043,.11,.84,bus); break;
       case 'power':
-        this.tone(t, 196, .11, .14, 'sawtooth', 784);
-        this.tone(t + .09, 420, .18, .24, 'triangle', 72);
-        break;
+        this.sweep(t,216,872,.095,.16,'square',bus);
+        this.sweep(t+.078,520,90,.18,.28,'triangle',bus); break;
       case 'tackle':
-        this.hiss(t, .17, .19);
-        this.tone(t, 150, .095, .17, 'square', 58);
-        break;
-      case 'goal':
-        [74,78,81,86].forEach((note, i) =>
-          this.tone(t + i * .095, frequency(note), i === 3 ? .48 : .15, .16));
-        break;
-      case 'whistle':
-      case 'end': {
-        const pulses = type === 'end' ? [0,.17,.35] : [0,.17];
-        pulses.forEach((offset, i) =>
-          this.tone(t + offset, 1530, i === pulses.length - 1 ? .24 : .10, .14, 'sine', 1850));
+        this.hiss(t,.104,.20,.62,bus);
+        this.sweep(t,176,73,.082,.18,'triangle',bus); break;
+      case 'goal': {
+        const level = this.music.gain;
+        level.cancelScheduledValues(t);
+        level.setTargetAtTime(.18,t,.018);
+        level.setTargetAtTime(.78,t+.82,.075);
         break;
       }
+      case 'whistle': case 'end': case 'win': case 'loss': case 'draw':
+        for (const start of (result ? [0,.13,.26] : [0,.13]))
+          this.sweep(t+start,1690,1960,start===.26?.17:.084,.12,'sine',bus);
+        break;
+    }
+    if (jingles[type]) {
+      const beat = type==='loss'?.128:.095, start = result ? t+.50 : t;
+      for (const [step,note,length] of jingles[type])
+        this.tone(start+step*beat,note,length*beat*.97,.18,'wide',bus);
+      this.tone(start,type==='goal'?54:42,beat*3,.22,'bass',bus);
+      this.tone(start+beat*(type==='goal'?5:7),type==='draw'?47:54,beat*3.5,.22,'bass',bus);
     }
   }
 }

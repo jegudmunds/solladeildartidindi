@@ -11,7 +11,9 @@ const audio=new ArcadeAudio();
 const keys=new Set(), touch={x:0,y:0};
 const stages=['Átta liða úrslit','Undanúrslit','Úrslitaleikur'];
 let game, paused=false, cup=false, opponents=[], round=0, muted=false, callUntil=0;
-let lastTime=0, accumulator=0, shotPointer=null, padPointer=null;
+let lastTime=0, accumulator=0, padPointer=null, audioActivated=false;
+let pendingAction=null;
+const actionPresses=new Map();
 const clockText=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 
 function call(text,seconds=1.8) {
@@ -41,19 +43,21 @@ function board() {
   el('color-home').style.backgroundColor=h.kit;el('color-away').style.backgroundColor=a.kit;
   el('score-home').textContent=game.score[0];el('score-away').textContent=game.score[1];
   el('clock').textContent=game.golden?'GM':clockText(Math.ceil(game.clock));
-  el('stage').textContent=game.golden?'Gullmark':cup?stages[round]:'Stakur leikur';
+  const fixture=cup ? stages[round] : 'Stakur leikur';
+  el('stage').textContent=game.golden ? 'Gullmark' : fixture+' · '+game.half+'. hálfleikur';
+  el('special-meter').textContent='Sérskot '+game.specials[0]+'/5';
 }
 function prepare(redrawDraw) {
   cup=mode()==='cup';
   if(cup && redrawDraw)chooseCupOpponents();
   picker.render(cup);
-  el('rules').textContent=cup?'Vinna þarf þrjá leiki til að lyfta bikarnum. Sé staðan jöfn eftir 90 sekúndur vinnur það lið sem skorar næsta mark.':'Leikið er í 90 sekúndur.';
-  game=new Match(picker.home,picker.away,onEvent);
+  el('rules').textContent=cup?'Vinna þarf þrjá leiki til að lyfta bikarnum. Sé staðan jöfn eftir 90 sekúndur vinnur það lið sem skorar næsta mark.':'Hvor hálfleikur er 45 sekúndur.';
+  game=new Match(picker.home,picker.away,onEvent,document.querySelector('[name="tactics"]:checked').value);
   board();drawStadium(field,game,0);
 }
 function clearInput() {
-  keys.clear();touch.x=touch.y=0;shotPointer=null;padPointer=null;
-  game.charge=null;
+  keys.clear();touch.x=touch.y=0;padPointer=null;
+  cancelPending();actionPresses.clear();
   document.querySelectorAll('.touch-controls .on').forEach(b=>b.classList.remove('on'));
 }
 function setup() {
@@ -64,6 +68,7 @@ function setup() {
   el('overlay').hidden=true;el('overlay-action').hidden=true;
   document.querySelector('.touch-controls').hidden=true;
   audio.pause();prepare(true);clearInput();call('Þú sækir til hægri.');
+  if(audioActivated && !document.hidden)audio.start('menu',true);
 }
 function start() {
   if(game.phase!=='ready')return;
@@ -72,7 +77,8 @@ function start() {
   document.body.classList.add('in-match');
   el('pause').disabled=false;el('pause').textContent='Hlé';
   document.querySelector('.touch-controls').hidden=false;
-  lastTime=0;accumulator=0;audio.start();game.start(cup);
+  lastTime=0;accumulator=0;audioActivated=true;audio.start(cup?'cup':'match',true);game.start(cup);
+  showSound();
   call('Þú átt upphafsspyrnuna og sækir til hægri!',2.6);
   field.focus({preventScroll:true});
   if(window.matchMedia('(max-width:800px), (max-height:550px)').matches)
@@ -96,6 +102,13 @@ function goalMessage() {
 }
 function resultAction() {
   if(paused){togglePause();return;}
+  if(game.phase==='halftime'){
+    clearInput();lastTime=0;accumulator=0;
+    message('');el('pause').disabled=false;el('new-game').hidden=true;
+    audio.start(cup?'cup':'match',true);
+    game.secondHalf();board();call('Seinni hálfleikur! Mótherjinn á upphafsspyrnuna.',2.6);
+    field.focus({preventScroll:true});return;
+  }
   if(game.phase!=='ended')return;
   if(cup && game.score[0]>game.score[1] && round<2){
     round++;picker.away=opponents[round];prepare(false);start();
@@ -106,25 +119,31 @@ function resultAction() {
   }
 }
 function onEvent(type,side) {
+  if(type==='halftime'){
+    clearInput();board();audio.pause();audio.effect('end');
+    message('Hálfleikur',game.teams[0].name+' '+game.score.join(' – ')+' '+game.teams[1].name,'Hefja seinni hálfleik');
+    el('pause').disabled=true;el('new-game').hidden=false;el('overlay-action').focus({preventScroll:true});return;
+  }
   if(type==='end'){
     audio.pause();
-    // The whistle can ring out after the music stops.
-    audio.effect('end');
     const won=game.score[0]>game.score[1], tied=game.score[0]===game.score[1];
+    audio.effect(won?'win':tied?'draw':'loss');
     const title=cup&&won&&round===2?'Bikarinn er þinn!':won?'Sigur!':tied?'Jafntefli':'Leik lokið';
     const next=cup?(won && round<2?'Næsti leikur':'Ný bikarkeppni'):'Spila aftur';
     message(title,game.teams[0].name+' '+game.score.join(' – ')+' '+game.teams[1].name,next);
     call(title,99);board();clearInput();el('pause').disabled=true;el('new-game').hidden=false;
     return;
   }
-  if(type==='goal'){audio.effect('goal');board();goalMessage();call(side===0?'Þú skorar!':'Mótherjinn skorar!',1.5);return;}
+  if(type==='goal'){clearInput();audio.effect('goal');board();goalMessage();call(side===0?'Þú skorar!':'Mótherjinn skorar!',1.5);return;}
   if(type==='kickoff'){message('');call('Leikur hafinn að nýju.',1);return;}
-  if(type==='extra'){audio.effect('whistle');call('Framlenging! Næsta mark ræður úrslitum.',3);board();return;}
+  if(type==='extra'){audio.start('urgent');audio.effect('whistle');call('Framlenging! Næsta mark ræður úrslitum.',3);board();return;}
   if(type==='steal')return;
+  if(type==='cross'){call('Há sending á fyrirliðann!',1.2);return;}
+  if(type==='empty'){call('Sérskotin eru búin.',1.2);return;}
   audio.effect(type);
   if(type==='power'){
     const t=game.teams[game.players[game.ball.kicker].side];
-    call(t.shotName+'!',1.25);
+    board();call(t.shotName+'!',1.25);
   }
 }
 function vector() {
@@ -134,14 +153,16 @@ function vector() {
 }
 function live(){return !paused && game.phase==='playing';}
 function fieldStatus(){
-  const attack=game.ball.owner===game.active;
-  const a=attack?'Senda':'Skipta', s=attack?'Skjóta':'Tækla';
+  const owner=game.players[game.ball.owner];
+  const captain=game.ball.owner===game.active;
+  const homeBall=owner?.side===0;
+  const a=homeBall?(captain?'Senda':'Fá sendingu'):'Tækla';
+  const s=homeBall?'Skjóta':'Renna';
   if(el('touch-a-label').textContent!==a)el('touch-a-label').textContent=a;
   if(el('touch-s-label').textContent!==s)el('touch-s-label').textContent=s;
-  if(game.charge && game.now-game.charge.at>=.36){
-    call(game.teams[0].shotName+'! Slepptu S til að skjóta.',.18);
-  }else if(game.now>callUntil){
-    call(attack?game.players[game.active].name+' er með boltann.':game.ball.owner===null?'Laus bolti!':'Í vörn. Ýttu á A til að skipta um mann.',.3);
+  if(game.now>callUntil){
+    const text=captain?owner.name+' er með boltann.':homeBall?'Samherji með boltann · A til að fá sendingu.':owner?'Í vörn · A til að tækla, S til að renna.':'Laus bolti!';
+    call(text,.4);
   }
 }
 let prevClock;
@@ -152,10 +173,14 @@ function frame(time){
     drawStadium(field,game,game.now);
     if(live())fieldStatus();
     const clock=game.golden?'GM':clockText(Math.ceil(game.clock));
-    if(prevClock!==clock){el('clock').textContent=clock;prevClock=clock;}
+    if(prevClock!==clock){
+      el('clock').textContent=clock;prevClock=clock;
+      if(live() && game.half===2 && !game.golden && clock==='0:15') audio.start('urgent');
+    }
   }
   lastTime=time;requestAnimationFrame(frame);
 }
+document.querySelectorAll('[name=tactics]').forEach(b=>b.addEventListener('change',()=>prepare(false)));
 document.querySelectorAll('[name=mode]').forEach(b=>b.addEventListener('change',()=>prepare(true)));
 el('start').addEventListener('click',start);
 el('pause').addEventListener('click',togglePause);
@@ -163,14 +188,51 @@ el('overlay-action').addEventListener('click',resultAction);
 el('new-game').addEventListener('click',()=>{setup();el('home-card').querySelector('button').focus();});
 function showSound(){
   audio.setMuted(muted);el('sound').textContent=muted?'Hljóð af':'Hljóð á';
+  el('menu-sound').textContent=muted||!audioActivated?'Spila tónlist':'Slökkva á hljóði';
   el('sound').setAttribute('aria-pressed',String(!muted));
 }
 try{muted=localStorage.getItem('sollubikar-mute')==='1';}catch{}
-el('sound').addEventListener('click',()=>{
-  muted=!muted;showSound();
+function toggleSound(){
+  if(game.phase==='ready' && !audioActivated){audioActivated=true;muted=false;}
+  else muted=!muted;
+  showSound();
   try{localStorage.setItem('sollubikar-mute',muted?'1':'0');}catch{}
-  if(!muted && !paused && ['goal','playing'].includes(game.phase))audio.start();
+  if(!muted && game.phase==='ready')audio.start('menu');
+  else if(!muted && !paused && ['goal','playing'].includes(game.phase))audio.start();
+}
+el('sound').addEventListener('click',toggleSound);
+el('menu-sound').addEventListener('click',toggleSound);
+el('options').addEventListener('click',()=>{
+  if(game.phase==='ready' && !muted){
+    audioActivated=true;audio.start('menu');showSound();
+  }
 });
+function cancelPending(){
+  if(pendingAction)window.clearTimeout(pendingAction.timer);
+  pendingAction=null;
+}
+function flushAction(){
+  if(!pendingAction)return;
+  const {action}=pendingAction;
+  cancelPending();
+  if(live())game.action(action,vector());
+}
+// A brief chord window lets either key land first; quick single taps fire on release.
+function pressAction(token,action){
+  if(!live() || actionPresses.has(token))return;
+  actionPresses.set(token,action);
+  if(pendingAction && pendingAction.action!==action){
+    cancelPending();game.action('both',vector());return;
+  }
+  if(pendingAction)return;
+  pendingAction={token,action,timer:window.setTimeout(flushAction,85)};
+}
+function releaseAction(token,cancelled){
+  actionPresses.delete(token);
+  if(pendingAction?.token===token){
+    if(cancelled)cancelPending();else flushAction();
+  }
+}
 window.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey)return;
   if((e.key==='Escape'||e.code==='KeyP') && ['goal','playing'].includes(game.phase)){
@@ -179,15 +241,21 @@ window.addEventListener('keydown',e=>{
   if(!live() || !['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyA','KeyS'].includes(e.code))return;
   e.preventDefault();keys.add(e.code);
   if(e.repeat)return;
-  if(e.code==='KeyA')game.actionA(vector());
-  if(e.code==='KeyS')game.pressS();
+  if(e.code==='KeyA'||e.code==='KeyS')pressAction(e.code,e.code==='KeyA'?'a':'s');
 });
 window.addEventListener('keyup',e=>{
-  if(keys.delete(e.code) && live() && e.code==='KeyS')game.releaseS(vector());
+  keys.delete(e.code);releaseAction(e.code,false);
 });
-function onLeave(){if(!paused && ['playing','goal'].includes(game.phase))togglePause();}
+function onLeave(){
+  if(!paused && ['playing','goal'].includes(game.phase))togglePause();
+  else audio.pause();
+}
+function resumeMenuMusic(){
+  if(game.phase==='ready' && audioActivated && !muted && !document.hidden)audio.start('menu');
+}
 window.addEventListener('blur',onLeave);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)onLeave();});
+window.addEventListener('focus',resumeMenuMusic);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)onLeave();else resumeMenuMusic();});
 
 const pad=el('dpad');
 const directions={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
@@ -208,24 +276,19 @@ for(const type of ['pointerup','pointercancel','lostpointercapture'])pad.addEven
   if(e.pointerId!==padPointer)return;
   padPointer=null;touch.x=touch.y=0;pad.querySelectorAll('.on').forEach(b=>b.classList.remove('on'));
 });
-for(const id of ['touch-a','touch-s']){
+for(const [id,action] of [['touch-a','a'],['touch-s','s'],['touch-combo','both']]){
   const button=el(id);
   button.addEventListener('pointerdown',e=>{
     if(!live())return;
     e.preventDefault();button.setPointerCapture(e.pointerId);button.classList.add('on');
-    if(id==='touch-a')game.actionA(vector());
-    else if(shotPointer===null){shotPointer=e.pointerId;game.pressS();}
+    if(action==='both'){cancelPending();game.action('both',vector());}
+    else pressAction(e.pointerId,action);
   });
   for(const type of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(type,e=>{
-    button.classList.remove('on');
-    if(id==='touch-s'&&e.pointerId===shotPointer){
-      shotPointer=null;
-      if(type==='pointerup'&&live())game.releaseS(vector());else game.charge=null;
-    }
+    button.classList.remove('on');releaseAction(e.pointerId,type!=='pointerup');
   });
   button.addEventListener('click',e=>{
-    if(e.detail!==0||!live())return;
-    if(id==='touch-a')game.actionA(vector());else{game.pressS();game.releaseS(vector());}
+    if(e.detail===0 && live())game.action(action,vector());
   });
 }
 showSound();setup();requestAnimationFrame(frame);

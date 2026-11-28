@@ -20,14 +20,15 @@
     <section class="arena" aria-label="Fótboltavöllur">
       <div class="scoreboard" id="arena-top">
         <div class="score-side"><i id="color-home"></i><b id="home-code">HEK</b><strong id="score-home">0</strong></div>
-        <div class="clock"><span id="stage">Stakur leikur</span><b id="clock">1:30</b></div>
+        <div class="clock"><span id="stage">Stakur leikur</span><b id="clock">0:45</b></div>
         <div class="score-side away"><strong id="score-away">0</strong><b id="away-code">VIL</b><i id="color-away"></i></div>
       </div>
       <div class="field-frame">
-        <canvas id="field" width="640" height="360" tabindex="0" aria-label="Þú sækir til hægri. Stýrðu með örvatökkunum, sendu með A og skjóttu með S.">Til að spila leikinn þarftu vafra sem styður Canvas.</canvas>
+        <canvas id="field" width="640" height="360" tabindex="0" aria-label="Þú sækir til hægri. Stýrðu fyrirliðanum með örvatökkunum. A er sending, S er skot og A og S saman eru sérskot.">Til að spila leikinn þarftu vafra sem styður Canvas.</canvas>
         <div id="overlay" class="overlay" hidden><div class="overlay-card"><h2 id="overlay-title"></h2><p id="overlay-note"></p><button type="button" id="overlay-action" hidden></button></div></div>
       </div>
       <div class="game-tools">
+        <span class="special-meter" id="special-meter">Sérskot 5/5</span>
         <span id="play-call" role="status" aria-live="polite">Þú sækir til hægri.</span>
         <div><button type="button" id="pause" disabled>Hlé</button><button type="button" id="sound" aria-pressed="true">Hljóð á</button></div>
       </div>
@@ -36,9 +37,9 @@
           <button type="button" data-dir="up" aria-label="Upp">▲</button><button type="button" data-dir="left" aria-label="Vinstri">◀</button>
           <span aria-hidden="true"></span><button type="button" data-dir="right" aria-label="Hægri">▶</button><button type="button" data-dir="down" aria-label="Niður">▼</button>
         </div>
-        <div class="touch-actions"><div><button type="button" id="touch-a">A</button><small id="touch-a-label">Senda</small></div><div><button type="button" id="touch-s">S</button><small id="touch-s-label">Skjóta</small></div></div>
+        <div class="touch-actions"><button type="button" class="combo-pad" id="touch-combo" aria-label="Sérskot eða fyrirgjöf">A+S</button><div><button type="button" id="touch-a">A</button><small id="touch-a-label">Senda</small></div><div><button type="button" id="touch-s">S</button><small id="touch-s-label">Skjóta</small></div></div>
       </div>
-      <div class="legend-controls"><span><kbd>↑↓←→</kbd> Stýra leikmanni</span><span><kbd>A</kbd> Senda / skipta um mann</span><span><kbd>S</kbd> Skjóta / tækla</span><span>Haltu <kbd>S</kbd> inni og slepptu takkanum til að hleypa af sérskoti.</span></div>
+      <div class="legend-controls"><span><kbd>↑↓←→</kbd> Stýra fyrirliða</span><span><kbd>A</kbd> Senda / tækla</span><span><kbd>S</kbd> Skjóta / renna í tæklingu</span><span><kbd>A</kbd> + <kbd>S</kbd> Sérskot / fyrirgjöf</span></div>
     </section>
     <section class="locker" aria-label="Uppstilling">
       <fieldset id="options">
@@ -54,11 +55,15 @@
         <div class="pick-heading"><h3 id="pick-title" aria-live="polite">Veldu liðið þitt</h3>
           <button type="button" id="draw"><span aria-hidden="true">⚄</span> <span id="draw-label">Draga mótherja</span></button></div>
         <div class="club-grid" id="club-grid" role="group" aria-labelledby="pick-title"></div>
+        <fieldset class="tactics"><legend>Samspil</legend><div class="modes">
+          <label><input type="radio" name="tactics" value="pass" checked><span>Senda á fyrirliðann</span></label>
+          <label><input type="radio" name="tactics" value="carry"><span>Reka boltann</span></label>
+        </div></fieldset>
       </fieldset>
-      <div class="launch-row"><p id="squad-note"></p><button type="button" class="kickoff" id="start">Hefja leik</button></div>
+      <div class="launch-row"><p id="squad-note"></p><button type="button" class="menu-sound" id="menu-sound">Spila tónlist</button><button type="button" class="kickoff" id="start">Hefja leik</button></div>
       <button type="button" class="secondary" id="new-game" hidden>Velja lið aftur</button>
-      <p class="match-rules" id="rules">Leikið er í 90 sekúndur.</p>
-      <details><summary>Stýring og leikstöður</summary><p>Sé enginn markvörður meðal fimm stigahæstu leikmannanna fer sá fimmti í markið.</p><p>Gula merkið fylgir leikmanninum sem þú stýrir. Veldu stefnu sendingarinnar með örvatökkunum. Í vörn skiptirðu um mann með A og tæklar með S. Í síma geturðu rennt þumlinum eftir stýripúðanum.</p></details>
+      <p class="match-rules" id="rules">Hvor hálfleikur er 45 sekúndur.</p>
+      <details><summary>Stýring og leikstöður</summary><p>Sé enginn markvörður meðal fimm stigahæstu leikmannanna fer sá fimmti í markið.</p><p>Þú stýrir fyrirliðanum allan leikinn. Gula örin sýnir hvar hann er. Þegar samherji er með boltann geturðu beðið um sendingu með A, skot með S eða háa sendingu með A og S saman.</p><p>Ýttu á A og S samtímis til að skjóta sérskoti þegar þú ert með boltann eða þegar sendingin berst til þín. Liðið á fimm sérskot í hvorum hálfleik. Í síma geturðu notað A+S-takkann.</p><p>Í vörn tæklarðu með A eða rennir þér í tæklingu með S. Sé boltinn langt frá þér fær næsti samherji skipunina.</p></details>
     </section>
   </div>
   <noscript>Virkjaðu JavaScript til að spila í Söllabikarnum.</noscript>
