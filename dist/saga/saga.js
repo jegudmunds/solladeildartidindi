@@ -4,7 +4,7 @@ const label=y=>y+'–'+String(y+1).slice(2);
 const games=r=>r.wins+r.draws+r.losses;
 const metrics={
  points:['Deildarstig',r=>r.points],per:['Skoruð stig í leik',r=>r.scored/games(r)],
- win:['Sigurhlutfall (%)',r=>100*(r.wins+r.draws/2)/games(r)],against:['Mótstig í leik',r=>r.against/games(r)],
+ win:['Sigurhlutfall (%)',r=>100*(r.wins+r.draws/2)/games(r)],against:['Stig á móti í leik',r=>r.against/games(r)],
  ppg:['Deildarstig í leik',r=>r.points/games(r)]
 };
 const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -32,7 +32,7 @@ function render(data){
   rows.sort((a,b)=>val(b)-val(a)||a.manager.localeCompare(b.manager,'is'));
   $('note').textContent=year==='2026'?'Yfirstandandi tímabil · fyrstu ellefu umferðirnar eru skráðar.':year==='2025'?'Skráningu tímabilsins er ólokið. Hjá ellefu liðum eru 25 leikir skráðir en hjá einu liði eru þeir 28.':year==='all'?'Taflan nær yfir öll sjö tímabilin. Enn vantar úrslit úr hluta leikjanna á tímabilunum 2025–26 og 2026–27. Hlutföll miðast við skráða leiki.':year==='full'?'Frá 2020–21 til 2024–25 eru 38 leikir skráðir hjá hverju liði á hverju tímabili.':'Hvert lið á 38 skráða leiki.';
   let rank=0;
-  $('stand').innerHTML=table(['Sæti','Lið',...(aggregate ? ['Tímabil'] : []),'Leikir','S–J–T','Deildarstig','Allramótsstig','Skoruð stig','Mótstig',...(($('sort').value==='points'||byAll)?[]:[title])],rows.map((r,i)=>{if(!i||val(rows[i-1])!==val(r))rank=i+1;return [byAll&&r.allplay==null?'—':rank,...(aggregate ? [r.manager,r.team] : [r.team]),games(r),[r.wins,r.draws,r.losses].join('–'),r.points,r.allplay==null?'—':fmt.format(r.allplay),fmt.format(r.scored),fmt.format(r.against),...(($('sort').value==='points'||byAll)?[]:[fmt.format(val(r))])];}));
+  $('stand').innerHTML=table(['Sæti','Lið',...(aggregate ? ['Tímabil'] : []),'Leikir','S–J–T','Deildarstig','Allramótsstig','Skoruð stig','Stig á móti',...(($('sort').value==='points'||byAll)?[]:[title])],rows.map((r,i)=>{if(!i||val(rows[i-1])!==val(r))rank=i+1;return [byAll&&r.allplay==null?'—':rank,...(aggregate ? [r.manager,r.team] : [r.team]),games(r),[r.wins,r.draws,r.losses].join('–'),r.points,r.allplay==null?'—':fmt.format(r.allplay),fmt.format(r.scored),fmt.format(r.against),...(($('sort').value==='points'||byAll)?[]:[fmt.format(val(r))])];}));
  }
  function compare(){
   const names=[...new Set([$('one').value,$('two').value])], [title,val]=metrics[$('metric').value];
