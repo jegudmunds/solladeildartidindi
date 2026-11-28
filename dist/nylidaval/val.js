@@ -16,6 +16,25 @@ for (const cell of document.querySelectorAll('tbody tr td:first-child')) {
   }
 }
 
+const draftPlayerAliases = new Map([
+  ['Francisco Evanilson de Lima Barbosa', 'Evanilson'],
+  ['Bruno Miguel Borges Fernandes', 'Bruno Fernandes'],
+  ['Joao Pedro Junqueira de Jesus', 'João Pedro']
+]);
+
+function summaryPlayer(pick) {
+  const full = pick.player;
+  const limit = 22;
+  let short = draftPlayerAliases.get(full) || full;
+  if (Array.from(short).length > limit) {
+    const words = short.trim().split(/\s+/);
+    if (words.length > 1) short = Array.from(words[0])[0] + '. ' + words.slice(1).join(' ');
+    if (Array.from(short).length > limit && words.length > 2) short = Array.from(words[0])[0] + '. ' + words.at(-1);
+    if (Array.from(short).length > limit) short = Array.from(short).slice(0, limit - 1).join('') + '…';
+  }
+  return playerLabel(short, pick.club, full);
+}
+
 function renderDraftTeams(picks) {
   const teams = new Map();
   for (const p of picks) {
@@ -32,13 +51,22 @@ function renderDraftTeams(picks) {
     summary.push({name, first, best, average});
   }
   summary.sort((a,b) => b.average - a.average);
+  const body = field('draft-teams');
+  const headings = Array.from(body.closest('table').tHead.rows[0].cells, th => th.textContent.trim());
   for (const {name, first, best, average} of summary) {
-    const row = field('draft-teams').insertRow();
-    row.insertCell().append(fantasyTeamLabel(name));
-    row.insertCell().append(playerLabel(first.player, first.club));
-    row.insertCell().append(playerLabel(best.player, best.club));
-    row.insertCell().textContent = best.pick;
-    row.insertCell().textContent = draftDifference.format(average);
+    const row = body.insertRow();
+    const team = document.createElement('th');
+    team.scope = 'row';
+    team.append(fantasyTeamLabel(name));
+    row.append(team);
+    const values = [summaryPlayer(first), summaryPlayer(best), String(best.pick), draftDifference.format(average)];
+    values.forEach((value, i) => {
+      const cell = row.insertCell();
+      const caption = document.createElement('span');
+      caption.className = 'draft-cell-heading';
+      caption.textContent = headings[i + 1];
+      cell.append(caption, value);
+    });
   }
 }
 

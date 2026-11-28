@@ -35,6 +35,11 @@
   };
 
   function definition(label, table, headings) {
+    if (table.closest('.draft-summary')) {
+      if (label === 'Fyrsta val') return 'Fyrsti leikmaðurinn sem liðið valdi í draftinu.';
+      if (label === 'Bestu kaup') return meanings['Bestu kaup liðsins'];
+      if (label === 'Valnúmer') return 'Númerið sýnir hvenær leikmaðurinn í dálkinum „Bestu kaup“ var valinn í draftinu.';
+    }
     if (label === 'Sæti') {
       if (headings.includes('Sæti í deild')) return 'Sæti eftir allramótsstigum. Lið með jafnmörg allramótsstig deila sæti.';
       if (headings.includes('Breyting')) return 'Sæti eftir samanlögðum Fantrax-stigum á völdum umferðum. Jafnmörg stig gefa sama sæti.';
@@ -85,34 +90,38 @@
     document.getElementById(button.getAttribute('aria-describedby')).hidden = false;
     place();
   }
+  function addHelp(target, message) {
+    if (!message || target.querySelector('button,a')) return;
+    if (!notes.has(message)) {
+      const note = document.createElement('div');
+      note.id = 'column-note-'+notes.size;
+      note.className = 'column-note';
+      note.setAttribute('role','tooltip');
+      note.hidden = true;
+      note.textContent = message;
+      document.body.append(note);
+      notes.set(message, note);
+    }
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'column-help';
+    button.setAttribute('aria-describedby',notes.get(message).id);
+    button.append(...Array.from(target.childNodes));
+    target.append(button);
+    target.addEventListener('pointerenter',e => {if (e.pointerType !== 'touch') show(button);});
+    target.addEventListener('pointerleave',() => {if (active === button && !pinned && document.activeElement !== button) close();});
+    button.addEventListener('focus',() => show(button));
+    button.addEventListener('blur',() => {if (active === button) close();});
+    button.addEventListener('click',() => {if (active === button && pinned) close(); else {show(button); pinned = true;}});
+  }
   function decorate(table) {
     const headers = Array.from(table.tHead?.querySelectorAll('th') || []);
     const labels = headers.map(th => th.textContent.trim());
-    headers.forEach((th, i) => {
-      const message = definition(labels[i], table, labels);
-      if (!message || th.querySelector('button,a')) return;
-      if (!notes.has(message)) {
-        const note = document.createElement('div');
-        note.id = 'column-note-'+notes.size;
-        note.className = 'column-note';
-        note.setAttribute('role','tooltip');
-        note.hidden = true;
-        note.textContent = message;
-        document.body.append(note);
-        notes.set(message, note);
-      }
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'column-help';
-      button.setAttribute('aria-describedby',notes.get(message).id);
-      button.append(...Array.from(th.childNodes));
-      th.append(button);
-      th.addEventListener('pointerenter',e => {if (e.pointerType !== 'touch') show(button);});
-      th.addEventListener('pointerleave',() => {if (active === button && !pinned && document.activeElement !== button) close();});
-      button.addEventListener('focus',() => show(button));
-      button.addEventListener('blur',() => {if (active === button) close();});
-      button.addEventListener('click',() => {if (active === button && pinned) close(); else {show(button); pinned = true;}});
-    });
+    const messages = labels.map(label => definition(label, table, labels));
+    headers.forEach((th, i) => addHelp(th, messages[i]));
+    for (const caption of table.querySelectorAll('.draft-cell-heading')) {
+      addHelp(caption, messages[caption.parentElement.cellIndex]);
+    }
   }
   const main = document.querySelector('main');
   if (!main) return;
@@ -123,7 +132,7 @@
     for (const change of changes) for (const node of change.addedNodes) {
       if (node.nodeType !== 1) continue;
       if (node.matches('table')) tables.add(node);
-      else if (node.matches('thead,thead tr,thead th')) tables.add(node.closest('table'));
+      else if (node.matches('thead,thead tr,thead th,.draft-summary tbody tr')) tables.add(node.closest('table'));
       else if (!node.closest('table')) node.querySelectorAll('table').forEach(t => tables.add(t));
     }
     tables.forEach(t => {if (t) decorate(t);});

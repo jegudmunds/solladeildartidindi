@@ -31,7 +31,7 @@ const clubNames = {
   "WOL": "Wolverhampton Wanderers"
 };
 
-function playerLabel(name, code) {
+function playerLabel(name, code, fullName = name) {
   const label = document.createElement('span');
   label.className = 'epl-player';
   if (Object.hasOwn(clubNames, code)) {
@@ -42,6 +42,17 @@ function playerLabel(name, code) {
     crest.width = crest.height = 22;
     label.append(crest);
   }
-  label.append(document.createTextNode(name));
+  if (fullName === name) {
+    label.append(document.createTextNode(name));
+  } else {
+    label.title = fullName;
+    const short = document.createElement('span');
+    short.textContent = name;
+    short.setAttribute('aria-hidden', 'true');
+    const full = document.createElement('span');
+    full.className = 'visually-hidden';
+    full.textContent = fullName;
+    label.append(short, full);
+  }
   return label;
 }

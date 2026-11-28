@@ -25,3 +25,28 @@
 .draft-tabs a {padding:.55rem 0;color:inherit;text-decoration:none;font-weight:bold}
 .draft-tabs a[aria-current] {border-bottom:3px solid var(--ink)}
 .draft-tabs a:hover,.draft-tabs a:focus-visible {text-decoration:underline}
+
+.draft-summary {margin-block:1rem}
+.draft-summary table {table-layout:fixed;white-space:normal}
+.draft-summary :is(th,td) {padding:.6rem .5rem;text-align:left;vertical-align:middle;line-height:1.35}
+.draft-summary thead th:nth-child(1) {width:22%}
+.draft-summary thead th:nth-child(2),.draft-summary thead th:nth-child(3) {width:24%}
+.draft-summary thead th:nth-child(4) {width:12%}
+.draft-summary thead th:nth-child(5) {width:18%}
+.draft-summary tr > :nth-child(n+4) {text-align:right}
+.draft-summary tbody th {font-weight:normal}
+.draft-summary tbody td {white-space:normal}
+.draft-summary .epl-player,.draft-summary .fantasy-team {max-width:100%;overflow-wrap:anywhere}
+.draft-summary .team-avatar {width:1.6rem;height:1.6rem}
+.draft-cell-heading {display:none}
+
+@media (max-width:42rem) {
+  .draft-summary table,.draft-summary tbody {display:block}
+  .draft-summary thead {display:none}
+  .draft-summary tbody tr {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:.7rem 0;border-top:1px solid var(--line);gap:.6rem .8rem}
+  .draft-summary tbody tr:last-child {border-bottom:1px solid var(--line)}
+  .draft-summary tbody tr > :is(th,td) {padding:0;text-align:left;border:0}
+  .draft-summary tbody th {grid-column:1 / -1;font-weight:bold}
+  .draft-cell-heading .column-help {font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;text-decoration:underline dotted;text-underline-offset:.18em}
+  .draft-cell-heading {display:block;color:var(--blue-dark);font-size:.84rem;font-weight:bold;margin-bottom:.12rem}
+}
