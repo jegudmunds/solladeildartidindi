@@ -107,3 +107,8 @@ article + .season-opener { border-top:3px double var(--ink); margin-top:2.5rem }
 .formation-dugout p {color:#fff;font-weight:700;font-size:.85rem;margin:0 0 .35rem .35rem}
 .bench-row .player-shirt {width:clamp(2.25rem,6.5vw,3.75rem)}
 .formation-note {color:#dcebe4;font-size:.8rem;line-height:1.3;margin:0;padding:.55rem 1rem .75rem}
+
+thead .column-help{appearance:none;border:0;background:transparent;color:inherit;font:inherit;text-align:inherit;padding:0;cursor:help;text-decoration:underline dotted;text-underline-offset:.22em;text-decoration-color:currentColor}
+thead .column-help:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.column-note{position:fixed;z-index:1000;box-sizing:border-box;width:max-content;max-width:min(21rem,calc(100vw - 16px));padding:.65rem .85rem;border-radius:.3rem;background:#132532;color:#fff;font:500 .95rem/1.42 "Source Sans 3",sans-serif;text-align:left;box-shadow:0 3px 12px #10233145;pointer-events:none}
+.column-note[hidden]{display:none}

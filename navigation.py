@@ -20,4 +20,6 @@ def update_navigation(root: Path):
             raise ValueError(f'Navigation missing in {page}')
         if '/myndir/team-links.js' not in html:
             html = html.replace('</body>', '<script src="/myndir/team-paths.js"></script><script src="/myndir/team-links.js"></script></body>')
+        if '<table' in html and '/table-notes.js' not in html:
+            html = html.replace('</body>', '<script src="/table-notes.js" defer></script></body>')
         page.write_text(html)
