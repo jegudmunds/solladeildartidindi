@@ -283,21 +283,70 @@ function drawBall(c,b) {
   rect(c,x-1,cy-3,2,2,'#718079'); rect(c,x-1,cy+3,3,1,'#829292');
 }
 
-function indicator(c,p,view) {
-  const x=Math.round(p.x);
-  const jump=p.volley>0?Math.sin(Math.PI*clamp(p.volley/.44,0,1))*19:0;
-  const height=p.down>0?14:p.slide>0?24:32;
-  const y=Math.max(view.top+15, Math.round(p.y-height-jump));
-  const surname=String(p.name||'').trim().split(/\s+/).pop().toLocaleUpperCase('is');
+const RADAR_WIDTH=93, RADAR_HEIGHT=44;
+function radarLeft(ball,view) {
+  const inCorner=ball.y-view.top<46 && ball.x-view.left>view.width-82;
+  return inCorner ? 9 : WIDTH-RADAR_WIDTH-9;
+}
+
+function drawPlayerNames(c,state,view) {
+  const captain=state.players[state.active];
+  if(!captain) return;
+  const occupied=[];
+  if(view.width<WIDTH && state.ball) {
+    const scale=view.width/WIDTH;
+    occupied.push({
+      left:view.left+(radarLeft(state.ball,view)-3)*scale, top:view.top+6*scale,
+      width:(RADAR_WIDTH+6)*scale, height:(RADAR_HEIGHT+6)*scale
+    });
+  }
+  const plates=[];
+  const lineup=[captain,...state.players.filter(p=>p.side===captain.side && p!==captain)];
   c.font='bold 9px monospace'; c.textAlign='center'; c.textBaseline='middle';
-  const w=Math.ceil(c.measureText(surname).width)+8;
-  if (x<view.left || x>view.left+view.width || p.y<view.top || p.y>view.top+view.height+12) return;
-  const cx=clamp(x,view.left+w/2+2,view.left+view.width-w/2-2);
-  rect(c,cx-w/2,y-14,w,11,'#172d37');
-  rect(c,cx-w/2,y-14,w,1,'#f5dd67');
-  c.fillStyle='#fff2bf'; c.fillText(surname,cx,y-8);
-  rect(c,x-4,y-2,9,2,'#193239'); rect(c,x-3,y-2,7,1,'#ffe956');
-  rect(c,x-2,y-1,5,2,'#ffe956'); rect(c,x-1,y+1,3,1,'#ffe956');
+  for(const p of lineup) {
+    const x=Math.round(p.x);
+    const jump=p.volley>0 ? Math.sin(Math.PI*clamp(p.volley/.44,0,1))*19 : 0;
+    const height=p.down>0 ? 14 : p.slide>0 ? 24 : 32;
+    const head=Math.round(p.y-height-jump);
+    if(x+7<view.left || x-7>view.left+view.width || p.y+2<view.top || head>view.top+view.height) continue;
+    const name=p.name?.trim().split(/\s+/).pop().toLocaleUpperCase('is');
+    if(!name) continue;
+    const width=Math.ceil(c.measureText(name).width)+8;
+    const left=clamp(Math.round(x-width/2),view.left+2,view.left+view.width-width-2);
+    const first=clamp(head-14,view.top+1,view.top+view.height-12);
+    // Give the captain first choice. Move nearby labels one row at a time,
+    // keeping every plate inside the camera and clear of the minimap.
+    let top=first;
+    for(let row=0;row<=Math.ceil(view.height/13)*2;row++) {
+      const offset=(row%2 ? -1 : 1)*Math.ceil(row/2)*13;
+      const candidate=first+offset;
+      if(candidate<view.top+1 || candidate+11>view.top+view.height-1) continue;
+      if(occupied.some(b=>left<b.left+b.width+1 && left+width+1>b.left &&
+                            candidate<b.top+b.height+1 && candidate+12>b.top)) continue;
+      top=candidate;
+      break;
+    }
+    const plate={left,top,width,height:11};
+    occupied.push(plate);
+    plates.push({...plate,name,x,head,first,controlled:p===captain});
+  }
+  for(const p of plates) {
+    const color=p.controlled ? '#ffe956' : '#d9ecea';
+    if(p.top!==p.first) {
+      const edge=p.top<p.head ? p.top+10 : p.top;
+      slope(c,clamp(p.x,p.left+2,p.left+p.width-2),edge,p.x,p.head,color);
+    }
+    if(p.controlled) {
+      rect(c,p.x-4,p.head-2,9,2,'#193239'); rect(c,p.x-3,p.head-2,7,1,color);
+      rect(c,p.x-2,p.head-1,5,2,color); rect(c,p.x-1,p.head+1,3,1,color);
+    }
+  }
+  for(const p of plates) {
+    rect(c,p.left,p.top,p.width,p.height,'#172d37');
+    if(p.controlled) rect(c,p.left,p.top,p.width,1,'#f5dd67');
+    c.fillStyle=p.controlled ? '#fff2bf' : '#e0f2ef';
+    c.fillText(p.name,p.left+p.width/2,p.top+6);
+  }
 }
 
 function camera(renderer,state,t) {
@@ -326,10 +375,8 @@ function camera(renderer,state,t) {
 }
 
 function radar(c,state,view) {
-  const w=93,h=44;
-  // Keep the map clear of play near the upper-right corner.
-  const inCorner=state.ball.y-view.top<46 && state.ball.x-view.left>view.width-82;
-  const left=inCorner?9:WIDTH-w-9, top=9;
+  const w=RADAR_WIDTH,h=RADAR_HEIGHT;
+  const left=radarLeft(state.ball,view),top=9;
   rect(c,left-3,top-3,w+6,h+6,'#122c36cf');
   c.save(); c.translate(left,top);
   const x=value=>Math.round((value-32)/576*(w-1));
@@ -376,7 +423,7 @@ export function drawStadium(canvas,state,timeSeconds=0) {
   const kicker=ball?.owner===null && ball.loose<.15 ? players[ball.kicker] : null;
   for(const p of [...players].sort((a,b)=>a.y-b.y)) footballer(c,p,teams[p.side],t,p===kicker);
   if(ball) drawBall(c,ball);
-  if(active) indicator(c,active,view);
+  drawPlayerNames(c,state,view);
 
   const screen=canvas.getContext('2d');
   screen.imageSmoothingEnabled=false;
