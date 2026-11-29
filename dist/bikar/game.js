@@ -52,7 +52,7 @@ function prepare(redrawDraw) {
   if(cup && redrawDraw)chooseCupOpponents();
   picker.render(cup);
   el('rules').textContent=cup?'Vinna þarf þrjá leiki til að lyfta bikarnum. Sé staðan jöfn eftir 90 sekúndur vinnur það lið sem skorar næsta mark.':'Hvor hálfleikur er 45 sekúndur.';
-  game=new Match(picker.home,picker.away,onEvent,document.querySelector('[name="tactics"]:checked').value);
+  game=new Match(picker.home,picker.away,onEvent,document.querySelector('[name="pass-style"]:checked').value);
   board();drawStadium(field,game,0);
 }
 function clearInput() {
@@ -138,7 +138,6 @@ function onEvent(type,side) {
   if(type==='kickoff'){message('');call('Leikur hafinn að nýju.',1);return;}
   if(type==='extra'){audio.start('urgent');audio.effect('whistle');call('Framlenging! Næsta mark ræður úrslitum.',3);board();return;}
   if(type==='steal')return;
-  if(type==='cross'){call('Há sending á fyrirliðann!',1.2);return;}
   if(type==='empty'){call('Sérskotin eru búin.',1.2);return;}
   audio.effect(type);
   if(type==='power'){
@@ -154,14 +153,14 @@ function vector() {
 function live(){return !paused && game.phase==='playing';}
 function fieldStatus(){
   const owner=game.players[game.ball.owner];
-  const captain=game.ball.owner===game.active;
   const homeBall=owner?.side===0;
-  const a=homeBall?(captain?'Senda':'Fá sendingu'):'Tækla';
-  const s=homeBall?'Skjóta':'Renna';
+  const a=homeBall?'Senda':'Skipta';
+  const s=homeBall?'Skjóta':'Tækla';
   if(el('touch-a-label').textContent!==a)el('touch-a-label').textContent=a;
   if(el('touch-s-label').textContent!==s)el('touch-s-label').textContent=s;
   if(game.now>callUntil){
-    const text=captain?owner.name+' er með boltann.':homeBall?'Samherji með boltann · A til að fá sendingu.':owner?'Í vörn · A til að tækla, S til að renna.':'Laus bolti!';
+    const player=game.players[game.active].name;
+    const text=homeBall ? player+' er með boltann.' : player+' · A til að skipta um leikmann.';
     call(text,.4);
   }
 }
@@ -180,7 +179,7 @@ function frame(time){
   }
   lastTime=time;requestAnimationFrame(frame);
 }
-document.querySelectorAll('[name=tactics]').forEach(b=>b.addEventListener('change',()=>prepare(false)));
+document.querySelectorAll('[name=pass-style]').forEach(b=>b.addEventListener('change',()=>prepare(false)));
 document.querySelectorAll('[name=mode]').forEach(b=>b.addEventListener('change',()=>prepare(true)));
 el('start').addEventListener('click',start);
 el('pause').addEventListener('click',togglePause);

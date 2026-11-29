@@ -1,6 +1,7 @@
 // Five-a-side with live boards along the touchlines. All distances are pitch pixels.
 const LEFT = 32, RIGHT = 608, TOP = 54, BOTTOM = 329;
 const HALF_SECONDS = 45, SPECIALS_PER_HALF = 5;
+const GRAVITY = 235, PASS_DRAG = .60;
 const MID_X = 320, MID_Y = 191.5, MOUTH = 31;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const length = (x, y) => Math.hypot(x, y);
@@ -14,7 +15,7 @@ function colorsApart(first, second) {
 }
 
 export class Match {
-  constructor(home, away, onEvent = () => {}, tactics = 'pass') {
+  constructor(home, away, onEvent = () => {}, passStyle = 'ground') {
     let visitor = away;
     if (colorsApart(home.kit, away.kit) < 135) {
       const change = ['#feeed2', '#24284a', '#fd982c'].sort((a,b) => colorsApart(home.kit,b)-colorsApart(home.kit,a))[0];
@@ -22,8 +23,7 @@ export class Match {
     }
     this.teams = [home, visitor];
     this.emit = onEvent;
-    this.tactics = tactics;
-    this.active = 4; // The home forward is the player-controlled captain throughout a match.
+    this.passStyle = passStyle;
     this.players = this.teams.flatMap((team,side) => team.players.map((p,role) => ({
       ...p, side, role, dir:direction(side), moving:false, dx:direction(side), dy:0, cooldown:0,
     })));
@@ -38,12 +38,14 @@ export class Match {
     this.kickoff(0);
   }
   kickoff(side) {
+    this.active = 4; // The home forward lines up at the centre for each kickoff.
     const spots = [[15,0],[119,0],[194,-76],[204,79],[258,-4]];
     for (const p of this.players) {
       const [up,wide] = spots[p.role], dir = direction(p.side);
       p.x = (p.side === 0 ? LEFT : RIGHT) + dir*up;
       p.y = MID_Y + wide;
       p.dir = dir; p.dx = dir; p.dy = 0; p.moving = false; p.cooldown = 0;
+      p.down = p.slide = p.check = p.volley = 0;
     }
     this.ball = {x:MID_X,y:MID_Y,z:0,vx:0,vy:0,vz:0,owner:null,powered:false};
     const taker = side*5+4;
@@ -58,6 +60,7 @@ export class Match {
   claim(index) {
     const b = this.ball, p = this.players[index];
     Object.assign(b,{owner:index, x:p.x+p.dir*6,y:p.y,z:0,vx:0,vy:0,vz:0,powered:false,curve:0,loose:0});
+    if (p.side===0) this.active=index;
     this.claimTime = this.now;
     this.protectedUntil = this.now+.58;
     b.receiver = null;
@@ -97,14 +100,23 @@ export class Match {
     });
     return choice;
   }
-  pass(index,input={x:0,y:0},tactical=false,dest=this.target(index,input,tactical),cross=false) {
+  pass(index,input={x:0,y:0},tactical=false) {
+    const dest=this.target(index,input,tactical);
     if(dest<0)return;
     const receiver=this.players[dest], p=this.players[index];
     const dir=direction(p.side);
     const dx=receiver.x + (receiver.role===0?0:dir*5) - p.x, dy=receiver.y-p.y;
-    const speed=clamp(190+length(dx,dy)*.35,205,300);
-    this.release(index,dx,dy,Math.max(speed,length(dx,dy)*.86+85),cross ? 104 : 16,0,false,'pass');
+    const range=length(dx,dy);
+    let speed=Math.max(clamp(190+range*.35,205,300),range*.86+85), lift=16;
+    if (p.side===0 && this.passStyle==='lofted') {
+      const flight=clamp(.55+range/600,.6,1.3);
+      // Land at the receiver, accounting for gravity and horizontal drag.
+      lift=GRAVITY*flight/2;
+      speed=PASS_DRAG*Math.max(1,range-8)/(1-Math.exp(-PASS_DRAG*flight));
+    }
+    this.release(index,dx,dy,speed,lift,0,false,'pass');
     this.ball.receiver=dest;
+    if (p.side===0) this.active=dest;
     this.emit('pass');
   }
   release(index, dx,dy,speed,lift,curve,powered,kind='drive') {
@@ -132,39 +144,38 @@ export class Match {
   }
   action(key,input={x:0,y:0}) {
     if (this.phase!=='playing') return;
-    const ball=this.ball, owner=ball.owner, captain=this.players[this.active];
-    const teammate=owner!==null && owner!==this.active && this.players[owner].side===0;
-    if (key==='both') {
-      if (teammate) {
-        this.pass(owner,input,false,this.active,true);
-        this.emit('cross');
-        return;
-      }
-      const canVolley=owner===null && ball.z<36 && distance(captain,ball)<27 &&
-        (ball.kicker!==this.active || ball.loose>.25);
-      if (captain.down || captain.slide || captain.volley || (owner!==this.active && !canVolley)) return;
-      if (!this.specials[0]) { this.emit('empty'); return; }
-      this.shoot(this.active,true,input.y);
-      return;
-    }
-    if (owner===this.active || teammate) {
-      if (key==='a') {
-        if (teammate) this.pass(owner,input,false,this.active);
-        else this.pass(owner,input);
+    const ball=this.ball, player=this.players[this.active];
+    const hasBall=ball.owner===this.active;
+    if (key==='a') {
+      if (hasBall) {
+        this.pass(this.active,input);
       } else {
-        this.shoot(owner,false,input.y);
+        const next=length(input.x,input.y)>.2 ? this.target(this.active,input,false)
+          : this.nearest(ball,0,this.active,false);
+        if (next>=0) this.active=next;
       }
       return;
     }
-    const near=this.nearest(ball,0);
-    const defender=near>=0 && (captain.down || distance(captain,ball)>47) ? near : this.active;
-    this.challenge(defender,key==='s',input);
+    if (key==='both') {
+      const canVolley=ball.owner===null && ball.z<36 && distance(player,ball)<27 &&
+        (ball.kicker!==this.active || ball.loose>.25);
+      if (player.down || player.slide || player.volley) return;
+      if (hasBall || canVolley) {
+        if (!this.specials[0]) { this.emit('empty'); return; }
+        this.shoot(this.active,true,input.y);
+      } else if (ball.owner!==null) {
+        this.challenge(false,input);
+      }
+      return;
+    }
+    if (hasBall) this.shoot(this.active,false,input.y);
+    else this.challenge(true,input);
   }
-  challenge(index,slide,input) {
-    const p=this.players[index], ball=this.ball;
+  challenge(slide,input) {
+    const p=this.players[this.active], ball=this.ball;
     if(p.down || p.cooldown>0 || p.slide || p.volley) return;
     let dx=ball.x-p.x, dy=ball.y-p.y;
-    if(index===this.active && length(input.x,input.y)>.2) { dx=input.x; dy=input.y; }
+    if(length(input.x,input.y)>.2) { dx=input.x; dy=input.y; }
     const magnitude=length(dx,dy);
     p.dx=magnitude ? dx/magnitude : p.dir; p.dy=magnitude ? dy/magnitude : 0;
     if(Math.abs(p.dx)>.12)p.dir=Math.sign(p.dx);
@@ -214,7 +225,8 @@ export class Match {
       }
     }
     const b=this.ball, owner=b.owner===null?null:this.players[b.owner];
-    const nearest=[this.nearest(b,0,this.active),this.nearest(b,1)];
+    const controlled=this.active;
+    const nearest=[this.nearest(b,0,controlled),this.nearest(b,1)];
     this.players.forEach((p,i)=>{
       p.cooldown=Math.max(0,p.cooldown-dt);
       const team=this.teams[p.side], dir=direction(p.side);
@@ -231,9 +243,13 @@ export class Match {
         p.slide=Math.max(0,p.slide-dt);p.check=Math.max(0,p.check-dt);
         return;
       }
-      if(i===this.active){
+      if(i===controlled){
         const magnitude=Math.min(1,length(input.x,input.y));
-        this.move(p,input.x*100,input.y*100,speed*magnitude,dt);
+        if(!magnitude && b.owner===null && b.receiver===i && b.z<=6 && b.vz<=16){
+          this.move(p,b.x+b.vx*.1-p.x,b.y+b.vy*.1-p.y,speed,dt);
+        } else {
+          this.move(p,input.x*100,input.y*100,speed*magnitude,dt);
+        }
         return;
       }
       if(i===b.owner){
@@ -245,10 +261,6 @@ export class Match {
         const shootingRange=95+(team.power-.9)*200+(1-team.passing)*32;
         if(age>.38 && distGoal<shootingRange && Math.abs(p.y-MID_Y)<80){
           this.shoot(i,this.specials[p.side]>0 && Math.random()<.35);return;
-        }
-        if(p.side===0 && this.tactics==='pass' && age>.58 &&
-          !this.players[this.active].down && distance(p,this.players[this.active])>22){
-          this.pass(i,undefined,false,this.active);return;
         }
         if(age>.52 && (p.side===1 || marked<30) && (marked<43 || distGoal>105) && Math.random()<dt*(.35+team.passing*1.65)*(marked<48?1:.42)){
           this.pass(i,undefined,true);return;
@@ -292,8 +304,8 @@ export class Match {
     }
     b.loose+=dt;
     b.x+=b.vx*dt; b.y+=b.vy*dt;
-    b.z=Math.max(0,b.z+b.vz*dt);b.vz=b.z>0?b.vz-235*dt:0;
-    const drag=Math.exp(-(b.powered ? .26 : b.kind==='pass' ? .60 : b.z>1 ? .35 : .94)*dt);
+    b.z=Math.max(0,b.z+b.vz*dt);b.vz=b.z>0?b.vz-GRAVITY*dt:0;
+    const drag=Math.exp(-(b.powered ? .26 : b.kind==='pass' ? PASS_DRAG : b.z>1 ? .35 : .94)*dt);
     const swerve=b.kind==='knuckle' && b.powered ? Math.sin(b.loose*23)*110 : 0;
     b.vx*=drag;b.vy=(b.vy+((b.curve||0)*Math.exp(-1.7*b.loose)+swerve)*dt)*drag;
     if(b.y<TOP || b.y>BOTTOM){b.y=clamp(b.y,TOP,BOTTOM);b.vy*=-.75;}
