@@ -88,3 +88,6 @@ update_navigation(root)
 
 from cup_squads import build_cup_squads
 build_cup_squads(root)
+
+from server.build_worker import build_worker
+build_worker()

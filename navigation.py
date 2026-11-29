@@ -2,7 +2,7 @@
 from pathlib import Path
 import re
 
-SECTIONS = [('/', 'Fréttir'), ('/tolfraedi/', 'Tölfræði'),
+SECTIONS = [('/', 'Fréttir'), ('/beint/', 'Í beinni'), ('/tolfraedi/', 'Tölfræði'),
             ('/opta/', 'Opta'), ('/saga/', 'Sögusafn'), ('/nylidaval/', 'Draft'), ('/lid/', 'Lið'), ('/bikar/', 'Spila')]
 
 def update_navigation(root: Path):

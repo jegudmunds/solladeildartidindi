@@ -1,0 +1,163 @@
+const LEAGUE = '8qomzc1pmr4opt2u';
+const ORIGIN = 'https://www.fantrax.com';
+const positions = {'701':'F','702':'M','703':'D','704':'G'};
+
+export function currentPeriod(periods, now) {
+  // Numeric offsets from Fantrax have no colon. Normalize them for all JS engines.
+  const utc = value => Date.parse(value.replace(/([+-]\d{2})(\d{2})$/, '$1:$2'));
+  const past = periods.filter(p => utc(p.startDate) <= now);
+  const current = past.sort((a,b) => utc(b.startDate) - utc(a.startDate))[0] ?? periods[0];
+  if (!Number.isInteger(current?.number)) throw Error('Missing scoring period');
+  return current.number;
+}
+
+// A player's zero is a score. Only a recorded zero appearances and a finished
+// club schedule can vacate a filled starting slot.
+export function applyBench(team) {
+  const unused = team.bench.filter(p => p.games > 0 && p.points !== null && p.hasStartedFixture)
+    .sort((a,b) => b.points-a.points || a.id.localeCompare(b.id));
+  const changes=[];
+  let adjusted=team.starters.reduce((n,p)=>n+(p.points??0),0);
+  const base=adjusted;
+  for(const out of team.starters) {
+    if(out.games!==0 || out.phase!=='finished') continue;
+    const index=unused.findIndex(p=>p.position===out.position);
+    if(index<0)continue;
+    const [sub]=unused.splice(index,1);
+    adjusted+=sub.points-(out.points??0);
+    changes.push({out:{id:out.id,name:out.name},sub:{id:sub.id,name:sub.name}});
+  }
+  // Official totals can include manual or automatic adjustments. Avoid
+  // stacking another projection on an unexplained difference.
+  const officialOnly=team.score!==base && team.score!==adjusted;
+  return {...team,adjusted:officialOnly?team.score:adjusted,changes:officialOnly?[]:changes,officialOnly};
+}
+
+function appearances(responses,period) {
+  const result=new Map();
+  for(const response of responses) {
+    const data=response.data;
+    if(data?.displayedSelections?.displayedPeriod!==period ||
+       data.displayedSelections.displayedSeasonOrProjection?.timeframeTypeCode!=='BY_PERIOD')
+      throw Error('Unexpected roster period');
+    for(const table of data.tables) {
+      const index=table.header.cells.findIndex(c=>c.shortName==='GP');
+      if(index===-1)throw Error('Missing games played');
+      for(const row of table.rows) {
+        if(!row.scorer?.scorerId)continue;
+        const value=row.cells[index]?.content;
+        if(typeof value==='string' && /^\d+$/.test(value))result.set(row.scorer.scorerId,Number(value));
+      }
+    }
+  }
+  return result;
+}
+
+function clubSchedule(data, days) {
+  const clubs=new Map(),fixtures=new Map();
+  for(const role of Object.values(data.scorerMap))
+    for(const team of Object.values(role))
+      for(const group of Object.values(team))
+        for(const {scorer} of group) if(scorer)clubs.set(scorer.scorerId,scorer.teamShortName);
+  for(const day of [...days,data]) {
+    for(const team of Object.values(day.statsPerTeam.allTeamsStats)) {
+      for(const roster of Object.values(team)){
+        for(const [id,fixture] of Object.entries(roster.gameStatusMap??{})){
+          const club=clubs.get(id);
+          const [,game,state]=String(fixture).split('|');
+          if(!club||!game)continue;
+          if(!fixtures.has(club))fixtures.set(club,new Map());
+          fixtures.get(club).set(game,state);
+        }
+      }
+    }
+  }
+  return fixtures;
+}
+
+export function readScores(data, period, updatedAt, rosterResponses, days) {
+  if (data?.displayedSelections?.period !== period || !Array.isArray(data.matchups) || !data.matchups.length)
+    throw Error('Incomplete matchup response');
+  const games=appearances(rosterResponses,period);
+  const schedule=clubSchedule(data,days);
+  const team = id => {
+    const teamStats = data.statsPerTeam?.allTeamsStats?.[id];
+    const score = teamStats?.ACTIVE?.totalFpts;
+    const name = data.fantasyTeamInfo?.[id]?.name;
+    if (!name || !Number.isFinite(score) || !data.scorerMap?.ACTIVE?.[id]) throw Error('Missing team total or lineup');
+    function rows(role) {
+      const entries = Object.values(data.scorerMap[role]?.[id] ?? {}).flat();
+      const stats = teamStats[role];
+      if (entries.length && !stats?.statsMap) throw Error('Missing player stats');
+      return entries.map(({scorer,posId}) => {
+        const pid = scorer.scorerId;
+        const stat = stats.statsMap[pid];
+        const states=[...(schedule.get(scorer.teamShortName)?.values()??[])];
+        const finished=states.length ? states.every(s=>s==='3') : data.allEventsFinished===true;
+        const phase=states.includes('2')?'playing':states.includes('1')?'upcoming':finished?'finished':'unknown';
+        const points = stat?.object1 ?? null;
+        if (points !== null && !Number.isFinite(points)) throw Error('Invalid player score');
+        return {id:pid,name:scorer.name,position:positions[posId] ?? scorer.posShortNames,
+          club:scorer.teamShortName,points,games:games.get(pid)??null,phase,
+          hasStartedFixture:states.some(s=>s==='2'||s==='3')||data.allEventsFinished===true};
+      });
+    }
+    return applyBench({id,name,score,starters:rows('ACTIVE'),bench:rows('BENCH')});
+  };
+  return {period, updatedAt, complete:data.allEventsFinished===true,
+    matchups:data.matchups.map(pair => {
+      const [away,home] = pair.split('_');
+      return {home:team(home),away:team(away)};
+    })};
+}
+
+let calendar, calendarUntil=0;
+const network = async (url, options={}) => {
+  const response=await fetch(url,{...options,signal:AbortSignal.timeout(11000),
+    headers:{'User-Agent':'Solladeildartidindi/1.0 (live fantasy scoreboard)',...options.headers}});
+  if (!response.ok) throw Error('Fantrax returned '+response.status);
+  return response.json();
+};
+
+async function rpc(msgs) {
+  const result=await network(ORIGIN+'/fxpa/req?leagueId='+LEAGUE,
+    {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({msgs})});
+  if(!Array.isArray(result.responses)||result.responses.length!==msgs.length)throw Error('Incomplete Fantrax response');
+  return result.responses;
+}
+const liveMessage=(period,extra={})=>({method:'getLiveScoringStats',data:{leagueId:LEAGUE,newView:'true',
+  viewType:'2',period:String(period),playerViewType:'2',sppId:'-1',...extra}});
+
+let fixtureCache;
+async function weekFixtures(data,week,now) {
+  if(fixtureCache?.week===week.number && now<fixtureCache.until)return fixtureCache.days;
+  // Fantrax dates are local here. At a handover the same date may be in
+  // both windows, so also check the scoring period Fantrax assigns to each day.
+  const dates=data.dates.map(d=>d.object1).filter(d=>d>=week.startDate.slice(0,10)&&d<=week.endDate.slice(0,10));
+  const responses=dates.length ? await rpc(dates.map(date=>liveMessage(week.number,{viewType:'1',date}))) : [];
+  const days=responses.map((r,i)=>{
+    if(r.data?.date!==dates[i])throw Error('Incomplete fixture calendar');
+    return r.data;
+  }).filter(d=>d.displayedSelections.period===week.number);
+  fixtureCache={week:week.number,until:now+300000,days:days.map(d=>({statsPerTeam:{allTeamsStats:
+    Object.fromEntries(Object.entries(d.statsPerTeam.allTeamsStats).map(([key,team])=>[key,Object.fromEntries(
+      Object.entries(team).map(([role,roster])=>[role,{gameStatusMap:roster.gameStatusMap}]))]))}}))};
+  return fixtureCache.days;
+}
+
+export async function fetchScores(now=Date.now()) {
+  if(!calendar || now>=calendarUntil) {
+    const info=await network(ORIGIN+'/fxea/general/getLeagueInfo?leagueId='+LEAGUE);
+    if(!info.scoringPeriods?.length||!info.teamInfo)throw Error('Missing league calendar');
+    calendar={periods:info.scoringPeriods,teams:Object.keys(info.teamInfo)};
+    calendarUntil=now+6*60*60*1000;
+  }
+  const period=currentPeriod(calendar.periods,now);
+  const [live,rosters]=await Promise.all([rpc([liveMessage(period)]),rpc(calendar.teams.map(teamId=>({
+    method:'getTeamRosterInfo',data:{leagueId:LEAGUE,teamId,period:String(period),view:'STATS',statsType:'1',
+      seasonOrProjection:'SEASON_926_BY_PERIOD',timeframeTypeCode:'BY_PERIOD',scoringPeriod:String(period)}
+  })))]);
+  const data=live[0].data;
+  const days=await weekFixtures(data,calendar.periods.find(w=>w.number===period),now);
+  return readScores(data,period,new Date().toISOString(),rosters,days);
+}

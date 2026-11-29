@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="is">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staðan í beinni · Sölladeildartíðindi</title>
+  <meta name="description" content="Fylgstu með leikjum umferðarinnar í Sölladeildinni og sjáðu hvað hver leikmaður hefur skilað mörgum stigum.">
+  <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="scoreboard.css">
+</head>
+<body>
+<header><div class="wrap head"><a class="brand" href="/">Sölladeildartíðindi<span>.</span></a><div>ÍÞRÓTTAFRÉTTIR <b>/</b> 2026–27</div></div></header>
+<nav aria-label="Aðalvalmynd"><div class="wrap"><a href="/">Fréttir</a><a href="/beint/" aria-current="page">Í beinni</a><a href="/tolfraedi/">Tölfræði</a><a href="/opta/">Opta</a><a href="/saga/">Sögusafn</a><a href="/nylidaval/">Draft</a><a href="/lid/">Lið</a><a href="/bikar/">Spila</a></div></nav>
+<main class="wrap score-page">
+  <p class="round" id="round">Sölladeildin</p>
+  <h1>Staðan í beinni</h1>
+  <div class="live-controls"><p id="status" role="status">Sæki stöðuna hjá Fantrax…</p><button id="refresh" type="button">Uppfæra núna</button></div>
+  <p id="notice" hidden></p>
+  <section id="matches" aria-label="Leikir umferðarinnar"></section>
+  <details class="rule"><summary>Hvernig virkar bekkjarreglan?</summary><p>Ef byrjunarliðsmaður spilar ekkert í umferðinni tekur stigahæsti varamaðurinn sem lék í sömu stöðu við. Hver varamaður getur aðeins komið inn einu sinni. Auð sæti standa auð. Sá sem spilar heldur sæti sínu, jafnvel þótt hann fái núll stig.</p><p>Hér telst skipting fyrst þegar félag byrjunarliðsmannsins hefur lokið leikjum sínum í umferðinni. Stig varamanna geta breyst þar til síðasta leik lýkur. Þegar Fantrax hefur skráð skiptingu teljast stigin aðeins einu sinni.</p><p><a href="https://www.fantrax.com/newui/fantasy/leagueRulesSummary.go?leagueId=8qomzc1pmr4opt2u">Reglur Sölladeildarinnar hjá Fantrax</a></p></details>
+  <p class="source"><a href="https://www.fantrax.com/fantasy/league/8qomzc1pmr4opt2u/livescoring">Staðan hjá Fantrax</a></p>
+  <noscript>Kveiktu á JavaScript til að sjá stöðuna og fylgjast með leikjunum.</noscript>
+</main>
+<footer><div class="wrap"><b>Sölladeildartíðindi.</b> Keppnistímabilið 2026–27</div></footer>
+<script src="/myndir/team.js"></script><script type="module" src="scoreboard.js"></script>
+<script src="/myndir/team-paths.js"></script><script src="/myndir/team-links.js"></script></body></html>

@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server/preview.mjs",
+    "build": "python -B build.py",
+    "test": "node --test tests/*.mjs"
+  }
+}
