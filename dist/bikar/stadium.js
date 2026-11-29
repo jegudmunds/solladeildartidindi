@@ -6,6 +6,7 @@ const WIDTH = 640, HEIGHT = 360;
 const VIEW_WIDTH = 400, VIEW_HEIGHT = 225;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const INK = '#162937';
+const CONTROL_COLOR = '#ff66ce';
 const CHALK = '#d4edb9';
 const faces = [
   ['#ffc690', '#d4805f', '#49333a'],
@@ -169,6 +170,19 @@ function shadow(c,x,y,w) {
   rect(c,x-w/2,y-1,w,2,'#245c4c73');
 }
 
+function controlRing(c,p) {
+  c.save();
+  c.beginPath();
+  c.ellipse(Math.round(p.x),Math.round(p.y)+1,15,6,0,0,2*Math.PI);
+  c.strokeStyle=INK;
+  c.lineWidth=6;
+  c.stroke();
+  c.strokeStyle=CONTROL_COLOR;
+  c.lineWidth=3;
+  c.stroke();
+  c.restore();
+}
+
 function footballer(c,p,team,t,kicking) {
   const x=Math.round(p.x), y=Math.round(p.y);
   const keeper=p.role===0;
@@ -309,8 +323,9 @@ function drawPlayerNames(c,state,view) {
     const height=p.down>0 ? 14 : p.slide>0 ? 24 : 32;
     const head=Math.round(p.y-height-jump);
     if(x+7<view.left || x-7>view.left+view.width || p.y+2<view.top || head>view.top+view.height) continue;
-    const name=p.name?.trim().split(/\s+/).pop().toLocaleUpperCase('is');
-    if(!name) continue;
+    const surname=p.name?.trim().split(/\s+/).pop().toLocaleUpperCase('is');
+    if(!surname) continue;
+    const name=p===captain ? 'ÞÚ · '+surname : surname;
     const width=Math.ceil(c.measureText(name).width)+8;
     const left=clamp(Math.round(x-width/2),view.left+2,view.left+view.width-width-2);
     const first=clamp(head-14,view.top+1,view.top+view.height-12);
@@ -331,20 +346,22 @@ function drawPlayerNames(c,state,view) {
     plates.push({...plate,name,x,head,first,controlled:p===captain});
   }
   for(const p of plates) {
-    const color=p.controlled ? '#ffe956' : '#d9ecea';
+    const color=p.controlled ? CONTROL_COLOR : '#d9ecea';
     if(p.top!==p.first) {
       const edge=p.top<p.head ? p.top+10 : p.top;
       slope(c,clamp(p.x,p.left+2,p.left+p.width-2),edge,p.x,p.head,color);
     }
     if(p.controlled) {
-      rect(c,p.x-4,p.head-2,9,2,'#193239'); rect(c,p.x-3,p.head-2,7,1,color);
-      rect(c,p.x-2,p.head-1,5,2,color); rect(c,p.x-1,p.head+1,3,1,color);
+      rect(c,p.x-5,p.head-4,11,3,INK);
+      rect(c,p.x-4,p.head-4,9,2,color);
+      rect(c,p.x-2,p.head-2,5,2,color);
+      rect(c,p.x-1,p.head,3,1,color);
     }
   }
   for(const p of plates) {
     rect(c,p.left,p.top,p.width,p.height,'#172d37');
-    if(p.controlled) rect(c,p.left,p.top,p.width,1,'#f5dd67');
-    c.fillStyle=p.controlled ? '#fff2bf' : '#e0f2ef';
+    if(p.controlled) rect(c,p.left+1,p.top+1,p.width-2,p.height-2,CONTROL_COLOR);
+    c.fillStyle=p.controlled ? INK : '#e0f2ef';
     c.fillText(p.name,p.left+p.width/2,p.top+6);
   }
 }
@@ -387,11 +404,17 @@ function radar(c,state,view) {
   rect(c,Math.floor(w/2),0,1,h,'#6e8d83');
   rect(c,-2,Math.round(h*.37),2,Math.round(h*.26),edge);
   rect(c,w,Math.round(h*.37),2,Math.round(h*.26),edge);
-  for(const [i,p] of state.players.entries()) {
+  for(const p of state.players) {
     const px=x(p.x),py=y(p.y);
-    if(i===state.active) rect(c,px-3,py-3,7,7,'#ffdc58');
     rect(c,px-2,py-2,5,5,INK);
     rect(c,px-1,py-1,3,3,state.teams[p.side].kit);
+  }
+  const controlled=state.players[state.active];
+  if(controlled) {
+    const px=x(controlled.x),py=y(controlled.y);
+    rect(c,px-4,py-4,9,9,INK);
+    rect(c,px-3,py-3,7,7,CONTROL_COLOR);
+    rect(c,px-1,py-1,3,3,INK);
   }
   const bx=x(state.ball.x),by=y(state.ball.y);
   rect(c,bx-1,by-1,4,4,INK); rect(c,bx,by,2,2,'#fff9dd');
@@ -416,10 +439,7 @@ export function drawStadium(canvas,state,timeSeconds=0) {
   for(const x of [32,607]) for(const y of [54,328]) pennant(c,x,y,'#ffe071',t*5+x);
   const {players,teams,ball}=state;
   const active=players[state.active];
-  if(active) {
-    rect(c,active.x-8,active.y+2,17,2,'#123c3d');
-    rect(c,active.x-6,active.y+2,13,1,'#ffe66c');
-  }
+  if(active) controlRing(c,active);
   const kicker=ball?.owner===null && ball.loose<.15 ? players[ball.kicker] : null;
   for(const p of [...players].sort((a,b)=>a.y-b.y)) footballer(c,p,teams[p.side],t,p===kicker);
   if(ball) drawBall(c,ball);

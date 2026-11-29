@@ -52,9 +52,9 @@ draft_story = draft.replace("{headline}", f"<h1>{draft_title}</h1>")
 draft_link = f'<h2><a href="/{draft_path}/">{draft_title}</a></h2>'
 older_stories = opener.replace("{headline}", opener_link) + draft.replace("{headline}", draft_link)
 weekend_slug = "frettir/eitt-stig-skilur-lidin-ad"
-weekend_title = "Eitt stig skilur Hjalteyri og Folana að"
-weekend_lead = ("Hjalteyri hefur eins stigs forskot á Fola Jóns og Erling Haaland á enn eftir að spila. "
-                "Í leik Boltavörðuheiðar og Mosa frænda munar heldur meiru. Þar er staðan 0 gegn 70,25.")
+weekend_title = "Mosi fékk þrefalt borgað fyrir sama núllið"
+weekend_lead = ("Boltavörðuheiði er 70,25 stigum undir gegn Mosa frænda. Samt hefur enginn í byrjunarliðinu stigið feilspor. "
+                "Enginn hefur heldur stigið inn á völlinn.")
 weekend = Path(__file__).with_name("weekend_preview.html").read_text().replace("{lead}", weekend_lead)
 weekend_dir = root / weekend_slug
 weekend_dir.mkdir(parents=True, exist_ok=True)
