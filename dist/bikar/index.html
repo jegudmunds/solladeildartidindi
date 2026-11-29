@@ -30,7 +30,7 @@
       <div class="game-tools">
         <span class="special-meter" id="special-meter">Sérskot 5/5</span>
         <span id="play-call" role="status" aria-live="polite">Þú sækir til hægri.</span>
-        <div><button type="button" id="pause" disabled>Hlé</button><button type="button" id="sound" aria-pressed="true">Hljóð á</button></div>
+        <div><button type="button" id="new-game" hidden>Liðaval</button><button type="button" id="pause" disabled>Hlé</button><button type="button" id="sound" aria-pressed="true">Hljóð á</button><button type="button" data-fullscreen aria-pressed="false" title="Heilskjár (F)">Heilskjár</button></div>
       </div>
       <div class="touch-controls" aria-label="Snertistýring" hidden>
         <div class="dpad" id="dpad" role="group" aria-label="Stýripúði">
@@ -60,8 +60,7 @@
           <label><input type="radio" name="pass-style" value="lofted"><span>Háar sendingar</span></label>
         </div></fieldset>
       </fieldset>
-      <div class="launch-row"><p id="squad-note"></p><button type="button" class="menu-sound" id="menu-sound">Spila tónlist</button><button type="button" class="kickoff" id="start">Hefja leik</button></div>
-      <button type="button" class="secondary" id="new-game" hidden>Velja lið aftur</button>
+      <div class="launch-row"><p id="squad-note"></p><button type="button" class="menu-sound" id="menu-sound">Spila tónlist</button><button type="button" data-fullscreen class="menu-sound" aria-pressed="false" title="Heilskjár (F)">Heilskjár</button><button type="button" class="kickoff" id="start">Hefja leik</button></div>
       <p class="match-rules" id="rules">Hvor hálfleikur er 45 sekúndur.</p>
       <details><summary>Stýring og leikstöður</summary><p>Sé enginn markvörður meðal fimm stigahæstu leikmannanna fer sá fimmti í markið.</p><p>Bleiki hringurinn og merkið „ÞÚ“ sýna hvaða leikmanni þú stýrir. Hann er líka merktur með bleikum ferningi á smákortinu. Ýttu á A til að senda. Um leið og boltinn fer af stað stýrirðu leikmanninum sem þú sendir á. Notaðu örvatakkana eða stýripúðann til að velja í hvaða átt þú sendir.</p><p>Ýttu á A og S samtímis til að skjóta sérskoti þegar þú ert með boltann eða þegar sendingin berst til þín. Liðið á fimm sérskot í hvorum hálfleik. Í síma geturðu notað A+S-takkann.</p><p>Þegar þú ert án bolta skiptirðu um leikmann með A. Veldu stefnu um leið og þú ýtir á A til að skipta yfir á samherja í þá átt. Annars tekurðu við þeim samherja sem er næstur boltanum. Með S rennirðu þér í tæklingu. Með A og S saman reynirðu að vinna boltann standandi.</p></details>
     </section>

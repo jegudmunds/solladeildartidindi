@@ -150,6 +150,35 @@ function vector() {
   let y=Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp'))+touch.y;
   const d=Math.max(1,Math.hypot(x,y));return {x:x/d,y:y/d};
 }
+const screenButtons=document.querySelectorAll('[data-fullscreen]');
+let expandedInWindow=false;
+function syncScreen(){
+  const full=Boolean(document.fullscreenElement) || expandedInWindow;
+  document.body.classList.toggle('screen-mode',full);
+  for(const button of screenButtons){
+    button.textContent=full?'Minnka skjá':'Heilskjár';
+    button.setAttribute('aria-pressed',String(full));
+  }
+}
+async function toggleScreen(){
+  if(document.fullscreenElement) {
+    await document.exitFullscreen();
+  } else if(expandedInWindow){
+    expandedInWindow=false;
+  } else {
+    try {
+      await document.documentElement.requestFullscreen();
+    } catch {
+      // Embedded frames and some mobile browsers only support a viewport-sized arena.
+      expandedInWindow=true;
+    }
+  }
+  syncScreen();
+  if(live()) field.focus({preventScroll:true});
+}
+screenButtons.forEach(button=>button.addEventListener('click',toggleScreen));
+document.addEventListener('fullscreenchange',syncScreen);
+
 function live(){return !paused && game.phase==='playing';}
 function fieldStatus(){
   const owner=game.players[game.ball.owner];
@@ -234,6 +263,11 @@ function releaseAction(token,cancelled){
 }
 window.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.code==='KeyF' || (e.key==='Escape' && expandedInWindow)){
+    e.preventDefault();
+    if(!e.repeat) toggleScreen();
+    return;
+  }
   if((e.key==='Escape'||e.code==='KeyP') && ['goal','playing'].includes(game.phase)){
     e.preventDefault();if(!e.repeat)togglePause();return;
   }

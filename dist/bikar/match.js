@@ -1,3 +1,5 @@
+import {beginSignature,advanceSignature} from './shots.js';
+
 // Five-a-side with live boards along the touchlines. All distances are pitch pixels.
 const LEFT = 32, RIGHT = 608, TOP = 54, BOTTOM = 329;
 const HALF_SECONDS = 45, SPECIALS_PER_HALF = 5;
@@ -35,9 +37,12 @@ export class Match {
     this.golden = false;
     this.cup = false;
     this.now = 0;
+    this.nextTackleHighlight = 0;
+    this.comicVariant = Math.floor(Math.random()*3);
     this.kickoff(0);
   }
   kickoff(side) {
+    this.highlight=null;
     this.active = 4; // The home forward lines up at the centre for each kickoff.
     const spots = [[15,0],[119,0],[194,-76],[204,79],[258,-4]];
     for (const p of this.players) {
@@ -59,7 +64,7 @@ export class Match {
   }
   claim(index) {
     const b = this.ball, p = this.players[index];
-    Object.assign(b,{owner:index, x:p.x+p.dir*6,y:p.y,z:0,vx:0,vy:0,vz:0,powered:false,curve:0,loose:0});
+    Object.assign(b,{owner:index, x:p.x+p.dir*6,y:p.y,z:0,vx:0,vy:0,vz:0,powered:false,flight:null,signature:null,loose:0});
     if (p.side===0) this.active=index;
     this.claimTime = this.now;
     this.protectedUntil = this.now+.58;
@@ -114,15 +119,15 @@ export class Match {
       lift=GRAVITY*flight/2;
       speed=PASS_DRAG*Math.max(1,range-8)/(1-Math.exp(-PASS_DRAG*flight));
     }
-    this.release(index,dx,dy,speed,lift,0,false,'pass');
+    this.release(index,dx,dy,speed,lift,false,'pass');
     this.ball.receiver=dest;
     if (p.side===0) this.active=dest;
     this.emit('pass');
   }
-  release(index, dx,dy,speed,lift,curve,powered,kind='drive') {
+  release(index, dx,dy,speed,lift,powered,kind='drive') {
     const p=this.players[index], d=Math.max(.01,length(dx,dy));
     Object.assign(this.ball,{owner:null,x:p.x+dx/d*8,y:p.y+dy/d*8,z:1,vx:dx/d*speed,vy:dy/d*speed,
-      vz:lift,curve,powered,kind,kicker:index,loose:0,receiver:null});
+      vz:lift,powered,flight:null,signature:null,kind,kicker:index,loose:0,receiver:null});
     p.dir=dx<0?-1:1; p.cooldown=.24;
   }
   shoot(index,powered,aimY=0) {
@@ -131,15 +136,14 @@ export class Match {
     const keeperY=this.players[(1-p.side)*5].y;
     const corner=Math.abs(aimY)>.24 ? Math.sign(aimY) : keeperY>=MID_Y?-1:1;
     const targetY=MID_Y+corner*(powered?25:21);
-    const style=powered?team.shotType:'drive';
-    const speed=(powered?382:258)*team.power*p.finish;
-    const travel=length(dx,targetY-p.y)/speed;
-    const curve=powered ? team.bend*(style==='curve'?130:40)*dir : 0;
-    const correction=curve*Math.min(.9,travel)*Math.min(.9,travel)*.5;
-    const dy=targetY-p.y-correction+(Math.random()-.5)*Math.min(15,Math.abs(dx)*.045);
-    const lift=powered ? (style==='lob'?78:25)+team.lift*29 : 15;
-    this.release(index,dx,dy,speed,lift,curve,powered,style);
-    if (powered) { this.specials[p.side]--; p.volley=.44; }
+    const spread=powered ? 0 : (Math.random()-.5)*Math.min(15,Math.abs(dx)*.045);
+    const dy=targetY-p.y+spread;
+    this.release(index,dx,dy,(powered?382:258)*team.power*p.finish,15,powered);
+    if (powered) {
+      beginSignature(this.ball,team,p,goalX,targetY);
+      this.specials[p.side]--;
+      p.volley=.44;
+    }
     this.emit(powered?'power':'shot');
   }
   action(key,input={x:0,y:0}) {
@@ -185,6 +189,13 @@ export class Match {
   }
   winChallenge(winner,downTime=.46) {
     const beaten=this.players[this.ball.owner], p=this.players[winner];
+    const goalLineSave=p.role===0 && Math.abs(p.x-(p.side===0?LEFT:RIGHT))<36;
+    if (this.now>=this.nextTackleHighlight && (p.slide>0 || (p.check>0 && beaten.moving) || goalLineSave)) {
+      this.highlight={start:this.now,duration:1.15,victim:this.ball.owner,dir:p.dir,variant:this.comicVariant};
+      this.comicVariant=(this.comicVariant+1)%3;
+      this.nextTackleHighlight=this.now+10;
+      this.emit('bigTackle');
+    }
     beaten.down=downTime; beaten.cooldown=downTime+.15; beaten.moving=false;
     beaten.check=0; beaten.slide=0;
     const dx=beaten.x-p.x, dy=beaten.y-p.y, gap=length(dx,dy);
@@ -208,6 +219,7 @@ export class Match {
   tick(dt,input={x:0,y:0}) {
     if(this.phase!=='playing' && this.phase!=='goal')return;
     this.now+=dt;
+    if(this.highlight && this.now>=this.highlight.start+this.highlight.duration) this.highlight=null;
     if(this.phase==='goal'){
       this.restartIn-=dt;
       if(this.restartIn<=0){
@@ -303,15 +315,21 @@ export class Match {
       b.y=clamp(p.y+(p.moving?p.dy*4:0),TOP,BOTTOM);return;
     }
     b.loose+=dt;
-    b.x+=b.vx*dt; b.y+=b.vy*dt;
-    b.z=Math.max(0,b.z+b.vz*dt);b.vz=b.z>0?b.vz-GRAVITY*dt:0;
-    const drag=Math.exp(-(b.powered ? .26 : b.kind==='pass' ? PASS_DRAG : b.z>1 ? .35 : .94)*dt);
-    const swerve=b.kind==='knuckle' && b.powered ? Math.sin(b.loose*23)*110 : 0;
-    b.vx*=drag;b.vy=(b.vy+((b.curve||0)*Math.exp(-1.7*b.loose)+swerve)*dt)*drag;
-    if(b.y<TOP || b.y>BOTTOM){b.y=clamp(b.y,TOP,BOTTOM);b.vy*=-.75;}
+    if(b.flight){
+      advanceSignature(b,dt);
+    } else {
+      b.x+=b.vx*dt; b.y+=b.vy*dt;
+      b.z=Math.max(0,b.z+b.vz*dt);b.vz=b.z>0?b.vz-GRAVITY*dt:0;
+      const drag=Math.exp(-(b.kind==='pass' ? PASS_DRAG : b.z>1 ? .35 : .94)*dt);
+      b.vx*=drag; b.vy*=drag;
+    }
+    if(b.y<TOP || b.y>BOTTOM){
+      b.y=clamp(b.y,TOP,BOTTOM);b.vy*=-.75;
+      b.flight=null;b.signature=null;b.powered=false;
+    }
     if(b.x<=LEFT || b.x>=RIGHT){
       if(Math.abs(b.y-MID_Y)<MOUTH && b.z<29){this.goal(b.x>=RIGHT?0:1);return;}
-      b.x=clamp(b.x,LEFT+.5,RIGHT-.5);b.vx*=-.65;b.curve=0;b.powered=false;
+      b.x=clamp(b.x,LEFT+.5,RIGHT-.5);b.vx*=-.65;b.flight=null;b.signature=null;b.powered=false;
     }
     let winner=-1, best=Infinity;
     this.players.forEach((p,i)=>{

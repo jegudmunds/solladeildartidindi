@@ -294,6 +294,10 @@ export class ArcadeAudio {
       case 'power':
         this.sweep(t,216,872,.095,.16,'square',bus);
         this.sweep(t+.078,520,90,.18,.28,'triangle',bus); break;
+      case 'bigTackle':
+        this.sweep(t,166,67,.09,.23,'triangle',bus);
+        this.sweep(t+.08,265,710,.13,.16,'square',bus);
+        this.sweep(t+.20,680,224,.16,.15,'triangle',bus); break;
       case 'tackle':
         this.hiss(t,.104,.20,.62,bus);
         this.sweep(t,176,73,.082,.18,'triangle',bus); break;

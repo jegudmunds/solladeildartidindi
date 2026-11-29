@@ -1,10 +1,10 @@
 import {snapshot} from './squads.js';
 
 const styles = {
-  drive: {style:'Beinar sóknir og þung skot', pace:1.01, press:.86, width:.52, passing:.46, power:1.11, bend:.10, lift:.18},
-  curve: {style:'Kantspil og skrúfuð skot', pace:1.04, press:.52, width:.94, passing:.74, power:1.01, bend:.92, lift:.35},
-  lob: {style:'Skyndisóknir og vippur yfir markvörðinn', pace:1.06, press:.32, width:.76, passing:.60, power:.98, bend:-.18, lift:.85},
-  knuckle: {style:'Stuttar sendingar og svífandi skot', pace:.98, press:.62, width:.38, passing:.91, power:1.04, bend:-.78, lift:.46}
+  drive: {style:'Beinar sóknir og þung skot', pace:1.01, press:.86, width:.52, passing:.46, power:1.11},
+  curve: {style:'Kantspil og skrúfuð skot', pace:1.04, press:.52, width:.94, passing:.74, power:1.01},
+  lob: {style:'Skyndisóknir og vippur yfir markvörðinn', pace:1.06, press:.32, width:.76, passing:.60, power:.98},
+  knuckle: {style:'Stuttar sendingar og svífandi skot', pace:.98, press:.62, width:.38, passing:.91, power:1.04}
 };
 
 const clubs = [
@@ -37,8 +37,8 @@ function onPitch(ranked) {
   });
 }
 
-export const teams = clubs.map(([name,code,kit,shorts,trim,shotType,shotName]) => ({
-  name,code,kit,shorts,trim,shotType,shotName,...styles[shotType],
+export const teams = clubs.map(([name,code,kit,shorts,trim,styleKey,shotName]) => ({
+  name,code,kit,shorts,trim,shotName,...styles[styleKey],
   ranked:snapshot.clubs[name], players:onPitch(snapshot.clubs[name])
 }));
 export const squadDate = snapshot.date;

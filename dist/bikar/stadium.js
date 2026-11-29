@@ -1,3 +1,7 @@
+import {drawKit} from './kits.js';
+import {drawSignature} from './shot-fx.js';
+import {drawTackleFX,drawTackleCaption} from './tackle-fx.js';
+
 // The pitch and terrace are fixed pixel scenery. Only the pennants, ball and
 // footballers need to be repainted at game speed.
 const renderers = new WeakMap();
@@ -270,27 +274,14 @@ function footballer(c,p,team,t,kicking) {
   if(face===4) {rect(c,-6,-24,12,2,trim);rect(c,-8,-23,3,2,trim);}
   rect(c,2,-22,4,2,'#fff8e5'); rect(c,4,-22,2,2,INK);
   rect(c,2,-23,4,1,hair); rect(c,3,-18,3,1,'#744841');
+  drawKit(c,team,keeper);
   c.restore();
 }
 
 function drawBall(c,b) {
+  if(b.powered && drawSignature(c,b)) return;
   const x=Math.round(b.x), y=Math.round(b.y), cy=y-Math.round(b.z||0)-3;
   shadow(c,x,y,9);
-  if(b.powered) {
-    const speed=Math.hypot(b.vx,b.vy)||1;
-    const dx=b.vx/speed, dy=b.vy/speed, age=b.loose||0;
-    const trail=b.kind==='curve' ? ['#59c9ad','#d8f6a9'] :
-      b.kind==='knuckle' ? ['#a882e1','#efd1ff'] :
-      b.kind==='lob' ? ['#70ccec','#dcfaff'] : ['#f28c40','#ffdf63'];
-    for(let i=6;i>0;i--) {
-      const bend=b.kind==='curve' ? i*i*.23*Math.sign(b.curve||1) :
-        b.kind==='knuckle' ? Math.sin(age*23+i*1.6)*i*.7 : 0;
-      const tx=x-dx*i*3-dy*bend, ty=cy-dy*i*3+dx*bend;
-      const size=2+Math.floor((6-i)/2);
-      if (b.kind==='lob' && i%2===0) continue;
-      rect(c,tx-size/2,ty-size/2,size,size,trail[i>3?0:1]);
-    }
-  }
   rect(c,x-3,cy-4,6,9,INK); rect(c,x-4,cy-2,9,5,INK);
   rect(c,x-2,cy-3,5,7,'#fdf6d8'); rect(c,x-3,cy-2,7,5,'#fdf6d8');
   rect(c,x+1,cy-1,2,3,INK); rect(c,x-3,cy,2,2,'#3f5250');
@@ -366,27 +357,42 @@ function drawPlayerNames(c,state,view) {
   }
 }
 
-function camera(renderer,state,t) {
+function camera(renderer,state,t,highlight,progress) {
   const ball=state.ball;
   if (state.phase==='ready' || renderer.reduced?.matches || !ball) {
     renderer.view=null;
     return {left:0,top:0,width:WIDTH,height:HEIGHT};
   }
-  const captain=state.players[state.active]||ball;
+  const selected=state.players[state.active]||ball;
   const speedAhead=clamp((ball.vx||0)*.1,-24,24);
-  const left=clamp(.75*ball.x+.25*captain.x+speedAhead-VIEW_WIDTH/2,0,WIDTH-VIEW_WIDTH);
-  const top=clamp(.75*ball.y+.25*captain.y-19-VIEW_HEIGHT/2,0,HEIGHT-VIEW_HEIGHT);
+  let cx=.75*ball.x+.25*selected.x+speedAhead;
+  let cy=.75*ball.y+.25*selected.y-19;
+  let width=VIEW_WIDTH;
+  if(highlight){
+    const ease=Math.min(1,progress/.19,(1-progress)/.33);
+    const zoom=ease*ease*(3-2*ease);
+    const victim=state.players[highlight.victim];
+    const centerX=(victim.x+ball.x)/2, centerY=(victim.y+ball.y)/2-14;
+    cx+=(centerX-cx)*zoom; cy+=(centerY-cy)*zoom;
+    width-=147*zoom;
+  }
+  const height=width*HEIGHT/WIDTH;
+  const left=clamp(cx-width/2,0,WIDTH-width);
+  const top=clamp(cy-height/2,0,HEIGHT-height);
   let view=renderer.view;
   if (!view || view.match!==state || t<view.time) {
     view={x:left,y:top,match:state,time:t,width:VIEW_WIDTH,height:VIEW_HEIGHT};
     renderer.view=view;
   }
   const factor=1-Math.exp(-7*Math.max(0,t-view.time));
+  // Adjust the origin around the previous centre while the zoom changes.
+  view.x+=(view.width-width)/2; view.y+=(view.height-height)/2;
+  view.width=width; view.height=height;
   view.x+=factor*(left-view.x);
   view.y+=factor*(top-view.y);
   // Keep a fast clearance or a new kickoff in shot while the view catches up.
-  view.x=clamp(view.x, Math.max(0,ball.x+24-VIEW_WIDTH),Math.min(WIDTH-VIEW_WIDTH,ball.x-24));
-  view.y=clamp(view.y, Math.max(0,ball.y+14-VIEW_HEIGHT),Math.min(HEIGHT-VIEW_HEIGHT,ball.y-24));
+  view.x=clamp(view.x, Math.max(0,ball.x+24-width),Math.min(WIDTH-width,ball.x-24));
+  view.y=clamp(view.y, Math.max(0,ball.y+14-height),Math.min(HEIGHT-height,ball.y-24));
   view.left=Math.round(view.x); view.top=Math.round(view.y); view.time=t;
   return view;
 }
@@ -433,7 +439,9 @@ export function drawStadium(canvas,state,timeSeconds=0) {
   }
   const c=renderer.frame.getContext('2d');
   const t=timeSeconds;
-  const view=camera(renderer,state,t);
+  const highlight=state.phase==='playing' && !renderer.reduced?.matches ? state.highlight : null;
+  const progress=highlight ? clamp((t-highlight.start)/highlight.duration,0,1) : 0;
+  const view=camera(renderer,state,t,highlight,progress);
   c.imageSmoothingEnabled=false;
   c.drawImage(renderer.background,0,0);
   for(const x of [32,607]) for(const y of [54,328]) pennant(c,x,y,'#ffe071',t*5+x);
@@ -442,6 +450,10 @@ export function drawStadium(canvas,state,timeSeconds=0) {
   if(active) controlRing(c,active);
   const kicker=ball?.owner===null && ball.loose<.15 ? players[ball.kicker] : null;
   for(const p of [...players].sort((a,b)=>a.y-b.y)) footballer(c,p,teams[p.side],t,p===kicker);
+  if(highlight){
+    const victim=players[highlight.victim];
+    drawTackleFX(c,victim.x,victim.y,progress,highlight.variant,highlight.dir);
+  }
   if(ball) drawBall(c,ball);
   drawPlayerNames(c,state,view);
 
@@ -449,4 +461,8 @@ export function drawStadium(canvas,state,timeSeconds=0) {
   screen.imageSmoothingEnabled=false;
   screen.drawImage(renderer.frame,view.left,view.top,view.width,view.height,0,0,WIDTH,HEIGHT);
   if(view.width<WIDTH) radar(screen,state,view);
+  if(highlight){
+    const lower=players[highlight.victim].y-view.top<view.height*.67;
+    drawTackleCaption(screen,WIDTH,HEIGHT,progress,highlight.variant,lower);
+  }
 }
