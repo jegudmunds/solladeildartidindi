@@ -294,13 +294,22 @@ export class ArcadeAudio {
       case 'power':
         this.sweep(t,216,872,.095,.16,'square',bus);
         this.sweep(t+.078,520,90,.18,.28,'triangle',bus); break;
-      case 'bigTackle':
-        this.sweep(t,166,67,.09,.23,'triangle',bus);
-        this.sweep(t+.08,265,710,.13,.16,'square',bus);
-        this.sweep(t+.20,680,224,.16,.15,'triangle',bus); break;
-      case 'tackle':
-        this.hiss(t,.104,.20,.62,bus);
-        this.sweep(t,176,73,.082,.18,'triangle',bus); break;
+      case 'slide':
+        this.hiss(t,.16,.19,.74,bus);
+        this.hiss(t+.09,.10,.12,.44,bus); break;
+      case 'slideHit':
+        this.sweep(t,145,52,.10,.27,'triangle',bus);
+        this.hiss(t+.04,.095,.21,.48,bus);
+        this.sweep(t+.12,270,610,.11,.13,'square',bus);
+        this.sweep(t+.22,610,170,.18,.14,'triangle',bus); break;
+      case 'shoulder':
+        this.hiss(t,.048,.11,1.7,bus);
+        this.sweep(t+.015,145,255,.072,.18,'triangle',bus); break;
+      case 'shoulderHit':
+        this.sweep(t,98,44,.10,.29,'sine',bus);
+        this.sweep(t+.045,175,570,.09,.22,'triangle',bus);
+        this.sweep(t+.13,570,230,.11,.17,'triangle',bus);
+        this.sweep(t+.24,230,380,.085,.12,'triangle',bus); break;
       case 'goal': {
         const level = this.music.gain;
         level.cancelScheduledValues(t);

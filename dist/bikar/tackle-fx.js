@@ -139,15 +139,113 @@ function dizzyGulls(c, t, dir) {
   }
 }
 
-const gags = [
-  {draw:fishLeap, caption:'Síld í vasanum?!'},
-  {draw:flyingBoots, caption:'Báðir skórnir í rangstöðu!'},
-  {draw:dizzyGulls, caption:'Mávurinn heimtar víti!'}
+const woolCap = [
+  '      kkk       ',
+  '     kywyk      ',
+  '      kyk       ',
+  '    kkkkkkk     ',
+  '   korddrrrk    ',
+  '  kordddrrrrk   ',
+  '  kordrrrrrrk   ',
+  ' kwyywyywyywyk  ',
+  ' kkkkkkkkkkkkk  '
 ];
 
-export function drawTackleFX(c, x, y, progress, variant, dir=1) {
+function flyingCap(c,t,dir) {
+  const x=dir*(4+36*t), y=-24-30*Math.sin(Math.PI*t)+19*t;
+  c.save();
+  c.translate(Math.round(x),Math.round(y));
+  c.rotate(dir*Math.round(t*12)*Math.PI/8);
+  sprite(c,woolCap,0,0,dir);
+  c.restore();
+  sparkle(c,x-dir*9,y+5,cream);
+}
+
+// A strip of pitch peels up behind the player's heels like a rolled carpet.
+function turfRoll(c,t,dir) {
+  const x=Math.round(dir*(11+33*t)), y=Math.round(-5-12*Math.sin(Math.PI*t));
+  c.save();c.translate(x,y);c.scale(dir,1);
+  const size=Math.round(4+4*t);
+  c.fillStyle='#9c7443';c.fillRect(-13,2,14,3);
+  c.fillStyle='#a7e076';c.fillRect(-13,1,14,2);
+  c.fillStyle=ink;c.fillRect(-size,-size+2,2*size,2*size-3);
+  c.fillRect(-size+2,-size,2*size-4,2*size);
+  c.fillStyle='#ba8f56';c.fillRect(-size+2,-size+2,2*size-4,2*size-4);
+  c.fillStyle='#78c95e';c.fillRect(-size+2,-size,2*size-4,3);
+  c.save();
+  c.rotate(Math.round(t*8)*Math.PI/4);
+  c.fillStyle='#634338';c.fillRect(-3,-2,6,2);c.fillRect(1,-1,2,4);
+  c.restore();
+  c.restore();
+}
+
+// The spring bounces out sideways, overshoots and settles back against the shirt.
+function jerseySpring(c,t,dir) {
+  c.save();c.scale(dir,1);c.translate(5,-16);
+  const bounce=Math.sin(t*Math.PI*3.5)*Math.exp(-1.8*t);
+  const step=3.9+3.4*bounce;
+  for(let turn=0;turn<6;turn++){
+    const x=Math.round(turn*step), far=Math.round((turn+1)*step);
+    c.fillStyle=ink;
+    c.fillRect(x,-5,3,11);c.fillRect(x,-6,far-x+2,3);
+    c.fillStyle='#89d9dd';c.fillRect(x+1,-4,1,9);
+    c.fillStyle='#e5ffed';c.fillRect(x+1,-5,far-x+1,1);
+  }
+  const tip=Math.round(6*step);
+  c.fillStyle=ink;c.fillRect(tip-1,-5,5,11);
+  c.fillStyle='#fcab63';c.fillRect(tip,-4,3,9);
+  if(t<.5)sparkle(c,tip+8,-6,cream);
+  c.restore();
+}
+
+function turfSpray(c,t) {
+  c.fillStyle='#3b6846';c.fillRect(-Math.round(12+14*t),1,10,2);
+  for(let i=0;i<5;i++){
+    const age=(t+.11*i)%1, x=-Math.round(7+(13+2*i)*age);
+    const y=-Math.round((4+i)*Math.sin(Math.PI*age));
+    c.fillStyle=i%2 ? '#976842' : '#669c4a';c.fillRect(x,y,4,3);
+    c.fillStyle=i%2 ? '#ccab6b' : '#bde48a';c.fillRect(x+1,y-1,3,2);
+  }
+}
+
+function shoulderRush(c,t) {
+  // Compressed speed lines behind the shoulder and a crescent in front.
+  c.fillStyle='#bce9e4';
+  for(let i=0;i<3;i++){
+    const shift=Math.round(((t+i*.3)%1)*6);
+    c.fillRect(-17-shift,-21+i*4,6+i,1);
+  }
+  const nose=9+Math.round(3*Math.sin(Math.PI*t));
+  c.fillStyle='#ef8c59';c.fillRect(nose,-20,3,3);c.fillRect(nose+2,-18,3,7);
+  c.fillRect(nose,-11,3,2);c.fillStyle=cream;c.fillRect(nose+3,-17,2,5);
+}
+
+export function drawTackleAttempt(c,x,y,progress,kind,dir=1) {
+  if (!(progress>=0 && progress<1)) return;
+  c.save();
+  c.translate(Math.round(x),Math.round(y));c.scale(dir<0?-1:1,1);
+  c.globalAlpha*=Math.min(1,(1-progress)*8);
+  if(kind==='slide') turfSpray(c,progress);
+  if(kind==='shoulder') shoulderRush(c,progress);
+  c.restore();
+}
+
+const gags = {
+  slide:[
+    {draw:fishLeap, caption:'Síld í vasanum?!'},
+    {draw:flyingBoots, caption:'Báðir skórnir í rangstöðu!'},
+    {draw:turfRoll, caption:'Hver tók grasið með sér?'}
+  ],
+  shoulder:[
+    {draw:dizzyGulls, caption:'Mávurinn heimtar víti!'},
+    {draw:flyingCap, caption:'Húfan fór í skeytin!'},
+    {draw:jerseySpring, caption:'Hver setti gorma í treyjuna?'}
+  ]
+};
+
+export function drawTackleFX(c, x, y, progress, variant, dir=1, kind='slide') {
   if (!(progress>0 && progress<1)) return;
-  const gag=gags[variant];
+  const gag=gags[kind]?.[variant];
   if (!gag) return;
   c.save();
   c.translate(Math.round(x),Math.round(y));
@@ -157,9 +255,9 @@ export function drawTackleFX(c, x, y, progress, variant, dir=1) {
   c.restore();
 }
 
-export function drawTackleCaption(c, width, height, progress, variant, lower=true) {
+export function drawTackleCaption(c, width, height, progress, variant, lower=true, kind='slide') {
   if (!(progress>.12 && progress<.94)) return;
-  const gag=gags[variant];
+  const gag=gags[kind]?.[variant];
   if (!gag) return;
   c.save();
   c.font='bold 13px monospace';

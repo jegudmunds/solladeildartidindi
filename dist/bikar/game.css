@@ -52,15 +52,15 @@ button.secondary {margin-top:.45rem;width:100%;font-size:.93rem}
 .dpad button,.dpad span {background:#345164;border:1px solid #597487;color:#e4e8df;font:bold .95rem/1 monospace;border-radius:4px;touch-action:none}
 .dpad [data-dir=up]{grid-area:1/2}.dpad [data-dir=left]{grid-area:2/1}.dpad span{grid-area:2/2;border:0;border-radius:0;background:#2d4555}
 .dpad [data-dir=right]{grid-area:2/3}.dpad [data-dir=down]{grid-area:3/2}
-.touch-actions {display:flex;align-items:center;gap:1rem}.touch-actions>div{text-align:center}
-.touch-actions button {width:3.3rem;height:3.3rem;border:2px solid #ffe68c;border-radius:50%;background:#e8bb45;color:#152937;box-shadow:0 3px 0 #907035;font:900 1.5rem/1 monospace;touch-action:none}
-.touch-actions div+div button {background:#e7664b;color:#fff6d7;border-color:#ff9e75;box-shadow:0 3px 0 #934731}
-.touch-actions small {display:block;color:#d6e1dc;font-size:.75rem;margin-top:.35rem}
+.touch-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;width:10.5rem;max-width:100%}
+.touch-actions button {display:grid;justify-items:center;align-content:center;min-height:2.8rem;border:1px solid #86a0ab;border-radius:6px;background:#274654;color:white;touch-action:none}
+.touch-actions b {font:bold 1.1rem monospace;color:#ffdd62}
+.touch-actions small {font-size:.69rem;line-height:1.1}
 .dpad button.on,.touch-actions button.on {background:#fff4bd;color:#172b38}
 @media(max-width:800px){.cabinet{grid-template-columns:1fr}.game-heading{margin-bottom:.7rem}.locker{width:100%}.arcade-shell{padding-top:.8rem}.locker fieldset {display:grid;grid-template-columns:1fr 1fr;column-gap:.65rem}.modes {grid-column:1/-1;margin-bottom:.3rem}.locker fieldset>label {grid-row:2}.locker fieldset>select{grid-row:3}.scout{margin:.65rem 0}.game-heading p{font-size:.96rem}}
 @media(pointer:coarse),(max-width:640px){.touch-controls:not([hidden]){display:flex}.arcade.in-match .legend-controls{display:none}.game-tools button{min-height:38px}.arcade-shell{padding-inline:max(.4rem,env(safe-area-inset-left))}.legend-controls{gap:.15rem .65rem}.game-heading h1{font-size:clamp(2rem,9vw,3.6rem)}}
 @media(max-height:550px) and (orientation:landscape){.arcade.in-match .game-heading,.arcade.in-match>header,.arcade.in-match>nav{display:none}.arcade.in-match .arcade-shell{padding:.15rem .5rem}.arcade.in-match .cabinet{display:block}.arcade.in-match .arena{max-width:960px;margin:auto}.arcade.in-match .locker{margin:1rem auto;max-width:960px}}
-@media(max-height:550px) and (orientation:landscape) and (pointer:coarse){.arcade.in-match .arena{display:grid;grid-template-columns:minmax(0,1fr) 8.7rem;grid-template-rows:auto minmax(0,1fr) auto;width:min(100%,calc((100dvh - 5.5rem)*1.778 + 8.7rem))}.scoreboard,.field-frame,.game-tools{grid-column:1}.touch-controls:not([hidden]){grid-column:2;grid-row:1/4;flex-direction:column;justify-content:space-evenly;padding:.1rem}.touch-actions{gap:.45rem}.dpad{max-width:100%}.touch-actions button{width:2.8rem;height:2.8rem}}
+@media(max-height:550px) and (orientation:landscape) and (pointer:coarse){.arcade.in-match .arena{display:grid;grid-template-columns:minmax(0,1fr) 8.7rem;grid-template-rows:auto minmax(0,1fr) auto;width:min(100%,calc((100dvh - 5.5rem)*1.778 + 8.7rem))}.scoreboard,.field-frame,.game-tools{grid-column:1}.touch-controls:not([hidden]){grid-column:2;grid-row:1/4;flex-direction:column;justify-content:space-evenly;padding:.1rem}.touch-actions{gap:.45rem}.dpad{max-width:100%}.touch-actions button{min-height:2.65rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .arcade nav {color:var(--ink)}
 .arcade nav a:first-child {border-bottom-color:transparent}
@@ -117,15 +117,10 @@ button.secondary {margin-top:.45rem;width:100%;font-size:.93rem}
 .arcade.in-match .locker {margin-top:.85rem;padding:.45rem 1rem .65rem;border-top-width:2px}
 .arcade.in-match .locker button.secondary {width:auto;min-width:10rem}
 
-.arcade .locker .tactics {margin:.95rem 0;display:flex;align-items:center;gap:.7rem;border:0}
-.tactics legend {font-weight:750;margin-bottom:.3rem}
-.tactics .modes {margin:0;max-width:22rem;width:100%}
 .special-meter {color:var(--gold);font:bold .85rem monospace;white-space:nowrap}
 #play-call {flex:1}
 .launch-row .menu-sound {border:1px solid #698291;border-radius:3px;background:#243d4a;color:#fff;padding:.65rem .8rem;white-space:nowrap}
 .launch-row p {flex:1}
-.touch-actions {position:relative;padding-top:1.45rem}
-.touch-actions .combo-pad {position:absolute;top:-.35rem;right:0;width:100%;height:1.6rem;border-radius:5px;background:#2d5961;color:#ecfff9;border-color:#92cec8;box-shadow:none;font-size:.91rem}
 @media(max-width:560px){.game-tools{flex-wrap:wrap}.special-meter{font-size:.75rem}#play-call{min-width:5rem}.launch-row .menu-sound{align-self:flex-start}}
 
 /* Use the physical screen for play while preserving the pixel aspect ratio. */
@@ -153,3 +148,8 @@ button.secondary {margin-top:.45rem;width:100%;font-size:.93rem}
   .game-tools>div {flex-wrap:wrap}
   .launch-row [data-fullscreen] {align-self:stretch}
 }
+
+#new-game {border:1px solid #8cc7bd;border-radius:4px;background:#193c46;color:#d3fff2;padding:.38rem .55rem;white-space:nowrap}
+#new-game kbd {font:.7rem monospace;color:#a8d4cb}
+#overlay-teams {color:#f3f5ee;background:#294958;box-shadow:0 3px 0 #0d1e2a}
+@media(max-width:600px){#new-game kbd{display:none}#new-game{font-size:.8rem;padding:.4rem}.score-side{gap:.3rem}.scoreboard{padding-inline:.35rem}}

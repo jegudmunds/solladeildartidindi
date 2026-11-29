@@ -17,7 +17,7 @@ function colorsApart(first, second) {
 }
 
 export class Match {
-  constructor(home, away, onEvent = () => {}, passStyle = 'ground') {
+  constructor(home, away, onEvent = () => {}) {
     let visitor = away;
     if (colorsApart(home.kit, away.kit) < 135) {
       const change = ['#feeed2', '#24284a', '#fd982c'].sort((a,b) => colorsApart(home.kit,b)-colorsApart(home.kit,a))[0];
@@ -25,7 +25,6 @@ export class Match {
     }
     this.teams = [home, visitor];
     this.emit = onEvent;
-    this.passStyle = passStyle;
     this.players = this.teams.flatMap((team,side) => team.players.map((p,role) => ({
       ...p, side, role, dir:direction(side), moving:false, dx:direction(side), dy:0, cooldown:0,
     })));
@@ -105,28 +104,33 @@ export class Match {
     });
     return choice;
   }
-  pass(index,input={x:0,y:0},tactical=false) {
+  pass(index,input={x:0,y:0},tactical=false,lofted=false) {
     const dest=this.target(index,input,tactical);
     if(dest<0)return;
     const receiver=this.players[dest], p=this.players[index];
     const dir=direction(p.side);
-    const dx=receiver.x + (receiver.role===0?0:dir*5) - p.x, dy=receiver.y-p.y;
+    const volley=this.ball.owner===null && lofted;
+    const origin=volley ? this.ball : p;
+    const dx=receiver.x+(receiver.role===0?0:dir*5)-origin.x, dy=receiver.y-origin.y;
+    const height=volley ? this.ball.z : 0;
     const range=length(dx,dy);
-    let speed=Math.max(clamp(190+range*.35,205,300),range*.86+85), lift=16;
-    if (p.side===0 && this.passStyle==='lofted') {
+    let speed=Math.max(clamp(190+range*.35,205,300),range*.86+85), lift=0;
+    if (lofted) {
       const flight=clamp(.55+range/600,.6,1.3);
       // Land at the receiver, accounting for gravity and horizontal drag.
-      lift=GRAVITY*flight/2;
-      speed=PASS_DRAG*Math.max(1,range-8)/(1-Math.exp(-PASS_DRAG*flight));
+      lift=GRAVITY*flight/2-height/flight;
+      speed=PASS_DRAG*Math.max(1,range-(volley?0:8))/(1-Math.exp(-PASS_DRAG*flight));
     }
-    this.release(index,dx,dy,speed,lift,false,'pass');
+    this.release(index,dx,dy,speed,lift,false,'pass',volley?origin:null);
+    this.ball.z=height;
+    if(volley) p.volley=.30;
     this.ball.receiver=dest;
     if (p.side===0) this.active=dest;
     this.emit('pass');
   }
-  release(index, dx,dy,speed,lift,powered,kind='drive') {
+  release(index, dx,dy,speed,lift,powered,kind='drive',origin=null) {
     const p=this.players[index], d=Math.max(.01,length(dx,dy));
-    Object.assign(this.ball,{owner:null,x:p.x+dx/d*8,y:p.y+dy/d*8,z:1,vx:dx/d*speed,vy:dy/d*speed,
+    Object.assign(this.ball,{owner:null,x:origin?.x ?? p.x+dx/d*8,y:origin?.y ?? p.y+dy/d*8,z:1,vx:dx/d*speed,vy:dy/d*speed,
       vz:lift,powered,flight:null,signature:null,kind,kicker:index,loose:0,receiver:null});
     p.dir=dx<0?-1:1; p.cooldown=.24;
   }
@@ -160,20 +164,32 @@ export class Match {
       }
       return;
     }
-    if (key==='both') {
-      const canVolley=ball.owner===null && ball.z<36 && distance(player,ball)<27 &&
-        (ball.kicker!==this.active || ball.loose>.25);
-      if (player.down || player.slide || player.volley) return;
-      if (hasBall || canVolley) {
-        if (!this.specials[0]) { this.emit('empty'); return; }
-        this.shoot(this.active,true,input.y);
-      } else if (ball.owner!==null) {
+    const canVolley=ball.owner===null && ball.z<36 && distance(player,ball)<27 &&
+      (ball.kicker!==this.active || ball.loose>.25) && !player.down && !player.slide && !player.volley;
+    if (key==='q') {
+      if (hasBall) {
+        this.pass(this.active,input,false,true);
+      } else if (ball.owner===null && ball.receiver===this.active && ball.z>1) {
+        if (canVolley) this.pass(this.active,input,false,true);
+      } else {
         this.challenge(false,input);
       }
       return;
     }
-    if (hasBall) this.shoot(this.active,false,input.y);
-    else this.challenge(true,input);
+    if (key==='w' || key==='both') {
+      if (player.down || player.slide || player.volley) return;
+      if (hasBall || canVolley) {
+        if (!this.specials[0]) { this.emit('empty'); return; }
+        this.shoot(this.active,true,input.y);
+      } else if (key==='both' && ball.owner!==null) {
+        this.challenge(false,input);
+      }
+      return;
+    }
+    if (key==='s') {
+      if (hasBall) this.shoot(this.active,false,input.y);
+      else this.challenge(true,input);
+    }
   }
   challenge(slide,input) {
     const p=this.players[this.active], ball=this.ball;
@@ -185,16 +201,19 @@ export class Match {
     if(Math.abs(p.dx)>.12)p.dir=Math.sign(p.dx);
     p.slide=slide ? .32 : 0; p.check=slide ? 0 : .18;
     p.cooldown=slide ? .75 : .39;
-    this.emit('tackle');
+    this.emit(slide?'slide':'shoulder');
   }
   winChallenge(winner,downTime=.46) {
     const beaten=this.players[this.ball.owner], p=this.players[winner];
+    const kind=p.slide>0?'slide':p.check>0?'shoulder':null;
     const goalLineSave=p.role===0 && Math.abs(p.x-(p.side===0?LEFT:RIGHT))<36;
-    if (this.now>=this.nextTackleHighlight && (p.slide>0 || (p.check>0 && beaten.moving) || goalLineSave)) {
-      this.highlight={start:this.now,duration:1.15,victim:this.ball.owner,dir:p.dir,variant:this.comicVariant};
+    if (kind || goalLineSave) {
+      const zoom=this.now>=this.nextTackleHighlight;
+      this.highlight={start:this.now,duration:zoom?1.05:.58,victim:this.ball.owner,
+        dir:p.dir,variant:this.comicVariant,kind:kind||'shoulder',zoom};
       this.comicVariant=(this.comicVariant+1)%3;
-      this.nextTackleHighlight=this.now+10;
-      this.emit('bigTackle');
+      if(zoom) this.nextTackleHighlight=this.now+10;
+      this.emit(kind==='slide'?'slideHit':'shoulderHit');
     }
     beaten.down=downTime; beaten.cooldown=downTime+.15; beaten.moving=false;
     beaten.check=0; beaten.slide=0;
@@ -216,8 +235,14 @@ export class Match {
     this.phase='goal'; this.restartIn=1.55; this.nextSide=1-scoring;
     this.emit('goal',scoring);
   }
-  tick(dt,input={x:0,y:0}) {
+  tick(dt,input={x:0,y:0},reducedMotion=false) {
     if(this.phase!=='playing' && this.phase!=='goal')return;
+    if(this.phase==='playing' && this.highlight && !reducedMotion){
+      // Hold the first beat, then ease simulation and the match clock back to full speed.
+      const age=this.now-this.highlight.start;
+      const ramp=clamp((age-.10)/.22,0,1);
+      dt*=.34+.66*ramp;
+    }
     this.now+=dt;
     if(this.highlight && this.now>=this.highlight.start+this.highlight.duration) this.highlight=null;
     if(this.phase==='goal'){

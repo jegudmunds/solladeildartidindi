@@ -5,17 +5,17 @@ import {teams} from '../dist/bikar/teams.js';
 
 const up = {x:0,y:-1};
 const idle = {x:0,y:0};
-function newMatch(style) {
-  const match = new Match(teams[0],teams[1],undefined,style);
+function newMatch() {
+  const match = new Match(teams[0],teams[1]);
   match.start();
   return match;
 }
 
 for (const style of ['ground','lofted']) {
   test(style+' pass hands movement to its receiver immediately', () => {
-    const m=newMatch(style);
+    const m=newMatch();
     const passer=m.active;
-    m.action('a',up);
+    m.action(style==='lofted'?'q':'a',up);
     const receiver=m.ball.receiver;
     assert.notEqual(receiver,passer);
     assert.equal(m.players[receiver].side,0);
@@ -27,7 +27,8 @@ for (const style of ['ground','lofted']) {
     assert(player.y<y);
     for(let i=0;i<120 && m.ball.owner===null;i++) m.tick(1/60,idle);
     assert.equal(m.ball.owner,receiver);
-    m.action('a');
+    m.action(style==='lofted'?'a':'q');
+    assert.equal(m.ball.vz>50,style==='ground');
     assert.notEqual(m.active,receiver);
     assert.equal(m.ball.kicker,receiver);
     assert.equal(m.active,m.ball.receiver);
@@ -81,4 +82,23 @@ test('a missed pass leaves selection available and restarts restore the kickoff 
   assert.equal(m.ball.owner,9);
   m.kickoff(0);
   assert.equal(m.active,m.ball.owner);
+});
+
+test('Q volleys an incoming high pass into another pass without using a special', () => {
+  const m=newMatch();
+  m.action('q',up);
+  const receiver=m.active, p=m.players[receiver];
+  Object.assign(m.ball,{z:14,loose:.4});
+  m.action('q');
+  assert.equal(p.check,0);
+  assert.equal(m.ball.receiver,receiver);
+  const origin={x:p.x-5,y:p.y+3,z:14};
+  Object.assign(m.ball,origin);
+  m.action('q',{x:1,y:0});
+  assert.equal(m.ball.kicker,receiver);
+  assert.notEqual(m.active,receiver);
+  assert.equal(m.active,m.ball.receiver);
+  for(const [key,value] of Object.entries(origin)) assert.equal(m.ball[key],value);
+  assert(m.ball.vz>0 && p.volley>0);
+  assert.equal(m.specials[0],5);
 });

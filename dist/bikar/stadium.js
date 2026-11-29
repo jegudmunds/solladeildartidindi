@@ -1,6 +1,6 @@
 import {drawKit} from './kits.js';
 import {drawSignature} from './shot-fx.js';
-import {drawTackleFX,drawTackleCaption} from './tackle-fx.js';
+import {drawTackleAttempt,drawTackleFX,drawTackleCaption} from './tackle-fx.js';
 
 // The pitch and terrace are fixed pixel scenery. Only the pennants, ball and
 // footballers need to be repainted at game speed.
@@ -441,7 +441,7 @@ export function drawStadium(canvas,state,timeSeconds=0) {
   const t=timeSeconds;
   const highlight=state.phase==='playing' && !renderer.reduced?.matches ? state.highlight : null;
   const progress=highlight ? clamp((t-highlight.start)/highlight.duration,0,1) : 0;
-  const view=camera(renderer,state,t,highlight,progress);
+  const view=camera(renderer,state,t,highlight?.zoom?highlight:null,progress);
   c.imageSmoothingEnabled=false;
   c.drawImage(renderer.background,0,0);
   for(const x of [32,607]) for(const y of [54,328]) pennant(c,x,y,'#ffe071',t*5+x);
@@ -449,10 +449,16 @@ export function drawStadium(canvas,state,timeSeconds=0) {
   const active=players[state.active];
   if(active) controlRing(c,active);
   const kicker=ball?.owner===null && ball.loose<.15 ? players[ball.kicker] : null;
-  for(const p of [...players].sort((a,b)=>a.y-b.y)) footballer(c,p,teams[p.side],t,p===kicker);
+  for(const p of [...players].sort((a,b)=>a.y-b.y)){
+    if(!renderer.reduced?.matches && (p.slide>0 || p.check>0)){
+      const slide=p.slide>0;
+      drawTackleAttempt(c,p.x,p.y,slide?1-p.slide/.32:1-p.check/.18,slide?'slide':'shoulder',p.dir);
+    }
+    footballer(c,p,teams[p.side],t,p===kicker);
+  }
   if(highlight){
     const victim=players[highlight.victim];
-    drawTackleFX(c,victim.x,victim.y,progress,highlight.variant,highlight.dir);
+    drawTackleFX(c,victim.x,victim.y,progress,highlight.variant,highlight.dir,highlight.kind);
   }
   if(ball) drawBall(c,ball);
   drawPlayerNames(c,state,view);
@@ -461,8 +467,8 @@ export function drawStadium(canvas,state,timeSeconds=0) {
   screen.imageSmoothingEnabled=false;
   screen.drawImage(renderer.frame,view.left,view.top,view.width,view.height,0,0,WIDTH,HEIGHT);
   if(view.width<WIDTH) radar(screen,state,view);
-  if(highlight){
+  if(highlight?.zoom){
     const lower=players[highlight.victim].y-view.top<view.height*.67;
-    drawTackleCaption(screen,WIDTH,HEIGHT,progress,highlight.variant,lower);
+    drawTackleCaption(screen,WIDTH,HEIGHT,progress,highlight.variant,lower,highlight.kind);
   }
 }
