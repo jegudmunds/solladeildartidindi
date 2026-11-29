@@ -19,7 +19,7 @@ def build_worker():
         if mime.startswith('text/') or mime in ('application/json','application/javascript'):
             mime += '; charset=utf-8'
         assets['/'+relative.as_posix()] = [mime, '"'+sha256(data).hexdigest()[:24]+'"', b64encode(data).decode('ascii')]
-    code = (root/'server'/'scoreboard.mjs').read_text()
+    code = (root/'server'/'matchday.mjs').read_text() + '\n' + (root/'server'/'scoreboard.mjs').read_text().replace("import {fetchMatchday} from './matchday.mjs';", '')
     entry = (root/'server'/'worker.mjs').read_text().replace("import {fetchScores} from './scoreboard.mjs';", '')
     output.mkdir(exist_ok=True)
     (output/'index.js').write_text('const assets='+json.dumps(assets,separators=(',',':'))+';\n'+code+entry)

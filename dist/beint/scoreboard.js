@@ -5,7 +5,7 @@ function localTime(value){
   const time=new Date(value);
   return time.getUTCDate()+'. '+months[time.getUTCMonth()]+' kl. '+time.toISOString().slice(11,19);
 }
-const CACHE='solla-live-v1';
+const CACHE='solla-live-v2';
 let snapshot, loading=false;
 function element(tag,text,cls) {
   const node=document.createElement(tag);
@@ -34,7 +34,8 @@ function roster(team){
   const headings=[['Byrjunarlið',team.starters],['Varamenn',team.bench]];
   const swaps=new Map();
   for(const {out,sub} of team.changes) {
-    swaps.set(out.id,'Út · '+sub.name+' kemur inn');
+    const points=team.bench.find(player=>player.id===sub.id)?.points;
+    swaps.set(out.id,sub.name+' kemur inn'+(points==null?'':' með '+number(points)+' stig'));
     swaps.set(sub.id,'Inn fyrir '+out.name);
   }
   if(team.officialOnly) section.append(element('p','Hér gildir skráð staða hjá Fantrax.'));
@@ -45,11 +46,14 @@ function roster(team){
       const line=element('li');
       const who=element('span',player.name);
       const match=swaps.get(player.id);
-      const state=player.phase==='upcoming'?'Leikur fram undan':
+      const omitted=player.games===0 && player.squadStatus==='out';
+      const state=omitted?'Utan leikmannahóps':
+        player.squadStatus==='bench' && player.games===0?'Á varamannabekk félagsins':
+        player.phase==='upcoming'?'Leikur fram undan':
         player.games===0 && player.phase==='finished'?'Kom ekki við sögu':
         player.phase==='playing' && player.games===0?'Hefur ekki komið inn á':
         player.phase==='playing'?'Leikur í gangi':null;
-      if(match||state)who.append(element('small',match||state));
+      if(match||state)who.append(element('small',match && omitted ? state+' · '+match : match||state));
       line.append(element('span',pos[player.position]??player.position,'pos'),who,
         element('b',player.points==null?'–':number(player.points)));
       if(match)line.classList.add('changed');
@@ -89,7 +93,7 @@ function show(data,stale){
   if(!snapshot||data.updatedAt!==snapshot.updatedAt){draw(data);snapshot=data;}
   get('status').textContent='Síðast uppfært '+localTime(snapshot.updatedAt)+' að íslenskum tíma.';
   const note=get('notice');note.hidden=!stale;
-  if(stale)note.textContent='Samband við Fantrax rofnaði. Hér sést síðasta staðfesta staða. Reynt verður aftur eftir 30 sekúndur.';
+  if(stale)note.textContent='Ekki tókst að sækja nýjustu stöðu. Hér sést síðasta staðfesta staða. Reynt verður aftur eftir 30 sekúndur.';
 }
 async function refresh(){
   if(loading)return;
@@ -106,7 +110,7 @@ async function refresh(){
       if(snapshot)draw(snapshot);
     }
     if(snapshot)show(snapshot,true);
-    else get('status').textContent='Ekki náðist samband við Fantrax. Reynt verður aftur eftir 30 sekúndur.';
+    else get('status').textContent='Ekki tókst að sækja stöðuna. Reynt verður aftur eftir 30 sekúndur.';
   }finally{loading=false;get('refresh').disabled=false;}
 }
 get('refresh').addEventListener('click',refresh);

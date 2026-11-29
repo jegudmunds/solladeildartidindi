@@ -1,3 +1,5 @@
+import {fetchMatchday} from './matchday.mjs';
+
 const LEAGUE = '8qomzc1pmr4opt2u';
 const ORIGIN = 'https://www.fantrax.com';
 const positions = {'701':'F','702':'M','703':'D','704':'G'};
@@ -11,8 +13,8 @@ export function currentPeriod(periods, now) {
   return current.number;
 }
 
-// A player's zero is a score. Only a recorded zero appearances and a finished
-// club schedule can vacate a filled starting slot.
+// A zero-point appearance still occupies the slot. A confirmed omission
+// can settle a nonappearance before the club's final whistle.
 export function applyBench(team) {
   const unused = team.bench.filter(p => p.games > 0 && p.points !== null && p.hasStartedFixture)
     .sort((a,b) => b.points-a.points || a.id.localeCompare(b.id));
@@ -20,7 +22,7 @@ export function applyBench(team) {
   let adjusted=team.starters.reduce((n,p)=>n+(p.points??0),0);
   const base=adjusted;
   for(const out of team.starters) {
-    if(out.games!==0 || out.phase!=='finished') continue;
+    if(out.games!==0 || (out.phase!=='finished' && out.squadStatus!=='out')) continue;
     const index=unused.findIndex(p=>p.position===out.position);
     if(index<0)continue;
     const [sub]=unused.splice(index,1);
@@ -67,7 +69,8 @@ function clubSchedule(data, days) {
           const [,game,state]=String(fixture).split('|');
           if(!club||!game)continue;
           if(!fixtures.has(club))fixtures.set(club,new Map());
-          fixtures.get(club).set(game,state);
+          const existing=fixtures.get(club).get(game);
+          fixtures.get(club).set(game,{state,date:existing?.date??(day===data?null:day.date)});
         }
       }
     }
@@ -75,11 +78,10 @@ function clubSchedule(data, days) {
   return fixtures;
 }
 
-export function readScores(data, period, updatedAt, rosterResponses, days) {
+export function readScores(data, period, updatedAt, rosterResponses, days, sheets=new Map(), schedule=clubSchedule(data,days)) {
   if (data?.displayedSelections?.period !== period || !Array.isArray(data.matchups) || !data.matchups.length)
     throw Error('Incomplete matchup response');
   const games=appearances(rosterResponses,period);
-  const schedule=clubSchedule(data,days);
   const team = id => {
     const teamStats = data.statsPerTeam?.allTeamsStats?.[id];
     const score = teamStats?.ACTIVE?.totalFpts;
@@ -92,13 +94,21 @@ export function readScores(data, period, updatedAt, rosterResponses, days) {
       return entries.map(({scorer,posId}) => {
         const pid = scorer.scorerId;
         const stat = stats.statsMap[pid];
-        const states=[...(schedule.get(scorer.teamShortName)?.values()??[])];
+        const fixtures=[...(schedule.get(scorer.teamShortName)?.values()??[])];
+        const states=fixtures.map(f=>f.state);
+        const remaining=fixtures.filter(f=>f.state!=='3');
+        const statuses=remaining.map(f=>{
+          if(!f.date || fixtures.filter(other=>other.date===f.date).length!==1)return null;
+          return sheets.get(f.date+'/'+scorer.teamShortName)?.(scorer)??null;
+        });
+        const squadStatus=statuses.length && statuses.every(s=>s==='out')?'out':
+          statuses.length===1 && statuses[0]==='bench'?'bench':null;
         const finished=states.length ? states.every(s=>s==='3') : data.allEventsFinished===true;
         const phase=states.includes('2')?'playing':states.includes('1')?'upcoming':finished?'finished':'unknown';
         const points = stat?.object1 ?? null;
         if (points !== null && !Number.isFinite(points)) throw Error('Invalid player score');
         return {id:pid,name:scorer.name,position:positions[posId] ?? scorer.posShortNames,
-          club:scorer.teamShortName,points,games:games.get(pid)??null,phase,
+          club:scorer.teamShortName,points,games:games.get(pid)??null,phase,squadStatus,
           hasStartedFixture:states.some(s=>s==='2'||s==='3')||data.allEventsFinished===true};
       });
     }
@@ -115,7 +125,7 @@ let calendar, calendarUntil=0;
 const network = async (url, options={}) => {
   const response=await fetch(url,{...options,signal:AbortSignal.timeout(11000),
     headers:{'User-Agent':'Solladeildartidindi/1.0 (live fantasy scoreboard)',...options.headers}});
-  if (!response.ok) throw Error('Fantrax returned '+response.status);
+  if (!response.ok) throw Error('Score feed returned '+response.status);
   return response.json();
 };
 
@@ -139,7 +149,7 @@ async function weekFixtures(data,week,now) {
     if(r.data?.date!==dates[i])throw Error('Incomplete fixture calendar');
     return r.data;
   }).filter(d=>d.displayedSelections.period===week.number);
-  fixtureCache={week:week.number,until:now+300000,days:days.map(d=>({statsPerTeam:{allTeamsStats:
+  fixtureCache={week:week.number,until:now+300000,days:days.map(d=>({date:d.date,statsPerTeam:{allTeamsStats:
     Object.fromEntries(Object.entries(d.statsPerTeam.allTeamsStats).map(([key,team])=>[key,Object.fromEntries(
       Object.entries(team).map(([role,roster])=>[role,{gameStatusMap:roster.gameStatusMap}]))]))}}))};
   return fixtureCache.days;
@@ -159,5 +169,7 @@ export async function fetchScores(now=Date.now()) {
   })))]);
   const data=live[0].data;
   const days=await weekFixtures(data,calendar.periods.find(w=>w.number===period),now);
-  return readScores(data,period,new Date().toISOString(),rosters,days);
+  const schedule=clubSchedule(data,days);
+  const sheets=await fetchMatchday(schedule,now,network);
+  return readScores(data,period,new Date().toISOString(),rosters,days,sheets,schedule);
 }
