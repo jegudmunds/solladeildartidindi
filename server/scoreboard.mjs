@@ -21,17 +21,22 @@ export function applyBench(team) {
   const changes=[];
   let adjusted=team.starters.reduce((n,p)=>n+(p.points??0),0);
   const base=adjusted;
-  for(const out of team.starters) {
-    if(out.games!==0 || (out.phase!=='finished' && out.squadStatus!=='out')) continue;
+  let confirmed=base;
+  const unplayed=team.starters.filter(p=>p.games===0);
+  const certain=unplayed.filter(p=>p.phase==='finished' || p.squadStatus==='out');
+  const possible=unplayed.filter(p=>p.placeholderReason && !certain.includes(p));
+  // When two players need the same reserve, settle confirmed absences first.
+  for(const out of [...certain,...possible]) {
     const index=unused.findIndex(p=>p.position===out.position);
     if(index<0)continue;
     const [sub]=unused.splice(index,1);
-    adjusted+=sub.points-(out.points??0);
-    changes.push({out:{id:out.id,name:out.name},sub:{id:sub.id,name:sub.name}});
+    const delta=sub.points-(out.points??0);
+    const provisional=possible.includes(out);
+    adjusted+=delta;
+    if(!provisional)confirmed+=delta;
+    changes.push({out:{id:out.id,name:out.name},sub:{id:sub.id,name:sub.name},provisional});
   }
-  // Official totals can include manual or automatic adjustments. Avoid
-  // stacking another projection on an unexplained difference.
-  const officialOnly=team.score!==base && team.score!==adjusted;
+  const officialOnly=![base,confirmed,adjusted].includes(team.score);
   return {...team,adjusted:officialOnly?team.score:adjusted,changes:officialOnly?[]:changes,officialOnly};
 }
 
@@ -78,10 +83,9 @@ function clubSchedule(data, days) {
   return fixtures;
 }
 
-export function readScores(data, period, updatedAt, rosterResponses, days, sheets=new Map(), schedule=clubSchedule(data,days)) {
+export function readScores(data, period, updatedAt, rosterResponses, days, sheets=new Map(), schedule=clubSchedule(data,days), reasons=new Map(), games=appearances(rosterResponses,period)) {
   if (data?.displayedSelections?.period !== period || !Array.isArray(data.matchups) || !data.matchups.length)
     throw Error('Incomplete matchup response');
-  const games=appearances(rosterResponses,period);
   const team = id => {
     const teamStats = data.statsPerTeam?.allTeamsStats?.[id];
     const score = teamStats?.ACTIVE?.totalFpts;
@@ -97,18 +101,24 @@ export function readScores(data, period, updatedAt, rosterResponses, days, sheet
         const fixtures=[...(schedule.get(scorer.teamShortName)?.values()??[])];
         const states=fixtures.map(f=>f.state);
         const remaining=fixtures.filter(f=>f.state!=='3');
-        const statuses=remaining.map(f=>{
-          if(!f.date || fixtures.filter(other=>other.date===f.date).length!==1)return null;
-          return sheets.get(f.date+'/'+scorer.teamShortName)?.(scorer)??null;
+        const evidence=remaining.map(f=>{
+          if(!f.date || !['1','2'].includes(f.state) || fixtures.filter(other=>other.date===f.date).length!==1)return {};
+          const key=f.date+'/'+scorer.teamShortName;
+          const sheet=sheets.get(key)?.(scorer);
+          return {sheet,reason:sheet?null:reasons.get(key+'/'+pid)};
         });
-        const squadStatus=statuses.length && statuses.every(s=>s==='out')?'out':
-          statuses.length===1 && statuses[0]==='bench'?'bench':null;
+        const squadStatus=evidence.length && evidence.every(e=>e.sheet==='out')?'out':
+          evidence.length===1?evidence[0].sheet??null:null;
         const finished=states.length ? states.every(s=>s==='3') : data.allEventsFinished===true;
         const phase=states.includes('2')?'playing':states.includes('1')?'upcoming':finished?'finished':'unknown';
         const points = stat?.object1 ?? null;
         if (points !== null && !Number.isFinite(points)) throw Error('Invalid player score');
+        const gp=games.get(pid)??null;
+        const canProject=role==='ACTIVE' && gp===0 && !points && data.allEventsFinished!==true &&
+          evidence.length>0 && evidence.every(e=>e.sheet==='out'||e.reason);
+        const placeholderReason=canProject?evidence.find(e=>e.reason)?.reason??null:null;
         return {id:pid,name:scorer.name,position:positions[posId] ?? scorer.posShortNames,
-          club:scorer.teamShortName,points,games:games.get(pid)??null,phase,squadStatus,
+          club:scorer.teamShortName,points,games:gp,phase,squadStatus,placeholderReason,
           hasStartedFixture:states.some(s=>s==='2'||s==='3')||data.allEventsFinished===true};
       });
     }
@@ -170,6 +180,9 @@ export async function fetchScores(now=Date.now()) {
   const data=live[0].data;
   const days=await weekFixtures(data,calendar.periods.find(w=>w.number===period),now);
   const schedule=clubSchedule(data,days);
-  const sheets=await fetchMatchday(schedule,now,network);
-  return readScores(data,period,new Date().toISOString(),rosters,days,sheets,schedule);
+  const games=appearances(rosters,period);
+  const candidates=Object.values(data.scorerMap.ACTIVE).flatMap(team=>Object.values(team).flat())
+    .map(row=>row.scorer).filter(scorer=>games.get(scorer.scorerId)===0);
+  const {sheets,reasons}=await fetchMatchday(schedule,now,network,candidates);
+  return readScores(data,period,new Date().toISOString(),rosters,days,sheets,schedule,reasons,games);
 }
