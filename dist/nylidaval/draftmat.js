@@ -22,7 +22,7 @@
     const {managers, positions: stats} = data[season.value];
     const ranked = [...managers].sort((a,b) => b[sort.value] - a[sort.value] || b.surplus - a.surplus);
     const count = k => managers.reduce((n, team) => n + team[k], 0);
-    const note = season.value === 'all' ? 'Sex tímabil eru tekin saman.' : season.value === '2026' ? 'Bráðabirgðastaða 28. nóvember 2026.' : 'Lokastaða tímabilsins.';
+    const note = season.value === 'all' ? 'Sex tímabil eru tekin saman.' : season.value === '2026' ? 'Bráðabirgðastaða '+document.getElementById('draft-cutoff').textContent+'.' : 'Lokastaða tímabilsins.';
     document.getElementById('analysis-note').textContent = note + ' Fjöldi leikmanna sem fundust í stigaskránni: ' + count('n').toLocaleString('is-IS') + ' af ' + count('picks').toLocaleString('is-IS') + '.';
     table('manager-results',['Lið','Meðalfrávik á val','Meðalstig á leikmann','Í hópi 24 stigahæstu','Dröft yfir meðaltali','Val með þekkt stig'],
       ranked.map(t => [fantasyTeamLabel(t.team),signed(t.surplus),fmt.format(t.points),t.stars,t.positive+' af '+t.seasons,t.n+' af '+t.picks]));
