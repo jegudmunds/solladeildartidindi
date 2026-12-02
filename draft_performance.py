@@ -1,7 +1,7 @@
 """Refresh the draft-page data from the seven Fantrax-Players-…-YYZZ.csv exports.
 
 Run from any directory: python draft_performance.py <export-directory>.
-The 2026–27 export is a snapshot from 28 November 2026.
+The ongoing season uses the latest Fantrax season totals.
 """
 import csv
 import json

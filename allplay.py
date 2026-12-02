@@ -10,7 +10,6 @@ def update(root):
     standings = json.loads((archive/'gogn.json').read_text())
     weeks = json.loads((root/'tolfraedi/gogn.json').read_text())['teams']
     for row in standings:
-        row['allplay'] = None
         if row['season'] != 2026:
             continue
         assert len(weeks) == sum(row[k] for k in ('wins','draws','losses'))
@@ -28,7 +27,9 @@ def update(root):
     with sqlite3.connect(archive/'solladeild.sqlite') as db:
         if 'allplay' not in {r[1] for r in db.execute('pragma table_info(standings)')}:
             db.execute('alter table standings add column allplay real')
-        db.executemany('update standings set allplay=:allplay where season=:season and manager=:manager',standings)
+        db.executemany('''update standings set wins=:wins, draws=:draws, losses=:losses,
+            points=:points, scored=:scored, against=:against, allplay=:allplay
+            where season=:season and manager=:manager''', [r for r in standings if r['season']==2026])
 
 if __name__ == '__main__':
     update(Path(__file__).resolve().parent/'dist')

@@ -89,6 +89,16 @@ function renderTeams(weeks, players, owners){
   }
   narrow.addEventListener('change',drawChart);
   selectTeam(current);
+  const allplay=names.map(name=>{
+    const points=weeks.map(week=>names.filter(n=>n!==name).reduce((total,n)=>
+      total+(week[name]>week[n]?3:Number(week[name]===week[n])),0));
+    return {name,total:sum(points),last:points.at(-1)};
+  }).sort((a,b)=>b.total-a.total || a.name.localeCompare(b.name,'is'));
+  let rank=0;
+  el('allplay-table').innerHTML='<table><thead><tr><th>Sæti</th><th>Lið</th><th>Síðasta umferð</th><th>Allramótsstig</th></tr></thead><tbody>'+allplay.map((r,i)=>{
+    if(!i || r.total!==allplay[i-1].total)rank=i+1;
+    return '<tr><td>'+rank+'</td><th scope="row">'+fantasyTeamLabel(r.name).outerHTML+'</th><td>'+fmt.format(r.last/(names.length-1))+'</td><td>'+fmt.format(r.total/(names.length-1))+'</td></tr>';
+  }).join('')+'</tbody></table>';
   el('scores').innerHTML='<table><thead><tr><th>Lið / umferð</th>'+weeks.map((_,i)=>'<th>'+(i+1)+'</th>').join('')+'</tr></thead><tbody>'+names.map(n=>'<tr><th>'+fantasyTeamLabel(n).outerHTML+'</th>'+weeks.map(w=>'<td>'+fmt.format(w[n])+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
 }
 fetch('gogn.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(d=>{

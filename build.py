@@ -27,7 +27,7 @@ article=f"""
 <p>Og hvar enda Folar Jóns? Í áttunda sæti í báðum töflunum. Eftir 99 samanburði finnum við þá nákvæmlega þar sem við skildum við þá.</p>
 </div></div>
 <section class="stats" id="myndrit"><h2>Heppnismælirinn</h2><p>Hve miklu munaði um leikjadagskrána? Jákvæð tala merkir að liðið fékk fleiri stig en búast mætti við ef dregið væri um mótherja í hverri umferð.</p><div class="legend"><span>● &nbsp; Óheppni</span><span>● &nbsp; Heppni</span></div>{''.join(b for _,b in bars)}</section>
-<section id="tafla"><h2>Stigataflan úr hliðarheiminum</h2><p>Fyrir hverja umferð reiknum við hve mörg stig hvert lið hefði fengið að meðaltali gegn hinum níu liðunum. Summan af þessum meðaltölum gefur allramótsstig liðsins. <a href="/saga/#allramotsstig">Sjá hvernig stigin eru reiknuð í deild með tíu eða tólf liðum.</a> Eftir ellefu umferðir eru þetta því 99 samanburðir fyrir hvert lið. Berandi og Team villist deila öðru sæti.</p><div class="scroll" tabindex="0" aria-label="Stigatafla sem má fletta til hliðar"><table><thead><tr><th>Sæti</th><th>Lið</th><th>S–J–T</th><th>Sæti í deild</th><th>Stig</th><th>Allramótsstig</th><th>Munur</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div><details><summary>Hvernig reiknuðum við þetta?</summary><p>Við notuðum lokatölur Fantrax eftir sjálfvirkar innáskiptingar og bárum stig hvers liðs saman við stig hinna níu í sömu umferð. Sigur gefur þrjú stig, jafntefli eitt og tap ekkert. Til að fá allramótsstigin deilum við samanlögðum stigum úr þessum 99 viðureignum með níu. Í síðasta dálkinum drögum við allramótsstigin frá stigunum. S–J–T stendur fyrir sigra, jafntefli og töp.</p></details><p class="source">Heimild: <a href="https://www.fantrax.com/fantasy/league/8qomzc1pmr4opt2u/standings;view=SCHEDULE">Úrslit Sölladeildarinnar á Fantrax</a></p></section>
+<section id="tafla"><h2>Stigataflan úr hliðarheiminum</h2><p>Fyrir hverja umferð reiknum við hve mörg stig hvert lið hefði fengið að meðaltali gegn hinum níu liðunum. Summan af þessum meðaltölum gefur allramótsstig liðsins. <a href="/saga/#allramotsstig">Sjá hvernig stigin eru reiknuð í deild með tíu eða tólf liðum.</a> Hér miðast taflan við fyrstu ellefu umferðirnar, alls 99 samanburði fyrir hvert lið. <a href="/tolfraedi/#hlidarheimurinn">Sjá nýjustu stöðuna í hliðarheiminum.</a> Berandi og Team villist deila öðru sæti.</p><div class="scroll" tabindex="0" aria-label="Stigatafla sem má fletta til hliðar"><table><thead><tr><th>Sæti</th><th>Lið</th><th>S–J–T</th><th>Sæti í deild</th><th>Stig</th><th>Allramótsstig</th><th>Munur</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div><details><summary>Hvernig reiknuðum við þetta?</summary><p>Við notuðum lokatölur Fantrax eftir sjálfvirkar innáskiptingar og bárum stig hvers liðs saman við stig hinna níu í sömu umferð. Sigur gefur þrjú stig, jafntefli eitt og tap ekkert. Til að fá allramótsstigin deilum við samanlögðum stigum úr þessum 99 viðureignum með níu. Í síðasta dálkinum drögum við allramótsstigin frá stigunum. S–J–T stendur fyrir sigra, jafntefli og töp.</p></details><p class="source">Heimild: <a href="https://www.fantrax.com/fantasy/league/8qomzc1pmr4opt2u/standings;view=SCHEDULE">Úrslit Sölladeildarinnar á Fantrax</a></p></section>
 """
 schedule_description = 'Hver græðir á leikjadagskránni í Sölladeildinni? Við reiknum út hvernig taflan liti út ef öll tíu liðin mættust í hverri umferð.'
 html=f'''<!doctype html><html lang="is"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dagskráin fyrir dóm · Sölladeildartíðindi</title><meta name="description" content="{schedule_description}"><link rel="stylesheet" href="/style.css"><body><header><div class="wrap head"><a class="brand" href="/">Sölladeildartíðindi<span>.</span></a><div>ÍÞRÓTTAFRÉTTIR <b>/</b> 2026–27</div></div></header><nav></nav><main class="wrap"><article>{article}</article></main><footer><div class="wrap"><strong>Sölladeildartíðindi.</strong><span>Keppnistímabilið 2026–27</span></div></footer></body></html>'''
@@ -63,14 +63,30 @@ weekend_page = html.replace(f"<article>{article}</article>", weekend_story)
 weekend_page = weekend_page.replace("Dagskráin fyrir dóm ·", f"{weekend_title} ·", 1)
 weekend_page = weekend_page.replace(schedule_description, weekend_lead, 1)
 (weekend_dir / "index.html").write_text(weekend_page)
-weekend_intro = weekend_story.split('</p>', 1)[0] + '</p>'
-weekend_intro = weekend_intro.replace(weekend_title, f'<a href="/{weekend_slug}/">{weekend_title}</a>')
-weekend_intro += f'<p><a href="/{weekend_slug}/">Staðan í leikjunum fimm og dagskrá sunnudagsins</a></p></article>'
-front = html.replace("<h1>Dagskráin fyrir dóm</h1>", f'<h2><a href="/{post}/">Dagskráin fyrir dóm</a></h2>')
-front = front.replace('<main class="wrap">', '<main class="wrap">' + weekend_intro)
+recap_slug = "frettir/berandi-helt-toppsaetinu"
+recap_title = "Berandi tapaði öllu nema toppsætinu"
+recap = Path(__file__).with_name("umferd-12.html").read_text()
+recap_lead = recap.split('<p class="lead">', 1)[1].split("</p>", 1)[0]
+recap_dir = root / recap_slug
+recap_dir.mkdir(parents=True, exist_ok=True)
+recap_page = html.replace(f"<article>{article}</article>", recap.replace("{headline}", f"<h1>{recap_title}</h1>"))
+(recap_dir / "index.html").write_text(recap_page.replace("Dagskráin fyrir dóm ·", recap_title + " ·", 1)
+                                      .replace(schedule_description, recap_lead, 1))
+
+def teaser(story, slug, title, heading):
+    intro = story.split('</p>', 1)[0] + '</p></article>'
+    return intro.replace('{headline}', f'<{heading}><a href="/{slug}/">{title}</a></{heading}>')
+
+latest = teaser(recap, recap_slug, recap_title, "h1").replace("</article>",
+    f'<p><a href="/{recap_slug}/">Lestu uppgjörið og sjáðu öll úrslitin</a></p></article>')
+weekend_intro = teaser(weekend, weekend_slug, weekend_title, "h2")
+schedule_intro = (f'<article class="season-opener"><div class="meta"><strong>GREINING</strong>'
+                  f'<time datetime="2026-11-28">28. nóvember 2026</time></div>'
+                  f'<h2><a href="/{post}/">Dagskráin fyrir dóm</a></h2>'
+                  f'<p>{schedule_description}</p></article>')
+front = html.replace(f"<article>{article}</article>", latest + weekend_intro + schedule_intro + older_stories)
 front = front.replace("<title>Dagskráin fyrir dóm · Sölladeildartíðindi</title>", "<title>Sölladeildartíðindi</title>")
-front = front.replace(schedule_description, weekend_lead, 1)
-(root/"index.html").write_text(front.replace("</main>", older_stories + "</main>"))
+(root/"index.html").write_text(front.replace(schedule_description, recap_lead, 1))
 opener_directory = root / opener_slug
 opener_directory.mkdir(parents=True, exist_ok=True)
 opener_page = html.replace(f"<article>{article}</article>", opener.replace('{headline}', f'<h1>{opener_title}</h1>'))
