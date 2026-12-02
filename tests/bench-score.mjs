@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {playerDirectory,teamSheet} from '../server/matchday.mjs';
+import {fetchMatchday,playerDirectory,teamSheet,zeroMinutesAtClub} from '../server/matchday.mjs';
 import {applyBench,currentPeriod,readScores} from '../server/scoreboard.mjs';
 
 const p=(id,position,games,points,phase='finished')=>({id,name:id,position,games,points,phase,hasStartedFixture:phase!=='upcoming'});
@@ -57,6 +57,22 @@ test('an unplayed second club game defers the substitution despite a finished fi
   assert.equal(withSheets().adjusted,4);
   sheet.set('2026-11-29/A',()=> 'bench');
   assert.equal(withSheets().adjusted,0);
+  const guesses=new Map([['2026-11-29/A/d','injured'],['2026-12-01/A/d','noMinutes']]);
+  const project=()=>readScores(data,2,'2026-11-29T15:00:00Z',rosters,[first,second],sheet,undefined,guesses).matchups[0].away;
+  for(const named of ['bench','starting']) {
+    sheet.set('2026-11-29/A',()=>named);
+    assert.equal(project().starters[0].placeholderReason,null);
+    assert.equal(project().changes.length,0);
+  }
+  sheet.clear();
+  assert.equal(project().changes[0].provisional,true);
+  assert.equal(project().adjusted,4);
+  guesses.delete('2026-12-01/A/d');
+  assert.equal(project().adjusted,0);
+  sheet.set('2026-12-01/A',()=> 'out');
+  assert.equal(project().adjusted,4);
+  rosters[0].data.tables[0].rows[0].cells[0].content='1';
+  assert.equal(project().adjusted,0);
 });
 
 test('an omitted forward uses the current top eligible forward before and after kickoff',()=>{
@@ -94,4 +110,61 @@ test('official sheet checks club, unique Opta identity, formation and named benc
   assert.equal(status('Ada Forward'),null);
   assert.equal(teamSheet({...side,teamId:'7'},club),null);
   assert.equal(teamSheet({teamId:'3',formation:{},players:[]},club),null);
+});
+
+test('confirmed absences get first choice of reserves; provisional scores reverse on appearance',()=>{
+  const guessed={...p('guess','F',0,null,'upcoming'),placeholderReason:'noMinutes'};
+  const confirmed=p('out','F',0,0);
+  const subs=[p('def','D',1,20),p('best','F',1,10),p('other','F',1,6)];
+  const projected=total([guessed,confirmed],subs,10); // already includes the certain substitution
+  assert.equal(projected.adjusted,16);
+  assert.deepEqual(projected.changes.map(c=>[c.out.id,c.sub.id,c.provisional]),
+    [['out','best',false],['guess','other',true]]);
+  assert.equal(total([guessed,confirmed],subs,16).adjusted,16);
+  assert.equal(total([guessed,confirmed],subs,22).officialOnly,true);
+  assert.equal(total([guessed],[]).changes.length,0);
+  assert.equal(total([{...guessed,games:1,points:0}],subs).changes.length,0);
+});
+
+test('club minutes require attributable, complete current-season history',()=>{
+  const fixtures=new Map([[1,{team_h:10,team_a:20}],[2,{team_h:30,team_a:20}]]);
+  const oldClub={fixture:1,opponent_team:20,was_home:true,minutes:50};
+  const newClub={fixture:2,opponent_team:20,was_home:true,minutes:0};
+  assert.equal(zeroMinutesAtClub([oldClub,newClub],fixtures,30,50),true);
+  assert.equal(zeroMinutesAtClub([oldClub,{...newClub,minutes:1}],fixtures,30,51),false);
+  assert.equal(zeroMinutesAtClub([oldClub],fixtures,20,50),true); // only played against them
+  assert.equal(zeroMinutesAtClub([oldClub],fixtures,30,60),false);
+  assert.equal(zeroMinutesAtClub([{...oldClub,opponent_team:10}],fixtures,30,50),false);
+  assert.equal(zeroMinutesAtClub([oldClub,oldClub],fixtures,30,100),false);
+});
+
+test('injury must apply to the fixture and only verified zero club minutes count', async()=>{
+  const now=Date.parse('2026-12-02T12:00:00Z');
+  const team={id:1,short_name:'ARS',code:3};
+  const elements=[
+    {minutes:0},{minutes:90,status:'i',chance_of_playing_this_round:0},
+    {minutes:90,status:'d',chance_of_playing_this_round:25},
+    {minutes:null},{minutes:90},{minutes:90,status:'i',chance_of_playing_this_round:75,chance_of_playing_next_round:0},
+  ].map((stats,i)=>({status:'a',id:i+1,team:1,opta_code:'p'+(i+1),first_name:'Test',second_name:'Player'+i,...stats}));
+  const candidates=elements.map(e=>({name:e.first_name+' '+e.second_name,teamShortName:'ARS',scorerId:String(e.id)}));
+  const fixture=(id,day,team_h,team_a,finished,event)=>({id,code:id,kickoff_time:day+'T15:00:00Z',team_h,team_a,finished,event});
+  const fixtures=[fixture(1,'2026-09-01',1,3,true,1),fixture(2,'2026-09-01',2,4,true,1),
+    fixture(3,'2026-12-03',1,3,false,13),fixture(4,'2026-12-05',2,1,false,14)];
+  fixtures[0].stats=[{identifier:'bps',h:[2,3,6].map(element=>({element,value:5})),a:[]}];
+  const network=async url=>{
+    if(url.endsWith('bootstrap-static/'))return {teams:[team],elements,events:[{id:13,is_current:true},{id:14,is_next:true}]};
+    if(url.endsWith('fixtures/'))return fixtures;
+    assert.ok(url.endsWith('element-summary/5/'));
+    return {history:[{fixture:2,was_home:true,opponent_team:4,minutes:90}]};
+  };
+  const schedule=new Map([['ARS',new Map([[3,{date:'2026-12-03',state:'1'}],[4,{date:'2026-12-05',state:'1'}]])]]);
+  const {reasons}=await fetchMatchday(schedule,now,network,candidates);
+  const reason=(day,p)=>reasons.get(day+'/ARS/'+p);
+  assert.equal(reason('2026-12-03',1),'noMinutes');
+  assert.equal(reason('2026-12-03',2),'injured');
+  assert.equal(reason('2026-12-03',3),undefined);
+  assert.equal(reason('2026-12-03',4),undefined);
+  assert.equal(reason('2026-12-03',5),'noMinutes'); // minutes at his former club only
+  assert.equal(reason('2026-12-03',6),undefined);
+  assert.equal(reason('2026-12-05',6),'injured');
 });
