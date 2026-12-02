@@ -6,6 +6,8 @@
   const surplus = 'Frá stigum leikmannsins á tímabilinu drögum við meðalstig þeirra sem voru valdir í sömu draftumferð það ár. Aðeins leikmenn með skráð stig telja með í meðaltalinu.';
   const meanSurplus = 'Við berum stig hvers leikmanns sem liðið valdi saman við meðalstig þeirra sem voru valdir í sömu umferð það ár. Talan sýnir meðalfrávikið hjá þeim leikmönnum liðsins sem eiga skráð stig.';
   const meanings = {
+    'Úrslit':'Lokaúrslit leiksins samkvæmt Fantrax eftir innáskiptingar. Stig heimaliðsins eru vinstra megin og stig útiliðsins hægra megin.',
+    'Síðasta umferð':'Meðalstig liðsins gegn hinum níu liðunum í síðustu fullu umferð. Sigur gefur þrjú stig og jafntefli eitt.',
     'Lið':'Heiti liðsins í Sölladeildinni.',
     'Allramótsstig':allPlay + ' Strik merkir að umferðargögn vantar.',
     'Skoruð stig':'Samanlögð Fantrax-stig liðsins í skráðum leikjum. Miðað er við lokastigin eftir sjálfvirkar innáskiptingar.',
