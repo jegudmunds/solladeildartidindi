@@ -1,6 +1,7 @@
 """Render the dated Opta analysis using Sölladeild scoring weights."""
 from html import escape
 import json
+from datetime import date
 import re
 from pathlib import Path
 
@@ -37,7 +38,15 @@ def table(headings, rows, caption):
 
 
 def build_opta(root, shell):
-    snapshot = json.loads(Path(__file__).with_name('opta-2026-11-28.json').read_text())
+    source = max(Path(__file__).parent.glob('opta-????-??-??.json'))
+    snapshot = json.loads(source.read_text())
+    day = date.fromisoformat(snapshot['date'])
+    months = 'janúar febrúar mars apríl maí júní júlí ágúst september október nóvember desember'.split()
+    updated = f'{day.day}. {months[day.month-1]} {day.year}'
+    through = snapshot['last_completed_fixture']
+    cutoff = (f"Tölurnar ná yfir {snapshot['fixtures_completed']} leiki. Síðasti leikurinn sem telst með "
+              f"var {escape(through['home'])} – {escape(through['away'])} "
+              f"({escape(through['score'].replace(' - ', '–'))}) í {through['round']}. umferð.")
     players = sorted(snapshot['players'], key=lambda p: (-figures(p)[2], p['name']))
     owned = [p for p in players if p['team']]
     cards = []
@@ -56,18 +65,18 @@ def build_opta(root, shell):
         f'<tr><th scope="row">{label(p)}</th><td>{team(p)}</td><td>{p["conceded"]}</td><td>{number(p["prevented"],True)}</td><td><b>{number(p["prevented"] * SAVE_POINTS,True)}</b></td></tr>' for p in keepers], 'Markvarsla')
     base = 'https://www.fotmob.com/en-GB/leagues/47/stats/season/36781/players/'
     content = f"""
-<p class="meta">Opta · Enska úrvalsdeildin 2026–27 · Gögn sótt 28. nóvember 2026</p>
+<p class="meta">Opta · Enska úrvalsdeildin 2026–27 · Gögn sótt {updated}</p>
 <h1>Hverjir fá meira út úr færunum?</h1>
 <p class="lead">Sumir virðast fá stoðsendingu skráða á sig í hvert sinn sem samherji reimar á sig skóna. Aðrir senda mann einan í gegn og fá bara klapp á bakið. Hve miklu munar á stigunum sem leikmenn fengu og þeim sem búast mátti við miðað við færin?</p>
 <div class="cards">{''.join(cards)}</div>
 <section><h2>Mörk og stoðsendingar</h2>
-<p>Tölur um bæði vænt mörk (xG) og væntar stoðsendingar (xA) liggja fyrir hjá {len(owned)} af {snapshot['squad_outfielders']} útileikmönnum Sölladeildarinnar. Í töflunni eru líka {len(players)-len(owned)} leikmenn á lausu. Jákvætt frávik merkir að leikmaður fékk fleiri stig fyrir mörk og stoðsendingar en búast mátti við. Sé frávikið neikvætt fékk hann færri stig.</p>
+<p>{cutoff} Tölur um bæði vænt mörk (xG) og væntar stoðsendingar (xA) liggja fyrir hjá {len(owned)} af {snapshot['squad_outfielders']} útileikmönnum Sölladeildarinnar. Í töflunni eru líka {len(players)-len(owned)} leikmenn á lausu. Jákvætt frávik merkir að leikmaður fékk fleiri stig fyrir mörk og stoðsendingar en búast mátti við. Sé frávikið neikvætt fékk hann færri stig.</p>
 <div class="opta-controls"><label>Leikmannahópur <select id="pool"><option value="owned">Í liðum Sölladeildarinnar</option><option value="free">Á lausu</option><option value="all">Allir í töflunni</option></select></label>
 <label>Röðun <select id="order"><option value="above">Hæsta frávik fyrst</option><option value="below">Lægsta frávik fyrst</option></select></label>
 <label>Leita að leikmanni <input type="search" id="query"></label></div>
 <p id="count" aria-live="polite"></p><div id="attack">{field_table}</div></section>
 <section><h2>Hvað er mark mikils virði?</h2>
-<p>Framherjar og miðjumenn fá níu stig fyrir mark og sex fyrir opinbera stoðsendingu. Varnarmenn fá tíu stig fyrir mark og átta fyrir stoðsendingu. Við reiknum vænt stig á sama hátt en notum xG í stað markafjölda og xA í stað fjölda stoðsendinga. Miðað er við leikstöðu hvers manns eins og hún var skráð á Fantrax 28. nóvember.</p>
+<p>Framherjar og miðjumenn fá níu stig fyrir mark og sex fyrir opinbera stoðsendingu. Varnarmenn fá tíu stig fyrir mark og átta fyrir stoðsendingu. Við reiknum vænt stig á sama hátt en notum xG í stað markafjölda og xA í stað fjölda stoðsendinga. Miðað er við leikstöðu hvers manns eins og hún var skráð á Fantrax {updated}.</p>
 <p>Frávikið ræðst bæði af því hvernig leikmaðurinn nýtir eigin færi og hvernig samherjarnir nýta færin sem hann skapar. Hér teljum við aðeins stig fyrir mörk og opinberar stoðsendingar. Leikmaður fær til dæmis tvö stig fyrir skot á mark og tvö fyrir lykilsendingu þótt ekkert mark verði úr færinu. Þau stig teljast ekki með í töflunni. Sama gildir um sérstakar fantasíustoðsendingar, stig fyrir varnarleik og frádrátt fyrir misnotað víti.</p>
 <p>Eitt mark getur fært leikmann upp um mörg sæti á listanum, einkum ef hann hefur spilað lítið. Opta birtir tölurnar með einum aukastaf og því eru væntu stigin aðeins nálgun.</p></section>
 <section><h2>Hvaða markverðir verja fleiri skot en búast mátti við?</h2><p>Við mat á markvörðum skiptir máli hversu erfitt var að verja skotin. Fyrir hvert skot sem ratar á mark metur Opta líkurnar á að boltinn fari inn. Matið tekur mið af stefnu boltans eftir að skotið ríður af. Ef búast mátti við tíu mörkum en markvörðurinn fékk á sig átta jafngildir það um fjórum aukastigum fyrir vörslur í Sölladeildinni.</p>
