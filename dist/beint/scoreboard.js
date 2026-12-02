@@ -20,6 +20,7 @@ function teamScore(team) {
     const link=element('a');link.href=fantasyTeamPaths[team.name];link.append(label);row.append(link);
   } else row.append(label);
   row.append(element('strong',number(team.adjusted),'total'));
+  if(team.changes.some(change=>change.provisional))row.append(element('small','Áætluð staða','bench-delta'));
   if(team.adjusted!==team.score && !team.officialOnly) {
     const change=team.adjusted-team.score;
     const note=element('small','Fantrax '+number(team.score)+' · bekkur '+(change>0?'+':'')+number(change),'bench-delta');
@@ -33,10 +34,10 @@ function roster(team){
   section.append(element('h3',team.name,'roster-title'));
   const headings=[['Byrjunarlið',team.starters],['Varamenn',team.bench]];
   const swaps=new Map();
-  for(const {out,sub} of team.changes) {
+  for(const {out,sub,provisional} of team.changes) {
     const points=team.bench.find(player=>player.id===sub.id)?.points;
-    swaps.set(out.id,sub.name+' kemur inn'+(points==null?'':' með '+number(points)+' stig'));
-    swaps.set(sub.id,'Inn fyrir '+out.name);
+    swaps.set(out.id,sub.name+(provisional?' kemur inn til bráðabirgða':' kemur inn')+(points==null?'':' með '+number(points)+' stig'));
+    swaps.set(sub.id,(provisional?'Til bráðabirgða fyrir ':'Inn fyrir ')+out.name);
   }
   if(team.officialOnly) section.append(element('p','Hér gildir skráð staða hjá Fantrax.'));
   for(const [name,players] of headings){
@@ -47,13 +48,16 @@ function roster(team){
       const who=element('span',player.name);
       const match=swaps.get(player.id);
       const omitted=player.games===0 && player.squadStatus==='out';
-      const state=omitted?'Utan leikmannahóps':
+      const estimate=player.placeholderReason==='injured'?'Áætlað að hann leiki ekki vegna meiðsla':
+        player.placeholderReason==='noMinutes'?'Hefur enn ekkert leikið með félaginu í deildinni í vetur':null;
+      const state=estimate??(omitted?'Utan leikmannahóps':
         player.squadStatus==='bench' && player.games===0?'Á varamannabekk félagsins':
+        player.squadStatus==='starting' && player.games===0?'Í byrjunarliði félagsins':
         player.phase==='upcoming'?'Leikur fram undan':
         player.games===0 && player.phase==='finished'?'Kom ekki við sögu':
         player.phase==='playing' && player.games===0?'Hefur ekki komið inn á':
-        player.phase==='playing'?'Leikur í gangi':null;
-      if(match||state)who.append(element('small',match && omitted ? state+' · '+match : match||state));
+        player.phase==='playing'?'Leikur í gangi':null);
+      if(match||state)who.append(element('small',match && (omitted||estimate) ? state+' · '+match : match||state));
       line.append(element('span',pos[player.position]??player.position,'pos'),who,
         element('b',player.points==null?'–':number(player.points)));
       if(match)line.classList.add('changed');
@@ -93,7 +97,7 @@ function show(data,stale){
   if(!snapshot||data.updatedAt!==snapshot.updatedAt){draw(data);snapshot=data;}
   get('status').textContent='Síðast uppfært '+localTime(snapshot.updatedAt)+' að íslenskum tíma.';
   const note=get('notice');note.hidden=!stale;
-  if(stale)note.textContent='Ekki tókst að sækja nýjustu stöðu. Hér sést síðasta staðfesta staða. Reynt verður aftur eftir 30 sekúndur.';
+  if(stale)note.textContent='Ekki tókst að sækja nýjustu stöðu. Hér sést síðasta staða sem tókst að sækja. Reynt verður aftur eftir 30 sekúndur.';
 }
 async function refresh(){
   if(loading)return;
