@@ -25,16 +25,55 @@ function renderPlayers(players,end,owners){
     const jumps=list.filter(r=>r.rank<=100 && r.delta>0).sort((a,b)=>b.delta-a.delta || a.rank-b.rank);
     return '<div class="card"><h3>Síðustu '+n+' umferðir</h3><h4>Stigahæstir</h4>'+topList(list.slice(0,5),r=>fmt.format(r.points)+' stig')+'<h4>Mest á uppleið</h4>'+topList(jumps.slice(0,3),r=>movement(r.delta))+'</div>';
   }).join('');
+  let selectedWindow=2;
   function select(n){
+    selectedWindow=n;
     const data=lists.get(n).filter(r=>r.rank<=100);
     el('period').textContent='Listinn nær yfir '+(end-n+1)+'.–'+end+'. umferð. Til samanburðar er miðað við '+(end-n)+'.–'+(end-1)+'. umferð. Allir sem deila 100. sæti komast á listann.';
     el('rankings').innerHTML='<table><thead><tr><th>Sæti</th><th>Leikmaður</th><th>Leikstaða og enskt félag</th><th>Sölladeildarlið</th><th>Stig</th><th>Breyting</th></tr></thead><tbody>'+data.map(r=>'<tr><td>'+r.rank+'</td><th scope="row">'+playerLabel(r.name, r.info.split(' - ').pop()).outerHTML+'</th><td>'+esc(r.info)+'</td><td>'+(owners[r.name] ? fantasyTeamLabel(owners[r.name]).outerHTML : 'Á lausu')+'</td><td>'+fmt.format(r.points)+'</td><td class="'+(r.delta>0?'rise':'fall')+'">'+movement(r.delta)+'</td></tr>').join('')+'</tbody></table>';
     for(const b of el('controls').children)b.setAttribute('aria-pressed',String(+b.value===n));
   }
   for(const n of windows){const b=document.createElement('button');b.value=n;b.textContent=n+' umferðir';b.onclick=()=>select(n);el('controls').append(b);}
-  select(2);
+  select(selectedWindow);
+  return nextOwners=>{owners=nextOwners;select(selectedWindow);};
 }
-function renderTeams(weeks, players, owners){
+function lineupDate(iso) {
+  return new Date(iso).toISOString().slice(0,10).split('-').reverse().join('.');
+}
+
+function freshPitch(template,squad,snapshot) {
+  const pitch=template.content.cloneNode(true);
+  const model=pitch.querySelector('.lineup-player');
+  function token(player) {
+    const node=model.cloneNode(true);
+    const {name,club,position,points}=player;
+    const pointsText=points==null?'—':fmt.format(points);
+    const detail=[name,club,points==null?'Stig óskráð':pointsText+' stig'].filter(Boolean).join(' · ');
+    node.title=detail;
+    const shirt=node.querySelector('.player-shirt');
+    shirt.className='player-shirt kit-'+club+(position==='G'?' keeper':'');
+    if(Object.hasOwn(clubNames,club))shirt.querySelector('img').src='/epl/'+club+'.png';
+    else shirt.querySelector('img').remove();
+    node.querySelector('.visually-hidden').textContent=detail;
+    node.querySelector('.player-short').textContent=name.includes(' ')?name[0]+'. '+name.slice(name.indexOf(' ')+1):name;
+    node.querySelector('.player-tag b').textContent=pointsText;
+    return node;
+  }
+  const starters=squad.filter(p=>!p.bench);
+  const positions=['G','D','M','F'];
+  const groups=positions.map(pos=>starters.filter(p=>p.position===pos));
+  pitch.querySelectorAll('.pitch-line').forEach((line,i)=>line.replaceChildren(...groups[i].map(token)));
+  pitch.querySelector('.bench-row').replaceChildren(...squad.filter(p=>p.bench).map(token));
+  const title=pitch.querySelector('figcaption span');
+  title.replaceChildren(title.querySelector('b'),' · '+groups.slice(1).map(group=>group.length).join('–'));
+  const time=pitch.querySelector('time');
+  time.dateTime=snapshot.updatedAt;
+  time.textContent=lineupDate(snapshot.updatedAt);
+  pitch.querySelector('figcaption small').replaceChildren(snapshot.week+'. umferð · ',time);
+  return pitch;
+}
+
+function renderTeams(weeks,players,owners,updateOwners){
   const names=Object.keys(weeks[0]).sort((a,b)=>a.localeCompare(b,'is'));
   const mean=weeks.map(w=>sum(Object.values(w))/names.length);
   const limit=Math.ceil(Math.max(...weeks.flatMap(Object.values))/25)*25;
@@ -42,6 +81,7 @@ function renderTeams(weeks, players, owners){
   const picker = el('club-picker');
   const narrow = window.matchMedia('(max-width: 640px)');
   let current = names.includes('Berandi') ? 'Berandi' : names[0];
+  let latest=null;
   function drawChart(){
     const name=current, values=weeks.map(w=>w[name]);
     const width=narrow.matches ? 414 : 660;
@@ -55,6 +95,53 @@ function renderTeams(weeks, players, owners){
     values.forEach((v,i)=>chart+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="5" fill="var(--blue)" stroke="#123142" stroke-width="2"><title>'+esc(name)+' · '+(i+1)+'. umferð · '+fmt.format(v)+' stig</title></circle>');
     el('plot').innerHTML='<svg viewBox="0 0 '+width+' 270" role="img" aria-label="'+esc(name)+' · stig liðsins og meðalstig deildarinnar í hverri umferð"><g font-family="Source Sans 3, sans-serif" font-size="15">'+chart+'<text x="39" y="18">Stig</text><text x="'+right+'" y="266" text-anchor="end">Umferð</text></g></svg>';
   }
+  function drawLineup() {
+    const template=templates.get(current), squad=latest?.teams[current];
+    const host=el('selected-pitch');
+    if(template)host.replaceChildren(squad?freshPitch(template,squad,latest):template.content.cloneNode(true));
+    else host.replaceChildren();
+    const roster=squad??players.filter(([name])=>owners[name]===current).map(([name,info])=>{
+      const [position,club]=info.split(' - ');
+      return {name,position,club};
+    });
+    const rows=roster.map(p=>{
+      const row=document.createElement('tr');
+      row.insertCell().append(playerLabel(p.name,p.club));
+      row.insertCell().textContent=[p.position,p.club].filter(Boolean).join(' - ');
+      return row;
+    });
+    el('roster').replaceChildren(...rows);
+  }
+  let loading=false;
+  const refresh=el('refresh-lineup'), status=el('lineup-status');
+  function showRefreshStatus(failed) {
+    const time=latest?lineupDate(latest.updatedAt)+' kl. '+new Date(latest.updatedAt).toISOString().slice(11,16):'';
+    if(failed)status.textContent='Ekki tókst að uppfæra. '+(time?'Síðast uppfært '+time+'.':'Síðasta vistaða uppstillingin er sýnd.');
+    else status.textContent='Síðast uppfært '+time+'.';
+  }
+  async function refreshLineups(force=false) {
+    if(loading)return;
+    loading=refresh.disabled=true;
+    status.textContent='Sæki uppstillingar…';
+    try {
+      const url='/api/uppstillingar'+(force?'?refresh=1':'');
+      const response=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(30000)});
+      if(!response.ok)throw Error('Lineups unavailable');
+      const value=await response.json();
+      if(!Number.isInteger(value.week)||!Number.isFinite(Date.parse(value.updatedAt))||
+        !names.every(n=>Array.isArray(value.teams?.[n])))throw Error('Incomplete lineups');
+      if(!latest||value.updatedAt>=latest.updatedAt) {
+        latest=value;
+        drawLineup();
+        updateOwners(Object.fromEntries(Object.entries(value.teams).flatMap(([name,roster])=>roster.map(p=>[p.name,name]))));
+      }
+      showRefreshStatus(value.stale===true);
+    } catch {showRefreshStatus(true);}
+    finally {loading=refresh.disabled=false;}
+  }
+  refresh.addEventListener('click',()=>refreshLineups(true));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLineups();});
+  setInterval(()=>{if(!document.hidden)refreshLineups();},300000);
   function selectTeam(name) {
     current=name;
     const label = fantasyTeamLabel(name);
@@ -63,19 +150,11 @@ function renderTeams(weeks, players, owners){
     profile.append(label);
     el('club-title').replaceChildren(profile);
     el('teamKey').textContent = name;
-    const template = templates.get(name);
-    el('selected-pitch').replaceChildren(...(template ? [template.content.cloneNode(true)] : []));
+    drawLineup();
     const scores = weeks.map(w => w[name]);
     const best = Math.max(...scores);
     const metrics = [['Síðasta umferð', scores.at(-1)], ['Meðalstig í umferð', sum(scores)/scores.length], ['Flest stig í umferð', best]];
     el('team-summary').innerHTML = metrics.map(([title,value]) => '<div><dt>'+title+'</dt><dd>'+fmt.format(value)+'</dd></div>').join('');
-    const rows = players.filter(([player]) => owners[player]===name).map(([player,info]) => {
-      const row=document.createElement('tr');
-      row.insertCell().append(playerLabel(player,info.split(' - ').pop()));
-      row.insertCell().textContent=info;
-      return row;
-    });
-    el('roster').replaceChildren(...rows);
     for (const button of picker.children) button.setAttribute('aria-pressed',String(button.value===name));
     drawChart();
   }
@@ -89,6 +168,7 @@ function renderTeams(weeks, players, owners){
   }
   narrow.addEventListener('change',drawChart);
   selectTeam(current);
+  refreshLineups();
   const allplay=names.map(name=>{
     const points=weeks.map(week=>names.filter(n=>n!==name).reduce((total,n)=>
       total+(week[name]>week[n]?3:Number(week[name]===week[n])),0));
@@ -102,6 +182,7 @@ function renderTeams(weeks, players, owners){
   el('scores').innerHTML='<table><thead><tr><th>Lið / umferð</th>'+weeks.map((_,i)=>'<th>'+(i+1)+'</th>').join('')+'</tr></thead><tbody>'+names.map(n=>'<tr><th>'+fantasyTeamLabel(n).outerHTML+'</th>'+weeks.map(w=>'<td>'+fmt.format(w[n])+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
 }
 fetch('gogn.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(d=>{
-  renderTeams(d.teams,d.players,d.owners);renderPlayers(d.players,d.teams.length,d.owners);
+  const updateOwners=renderPlayers(d.players,d.teams.length,d.owners);
+  renderTeams(d.teams,d.players,d.owners,updateOwners);
   el('status').textContent='2026–27 · Að lokinni '+d.teams.length+'. umferð · '+d.players.length+(d.players.length%10===1 && d.players.length%100!==11 ? ' leikmaður' : ' leikmenn');
 }).catch(()=>{el('status').textContent='Ekki tókst að sækja tölurnar. Prófaðu að endurhlaða síðuna.';});
