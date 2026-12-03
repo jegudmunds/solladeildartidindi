@@ -1,3 +1,5 @@
+import {matchMarkers,statusKinds} from './match-status.js';
+
 const get=id=>document.getElementById(id);
 const number=value=>String(Math.round(value*100)/100).replace('.',',').replace('-','−');
 const months=['janúar','febrúar','mars','apríl','maí','júní','júlí','ágúst','september','október','nóvember','desember'];
@@ -33,18 +35,46 @@ const teamSlug=team=>fantasyTeamPaths[team.name]?.split('/')[2]||team.id;
 const pointLabel=p=>p.points==null?'Stig óskráð':number(p.points)+' stig';
 const shortName=name=>name.includes(' ')?name[0]+'. '+name.slice(name.indexOf(' ')+1):name;
 
-function playerState(p) {
+function availability(p) {
   if(p.placeholderReason==='injured')return 'Áætlað að hann leiki ekki vegna meiðsla.';
   if(p.placeholderReason==='noMinutes')return 'Hefur enn ekkert leikið með félaginu í deildinni í vetur.';
   if(p.games===0) {
     if(p.squadStatus==='out')return 'Utan leikmannahóps.';
     if(p.squadStatus==='bench')return 'Á varamannabekk félagsins.';
     if(p.squadStatus==='starting')return 'Í byrjunarliði félagsins.';
-    if(p.phase==='finished')return 'Kom ekki við sögu.';
-    if(p.phase==='playing')return 'Hefur ekki komið inn á.';
+    if(p.phase==='playing')return 'Hefur ekki komið við sögu í umferðinni.';
   }
-  if(p.phase==='upcoming')return 'Leikur fram undan.';
-  return p.phase==='playing'?'Leikur í gangi.':'';
+  return '';
+}
+
+function playerState(p) {
+  const details=matchMarkers(p).map(key=>statusKinds[key].detail);
+  if(p.phase==='finished')details.unshift('Félagið hefur lokið leik í umferðinni.');
+  details.push(availability(p));
+  return details.filter(Boolean).join(' ');
+}
+
+function matchIcon(key) {
+  const icon=element('span',statusKinds[key].symbol,'match-icon status-'+key);
+  icon.setAttribute('aria-hidden','true');
+  return icon;
+}
+
+function matchLegend(pair) {
+  const legend=element('ul',null,'match-status-key');
+  legend.setAttribute('aria-label','Skýringar á leiktáknum');
+  const keys=new Set(['upcoming','playing','played','unused']);
+  for(const team of [pair.home,pair.away]) {
+    for(const player of [...team.starters,...team.bench]) {
+      for(const key of matchMarkers(player))keys.add(key);
+    }
+  }
+  for(const key of keys) {
+    const entry=element('li');
+    entry.append(matchIcon(key),statusKinds[key].label);
+    legend.append(entry);
+  }
+  return legend;
 }
 
 function changeFor(team,p) {
@@ -97,6 +127,11 @@ function playerToken(team,p) {
     badge.addEventListener('error',()=>badge.remove(),{once:true});
     shirt.append(badge);
   }
+  const markers=matchMarkers(p);
+  const marks=element('span',null,'shirt-status');
+  for(const key of markers)marks.append(matchIcon(key));
+  shirt.append(marks);
+  button.dataset.matchStatus=markers[0];
   if(change) {
     const incoming=change.sub.id===p.id;
     button.classList.add(incoming?'sub-in':'sub-out');
@@ -147,7 +182,7 @@ function teamBoard(team) {
       const out=element('span');out.append(arrow(false),'Út · '+change.out.name);
       const sub=element('span');sub.append(arrow(true),'Inn · '+change.sub.name+(incoming?.points==null?'':' · '+pointLabel(incoming)));
       row.append(out,sub);
-      if(change.provisional)row.append(element('small','Áætluð skipting'+(outgoing?' · '+playerState(outgoing):'')));
+      if(change.provisional)row.append(element('small','Áætluð skipting'+(outgoing?' · '+availability(outgoing):'')));
       list.append(row);
     }
     section.append(element('h3','Skiptingar','unit-heading'),list);
@@ -177,7 +212,7 @@ function draw(data) {
   const match=element('article',null,'match-pitches');
   match.setAttribute('aria-label',selected.home.name+' gegn '+selected.away.name);
   for(const team of [selected.home,selected.away])match.append(teamBoard(team));
-  get('matches').replaceChildren(match);
+  get('matches').replaceChildren(matchLegend(selected),match);
   if(get('player-info').open) {
     const team=[selected.home,selected.away].find(t=>[...t.starters,...t.bench].some(p=>p.id===inspected));
     if(team)showPlayer(team,[...team.starters,...team.bench].find(p=>p.id===inspected));

@@ -86,3 +86,39 @@
   .score-page.wrap {padding-inline:.55rem}
   .fixture-link {padding:.45rem}
 }
+
+.match-status-key {
+  display:flex;align-items:center;flex-wrap:wrap;gap:.35rem 1rem;
+  list-style:none;margin:-.55rem 0 .8rem;padding:0;color:#27414b;
+  font-size:.88rem;line-height:1.2;
+}
+.match-status-key li {display:inline-flex;align-items:center;gap:.32rem}
+.match-icon {
+  box-sizing:border-box;position:relative;display:inline-grid;place-items:center;flex:none;
+  width:1.18rem;height:1.18rem;border:1px solid currentColor;border-radius:.28rem;
+  font:700 .86rem/1 Arial,sans-serif;
+}
+.status-upcoming {border-radius:50%;color:white;background:#245b91}
+.status-upcoming::before {
+  content:"";box-sizing:border-box;width:33%;height:36%;
+  border-left:1.8px solid;border-bottom:1.8px solid;transform:translate(15%,-13%);
+}
+.status-playing {background:#ffda75;color:#593500}
+.status-playing::before {
+  content:"";width:0;height:0;margin-left:.08rem;border-block:.25rem solid transparent;
+  border-left:.4rem solid currentColor;
+}
+.status-played {background:#e5eee9;color:#214b3b}
+.status-unused,.status-unknown,.status-finished {background:#f4f3f1;color:#4d5659}
+.status-unused {border-style:dashed}
+.status-finished {font-size:.62rem}
+.shirt-status {
+  position:absolute;top:0;left:-.26rem;display:flex;flex-direction:column;align-items:center;
+  pointer-events:none;gap:1px;
+}
+.shirt-status .match-icon {box-shadow:0 0 0 1px #fff,0 1px 3px #1236}
+.pitch-player[data-match-status="upcoming"] .player-short {font-weight:750}
+.pitch-player[data-match-status="upcoming"]:not(.sub-in,.sub-out) .player-tag {background:#20527b;color:white}
+.pitch-player[data-match-status="upcoming"]:not(.sub-in,.sub-out) .player-short {background:#dceeff;color:#113557}
+.pitch-player[data-match-status="unused"] :is(.shirt-body,.player-shirt img) {filter:grayscale(1);opacity:.55}
+@media(max-width:740px) {.match-status-key {margin:0 0 .7rem;column-gap:.7rem}}
