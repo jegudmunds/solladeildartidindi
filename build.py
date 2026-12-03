@@ -73,20 +73,32 @@ recap_page = html.replace(f"<article>{article}</article>", recap.replace("{headl
 (recap_dir / "index.html").write_text(recap_page.replace("Dagskráin fyrir dóm ·", recap_title + " ·", 1)
                                       .replace(schedule_description, recap_lead, 1))
 
+round13_slug = "frettir/savio-i-ulpunni"
+round13_title = "Maður kvöldsins má helst ekki spila"
+round13 = Path(__file__).with_name("umferd-13-fyrir-lokaleik.html").read_text()
+round13_lead = round13.split('<p class="lead">', 1)[1].split("</p>", 1)[0]
+round13_dir = root / round13_slug
+round13_dir.mkdir(parents=True, exist_ok=True)
+round13_story = round13.replace("{headline}", f"<h1>{round13_title}</h1>")
+round13_page = html.replace(f"<article>{article}</article>", round13_story)
+(round13_dir / "index.html").write_text(round13_page.replace("Dagskráin fyrir dóm ·", round13_title + " ·", 1)
+                                        .replace(schedule_description, round13_lead, 1))
+
 def teaser(story, slug, title, heading):
     intro = story.split('</p>', 1)[0] + '</p></article>'
     return intro.replace('{headline}', f'<{heading}><a href="/{slug}/">{title}</a></{heading}>')
 
-latest = teaser(recap, recap_slug, recap_title, "h1").replace("</article>",
-    f'<p><a href="/{recap_slug}/">Lestu uppgjörið og sjáðu öll úrslitin</a></p></article>')
+latest = teaser(round13, round13_slug, round13_title, "h1").replace("</article>",
+    f'<p><a href="/{round13_slug}/">Lestu stöðuna fyrir lokaleikinn</a></p></article>')
+recap_intro = teaser(recap, recap_slug, recap_title, "h2")
 weekend_intro = teaser(weekend, weekend_slug, weekend_title, "h2")
 schedule_intro = (f'<article class="season-opener"><div class="meta"><strong>GREINING</strong>'
                   f'<time datetime="2026-11-28">28. nóvember 2026</time></div>'
                   f'<h2><a href="/{post}/">Dagskráin fyrir dóm</a></h2>'
                   f'<p>{schedule_description}</p></article>')
-front = html.replace(f"<article>{article}</article>", latest + weekend_intro + schedule_intro + older_stories)
+front = html.replace(f"<article>{article}</article>", latest + recap_intro + weekend_intro + schedule_intro + older_stories)
 front = front.replace("<title>Dagskráin fyrir dóm · Sölladeildartíðindi</title>", "<title>Sölladeildartíðindi</title>")
-(root/"index.html").write_text(front.replace(schedule_description, recap_lead, 1))
+(root/"index.html").write_text(front.replace(schedule_description, round13_lead, 1))
 opener_directory = root / opener_slug
 opener_directory.mkdir(parents=True, exist_ok=True)
 opener_page = html.replace(f"<article>{article}</article>", opener.replace('{headline}', f'<h1>{opener_title}</h1>'))
