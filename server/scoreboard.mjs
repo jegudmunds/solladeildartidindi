@@ -183,13 +183,59 @@ async function seasonAppearances(teams,period,now) {
   return games;
 }
 
-export async function fetchScores(now=Date.now()) {
+async function leagueCalendar(now) {
   if(!calendar || now>=calendarUntil) {
     const info=await network(ORIGIN+'/fxea/general/getLeagueInfo?leagueId='+LEAGUE);
     if(!info.scoringPeriods?.length||!info.teamInfo)throw Error('Missing league calendar');
-    calendar={periods:info.scoringPeriods,teams:Object.keys(info.teamInfo)};
+    calendar={periods:info.scoringPeriods,teams:Object.keys(info.teamInfo),teamInfo:info.teamInfo};
     calendarUntil=now+6*60*60*1000;
   }
+  return calendar;
+}
+
+export function parseLineups(responses,teamInfo,week,updatedAt) {
+  const teams={},seen=new Set();
+  const ids=Object.keys(teamInfo);
+  if(!Number.isInteger(week)||week<1||responses.length!==ids.length||!ids.length)
+    throw Error('Incomplete roster batch');
+  for(const [i,response] of responses.entries()) {
+    const data=response.data,sel=data?.displayedSelections;
+    if(sel?.displayedPeriod!==week||sel.displayedFantasyTeamId!==ids[i]||
+      sel.displayedSeasonOrProjection?.code!=='SEASON_926_YEAR_TO_DATE'||!data.tables?.length)
+      throw Error('Unexpected lineup response');
+    const squad=[];
+    for(const table of data.tables) {
+      const idx=table.header.cells.findIndex(c=>c.shortName==='FPts');
+      if(idx<0||!Array.isArray(table.rows))throw Error('Missing season points');
+      for(const row of table.rows) {
+        const p=row.scorer;
+        if(!p)continue; // vacant slots
+        const position=positions[row.posId]??p.posShortNames;
+        if(!p.scorerId||!p.name||seen.has(p.scorerId)||!['1','2'].includes(row.statusId)||
+          !['G','D','M','F'].includes(position))throw Error('Invalid roster entry');
+        seen.add(p.scorerId);
+        const cell=row.cells[idx]?.content;
+        const points=cell==null||['','-','–','—'].includes(cell)?null:Number(cell);
+        if(points!==null&&!Number.isFinite(points))throw Error('Invalid season points');
+        squad.push({id:p.scorerId,name:p.name,position,club:p.teamShortName??'',bench:row.statusId==='2',points});
+      }
+    }
+    teams[teamInfo[ids[i]].name]=squad;
+  }
+  if(!seen.size)throw Error('Empty league rosters');
+  return {week,updatedAt,teams};
+}
+
+export async function fetchLineups(now=Date.now()) {
+  const league=await leagueCalendar(now);
+  // Individual teams can default to the following round before this gameweek ends.
+  const week=currentPeriod(league.periods,now);
+  const responses=await rpc(rosterMessages(league.teams,week,'YEAR_TO_DATE'));
+  return parseLineups(responses,league.teamInfo,week,new Date(now).toISOString());
+}
+
+export async function fetchScores(now=Date.now()) {
+  await leagueCalendar(now);
   const period=currentPeriod(calendar.periods,now);
   const [live,rosters,seasonGames]=await Promise.all([
     rpc([liveMessage(period)]),rpc(rosterMessages(calendar.teams,period,'BY_PERIOD')),
