@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {fetchMatchday,playerDirectory,teamSheet,zeroMinutesAtClub} from '../server/matchday.mjs';
-import {applyBench,currentPeriod,readScores} from '../server/scoreboard.mjs';
+import {appearances,applyBench,currentPeriod,readScores} from '../server/scoreboard.mjs';
 
 const p=(id,position,games,points,phase='finished')=>({id,name:id,position,games,points,phase,hasStartedFixture:phase!=='upcoming'});
 const total=(starters,bench,score=0)=>applyBench({starters,bench,score});
@@ -158,7 +158,10 @@ test('injury must apply to the fixture and only verified zero club minutes count
     return {history:[{fixture:2,was_home:true,opponent_team:4,minutes:90}]};
   };
   const schedule=new Map([['ARS',new Map([[3,{date:'2026-12-03',state:'1'}],[4,{date:'2026-12-05',state:'1'}]])]]);
-  const {reasons}=await fetchMatchday(schedule,now,network,candidates);
+  const extra=['Reiss Elliot-Parris','Other Academy Player','Already Featured','Missing History']
+    .map((name,i)=>({name,teamShortName:'ARS',scorerId:'academy'+i}));
+  const seasonGames=new Map([['academy0',0],['academy1',0],['academy2',1],['3',0]]);
+  const {reasons}=await fetchMatchday(schedule,now,network,[...candidates,...extra],seasonGames);
   const reason=(day,p)=>reasons.get(day+'/ARS/'+p);
   assert.equal(reason('2026-12-03',1),'noMinutes');
   assert.equal(reason('2026-12-03',2),'injured');
@@ -167,4 +170,37 @@ test('injury must apply to the fixture and only verified zero club minutes count
   assert.equal(reason('2026-12-03',5),'noMinutes'); // minutes at his former club only
   assert.equal(reason('2026-12-03',6),undefined);
   assert.equal(reason('2026-12-05',6),'injured');
+  for(const date of ['2026-12-03','2026-12-05']) {
+    assert.equal(reason(date,'academy0'),'noMinutes');
+    assert.equal(reason(date,'academy1'),'noMinutes');
+    assert.equal(reason(date,'academy2'),undefined);
+    assert.equal(reason(date,'academy3'),undefined);
+    assert.equal(reason(date,3),undefined); // an actual appearance overrides a conflicting zero
+  }
+});
+
+test('year-to-date appearances use the GP column, distinguish missing stats, and validate the season',()=>{
+  const selection={displayedPeriod:13,displayedSeasonOrProjection:{code:'SEASON_926_YEAR_TO_DATE',timeframeTypeCode:'YEAR_TO_DATE'}};
+  const row=(id,games)=>({scorer:{scorerId:id},cells:[{content:'0'},{content:games}]});
+  const data={displayedSelections:selection,tables:[{header:{cells:[{shortName:'FPts'},{shortName:'GP'}]},
+    rows:[row('078qj','0'),row('zero-points','2'),row('unknown','–')]}]};
+  const games=appearances([{data}],13,'YEAR_TO_DATE');
+  assert.equal(games.get('078qj'),0);
+  assert.equal(games.get('zero-points'),2);
+  assert.equal(games.has('unknown'),false);
+  assert.throws(()=>appearances([{data}],13,'BY_PERIOD'));
+  selection.displayedSeasonOrProjection.code='SEASON_OLD_YEAR_TO_DATE';
+  assert.throws(()=>appearances([{data}],13,'YEAR_TO_DATE'));
+});
+
+test('a debutant missing from FPL can still be named on the official sheet',()=>{
+  const club=playerDirectory({teams:[{id:1,short_name:'TOT',code:6}],elements:[]}).get(1);
+  const player={id:'321',firstName:'Reiss',lastName:'Elliot-Parris',position:'Substitute'};
+  const scorer={scorerId:'078qj',name:'Reiss Elliot-Parris'};
+  const side={teamId:'6',formation:{lineup:[],subs:['321']},players:[player]};
+  assert.equal(teamSheet(side,club)(scorer),'bench');
+  player.position='Forward';
+  assert.equal(teamSheet(side,club)(scorer),'starting');
+  side.players.push({...player,id:'555'});
+  assert.equal(teamSheet(side,club)(scorer),null);
 });
