@@ -51,10 +51,16 @@ function playerId(scorer,team) {
 
 export function teamSheet(side,team) {
   if(String(side?.teamId)!==team.opta || !side.formation || !Array.isArray(side.players))return null;
-  const named=new Map();
+  const named=new Map(),sheetNames=new Map();
   for(const p of side.players) {
     if(!p.id || !['Goalkeeper','Defender','Midfielder','Forward','Substitute'].includes(p.position))return null;
-    named.set(String(p.id),p.position==='Substitute'?'bench':'starting');
+    const id=String(p.id);
+    named.set(id,p.position==='Substitute'?'bench':'starting');
+    if(p.firstName && p.lastName) {
+      const name=normalized(p.firstName+' '+p.lastName);
+      if(!sheetNames.has(name))sheetNames.set(name,new Set());
+      sheetNames.get(name).add(id);
+    }
   }
   // The formation lists every named substitute, including when a club names
   // fewer than nine. Check it against the published player list before
@@ -68,7 +74,13 @@ export function teamSheet(side,team) {
     starters.every(id=>named.get(id)==='starting') && bench.every(id=>named.get(id)==='bench');
   return scorer=>{
     const id=playerId(scorer,team);
-    if(!id)return null;
+    if(!id) {
+      // Academy players can appear on an official team sheet before FPL lists them.
+      const names=[scorer.name,scorer.urlName].filter(Boolean).map(normalized);
+      if(names.some(name=>team.names.has(name)))return null; // unresolved directory names are ambiguous
+      const ids=new Set(names.flatMap(name=>[...(sheetNames.get(name)??[])]));
+      return ids.size===1?named.get([...ids][0]):null;
+    }
     return named.get(id)??(complete?'out':null);
   };
 }
@@ -111,7 +123,7 @@ async function neverPlayed(player,teamId,seasonStart,fixturesById,now,network) {
 let directoryCache,fixtureCachePL;
 const sheetCache=new Map();
 
-export async function fetchMatchday(schedule,now,network,candidates=[]) {
+export async function fetchMatchday(schedule,now,network,candidates=[],seasonGames=new Map()) {
   const needed=new Set();
   for(const [club,fixtures] of schedule) {
     for(const {date,state} of fixtures.values()) {
@@ -190,7 +202,13 @@ export async function fetchMatchday(schedule,now,network,candidates=[]) {
         dated.get(other.date+'/'+club)?.f.event===f.event);
       let reason=null;
       if (fantraxOut || (firstInRound && player?.status==='i' && chance===0)) reason='injured';
-      else if (player && played.has(teamId) && !appeared.has(teamId+'/'+player.id) && await neverPlayed(player,teamId,seasonStart,fixturesById,now,network)) reason='noMinutes';
+      else if (played.has(teamId) && !appeared.has(teamId+'/'+player?.id)) {
+        // Fantrax tracks season appearances by scorer ID even for players outside FPL.
+        const noMinutes=Number.isInteger(player?.minutes)
+          ? await neverPlayed(player,teamId,seasonStart,fixturesById,now,network)
+          : seasonGames.get(scorer.scorerId)===0;
+        if(noMinutes)reason='noMinutes';
+      }
       if (reason) reasons.set(key+'/'+scorer.scorerId,reason);
     }
   }));

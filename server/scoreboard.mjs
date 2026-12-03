@@ -40,12 +40,13 @@ export function applyBench(team) {
   return {...team,adjusted:officialOnly?team.score:adjusted,changes:officialOnly?[]:changes,officialOnly};
 }
 
-function appearances(responses,period) {
+export function appearances(responses,period,timeframe='BY_PERIOD') {
   const result=new Map();
   for(const response of responses) {
     const data=response.data;
-    if(data?.displayedSelections?.displayedPeriod!==period ||
-       data.displayedSelections.displayedSeasonOrProjection?.timeframeTypeCode!=='BY_PERIOD')
+    const selection=data?.displayedSelections;
+    if(selection?.displayedPeriod!==period || selection.displayedSeasonOrProjection?.timeframeTypeCode!==timeframe ||
+       (timeframe==='YEAR_TO_DATE' && selection.displayedSeasonOrProjection.code!=='SEASON_926_YEAR_TO_DATE'))
       throw Error('Unexpected roster period');
     for(const table of data.tables) {
       const index=table.header.cells.findIndex(c=>c.shortName==='GP');
@@ -165,6 +166,23 @@ async function weekFixtures(data,week,now) {
   return fixtureCache.days;
 }
 
+function rosterMessages(teams,period,timeframe) {
+  return teams.map(teamId=>({method:'getTeamRosterInfo',data:{
+    leagueId:LEAGUE,teamId,period:String(period),view:'STATS',statsType:'1',
+    seasonOrProjection:'SEASON_926_'+timeframe,timeframeTypeCode:timeframe,
+    ...(timeframe==='BY_PERIOD'?{scoringPeriod:String(period)}:{})
+  }}));
+}
+
+let seasonCache;
+async function seasonAppearances(teams,period,now) {
+  if(seasonCache?.period===period && now<seasonCache.until)return seasonCache.games;
+  const responses=await rpc(rosterMessages(teams,period,'YEAR_TO_DATE'));
+  const games=appearances(responses,period,'YEAR_TO_DATE');
+  seasonCache={period,until:now+300000,games};
+  return games;
+}
+
 export async function fetchScores(now=Date.now()) {
   if(!calendar || now>=calendarUntil) {
     const info=await network(ORIGIN+'/fxea/general/getLeagueInfo?leagueId='+LEAGUE);
@@ -173,16 +191,16 @@ export async function fetchScores(now=Date.now()) {
     calendarUntil=now+6*60*60*1000;
   }
   const period=currentPeriod(calendar.periods,now);
-  const [live,rosters]=await Promise.all([rpc([liveMessage(period)]),rpc(calendar.teams.map(teamId=>({
-    method:'getTeamRosterInfo',data:{leagueId:LEAGUE,teamId,period:String(period),view:'STATS',statsType:'1',
-      seasonOrProjection:'SEASON_926_BY_PERIOD',timeframeTypeCode:'BY_PERIOD',scoringPeriod:String(period)}
-  })))]);
+  const [live,rosters,seasonGames]=await Promise.all([
+    rpc([liveMessage(period)]),rpc(rosterMessages(calendar.teams,period,'BY_PERIOD')),
+    seasonAppearances(calendar.teams,period,now).catch(()=>new Map())
+  ]);
   const data=live[0].data;
   const days=await weekFixtures(data,calendar.periods.find(w=>w.number===period),now);
   const schedule=clubSchedule(data,days);
   const games=appearances(rosters,period);
   const candidates=Object.values(data.scorerMap.ACTIVE).flatMap(team=>Object.values(team).flat())
     .map(row=>row.scorer).filter(scorer=>games.get(scorer.scorerId)===0);
-  const {sheets,reasons}=await fetchMatchday(schedule,now,network,candidates);
+  const {sheets,reasons}=await fetchMatchday(schedule,now,network,candidates,seasonGames);
   return readScores(data,period,new Date().toISOString(),rosters,days,sheets,schedule,reasons,games);
 }
