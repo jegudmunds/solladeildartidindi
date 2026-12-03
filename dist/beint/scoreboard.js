@@ -23,7 +23,7 @@ function teamScore(team) {
   if(team.changes.some(change=>change.provisional))row.append(element('small','Áætluð staða','bench-delta'));
   if(team.adjusted!==team.score && !team.officialOnly) {
     const change=team.adjusted-team.score;
-    const note=element('small','Fantrax '+number(team.score)+' · bekkur '+(change>0?'+':'')+number(change),'bench-delta');
+    const note=element('small','byrjunarlið '+number(team.score)+' · bekkur '+(change>0?'+':'')+number(change),'bench-delta');
     row.append(note);
   }
   return row;
@@ -152,7 +152,7 @@ function teamBoard(team) {
     }
     section.append(element('h3','Skiptingar','unit-heading'),list);
   }
-  if(team.officialOnly)section.append(element('p','Hér gildir skráð staða hjá Fantrax.'));
+  if(team.officialOnly)section.append(element('p','Hér gildir skráð staða leiksins.'));
   return section;
 }
 
@@ -229,7 +229,7 @@ async function initial(){
     const seed=await loadJson('/beint/sidasta.json');
     if(!snapshot || seed.updatedAt>snapshot.updatedAt)show(seed,true);
   }catch{}
-  if(snapshot)get('notice').textContent='Sæki nýjustu stöðu hjá Fantrax…';
+  if(snapshot)get('notice').textContent='Sæki nýjustu stöðu…';
   await refresh();
 }
 initial();
