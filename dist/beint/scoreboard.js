@@ -28,7 +28,6 @@ function teamScore(team) {
   }
   return row;
 }
-const pos={G:'MV',D:'V',M:'M',F:'S'};
 function roster(team){
   const section=element('section');
   section.append(element('h3',team.name,'roster-title'));
@@ -36,8 +35,14 @@ function roster(team){
   const swaps=new Map();
   for(const {out,sub,provisional} of team.changes) {
     const points=team.bench.find(player=>player.id===sub.id)?.points;
-    swaps.set(out.id,sub.name+(provisional?' kemur inn til bráðabirgða':' kemur inn')+(points==null?'':' með '+number(points)+' stig'));
-    swaps.set(sub.id,(provisional?'Til bráðabirgða fyrir ':'Inn fyrir ')+out.name);
+    swaps.set(out.id,{
+      direction:'out',
+      note:'Út · '+sub.name+(provisional?' kemur inn til bráðabirgða':' kemur inn')+(points==null?'':' með '+number(points)+' stig')
+    });
+    swaps.set(sub.id,{
+      direction:'in',
+      note:(provisional?'Inn til bráðabirgða fyrir ':'Inn fyrir ')+out.name
+    });
   }
   if(team.officialOnly) section.append(element('p','Hér gildir skráð staða hjá Fantrax.'));
   for(const [name,players] of headings){
@@ -46,7 +51,7 @@ function roster(team){
     for(const player of players){
       const line=element('li');
       const who=element('span',player.name);
-      const match=swaps.get(player.id);
+      const swap=swaps.get(player.id);
       const omitted=player.games===0 && player.squadStatus==='out';
       const estimate=player.placeholderReason==='injured'?'Áætlað að hann leiki ekki vegna meiðsla':
         player.placeholderReason==='noMinutes'?'Hefur enn ekkert leikið með félaginu í deildinni í vetur':null;
@@ -57,10 +62,14 @@ function roster(team){
         player.games===0 && player.phase==='finished'?'Kom ekki við sögu':
         player.phase==='playing' && player.games===0?'Hefur ekki komið inn á':
         player.phase==='playing'?'Leikur í gangi':null);
-      if(match||state)who.append(element('small',match && (omitted||estimate) ? state+' · '+match : match||state));
-      line.append(element('span',pos[player.position]??player.position,'pos'),who,
+      if(swap){
+        line.classList.add('sub-'+swap.direction);
+        who.append(element('small',(omitted||estimate) ? swap.note+' · '+state : swap.note));
+      }else if(state){
+        who.append(element('small',state));
+      }
+      line.append(element('span',player.position,'pos'),who,
         element('b',player.points==null?'–':number(player.points)));
-      if(match)line.classList.add('changed');
       list.append(line);
     }
     section.append(list);

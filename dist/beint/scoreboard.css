@@ -27,6 +27,9 @@
 @media(max-width:760px){#matches{grid-template-columns:1fr;gap:.9rem}}
 
 .bench-delta{grid-column:1/-1;text-align:right;font-size:.85rem;color:#345571}
-.score-page li.changed{border-left:3px solid #559bd1;padding-left:.35rem;background:#edf5fb}
+.score-page li.sub-out{color:#8c2231;background:#fff1f2}
+.score-page li.sub-in{color:#16603b;background:#edf8f0}
+.score-page li:is(.sub-out,.sub-in){border-left:3px solid currentColor;padding-left:.35rem}
+.score-page li:is(.sub-out,.sub-in) :is(.pos,small){color:inherit}
 .score-page .rule{margin-top:1.3rem}
 .rule p{margin:.55rem 0;max-width:75ch}
