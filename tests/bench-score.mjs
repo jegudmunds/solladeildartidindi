@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {fetchMatchday,playerDirectory,teamSheet,zeroMinutesAtClub} from '../server/matchday.mjs';
-import {appearances,applyBench,currentPeriod,readScores} from '../server/scoreboard.mjs';
+import {appearances,applyBench,currentPeriod,parseLineups,readScores} from '../server/scoreboard.mjs';
 
 const p=(id,position,games,points,phase='finished')=>({id,name:id,position,games,points,phase,hasStartedFixture:phase!=='upcoming'});
 const total=(starters,bench,score=0)=>applyBench({starters,bench,score});
@@ -203,4 +203,22 @@ test('a debutant missing from FPL can still be named on the official sheet',()=>
   assert.equal(teamSheet(side,club)(scorer),'starting');
   side.players.push({...player,id:'555'});
   assert.equal(teamSheet(side,club)(scorer),null);
+});
+
+test('statistics lineups use roster slots and year-to-date points for one league-wide period',()=>{
+  const teamInfo={one:{name:'One'},two:{name:'Two'}};
+  const row=(id,statusId,points)=>({scorer:{scorerId:id,name:id,teamShortName:'TOT',posShortNames:'D'},posId:'703',statusId,cells:[{content:'0'},{content:points}]});
+  const team=(id,rows)=>({data:{displayedSelections:{displayedFantasyTeamId:id,displayedPeriod:13,
+    displayedSeasonOrProjection:{code:'SEASON_926_YEAR_TO_DATE'}},
+    tables:[{header:{cells:[{shortName:'GP'},{shortName:'FPts'}]},rows}]}});
+  const batches=[team('one',[row('active','1','-2.5'),{},row('reserve','2','0')]),team('two',[row('other','1','–')])];
+  const parse=()=>parseLineups(batches,teamInfo,13,'2026-12-03T09:00:00Z');
+  const squads=parse().teams;
+  assert.deepEqual(squads.One.map(p=>[p.id,p.bench,p.points]),[['active',false,-2.5],['reserve',true,0]]);
+  assert.equal(squads.Two[0].points,null);
+  batches[1].data.displayedSelections.displayedPeriod=14;
+  assert.throws(parse);
+  batches[1].data.displayedSelections.displayedPeriod=13;
+  batches[1].data.tables[0].rows.push(row('active','1','12'));
+  assert.throws(parse);
 });
