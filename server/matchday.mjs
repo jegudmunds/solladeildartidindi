@@ -196,12 +196,17 @@ export async function fetchMatchday(schedule,now,network,candidates=[],seasonGam
         event?.is_next?player?.chance_of_playing_next_round:null;
       // The Fantrax icon explicitly covers the next match only. During a
       // double gameweek it cannot rule the player out of both fixtures.
-      const fantraxOut=remaining.length===1 && state==='1' && Date.parse(f.kickoff_time)>now &&
-        scorer.icons?.some(i=>String(i.typeId)==='30' && /\bout for (?:the )?next game\b/i.test(i.tooltip));
+      const nextMatch=remaining.length===1 && state==='1' && Date.parse(f.kickoff_time)>now;
+      const icons=scorer.icons??[];
+      const fantraxOut=nextMatch && icons.some(i=>String(i.typeId)==='30' && /\bout for (?:the )?next game\b/i.test(i.tooltip));
+      const lateTest=nextMatch && icons.some(i=>String(i.typeId)==='1' && /\b(?:late fitness test|game-time decision)\b/i.test(i.tooltip));
+
       const firstInRound=!remaining.some(other=>other.date && other.date<date &&
         dated.get(other.date+'/'+club)?.f.event===f.event);
       let reason=null;
       if (fantraxOut || (firstInRound && player?.status==='i' && chance===0)) reason='injured';
+      else if (lateTest && ['d','i'].includes(player?.status) && Number.isFinite(chance) && chance>=0 && chance<=50)
+        reason='fitnessTest';
       else if (played.has(teamId) && !appeared.has(teamId+'/'+player?.id)) {
         // Fantrax tracks season appearances by scorer ID even for players outside FPL.
         const noMinutes=Number.isInteger(player?.minutes)
