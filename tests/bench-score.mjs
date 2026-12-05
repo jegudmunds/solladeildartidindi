@@ -179,6 +179,44 @@ test('injury must apply to the fixture and only verified zero club minutes count
   }
 });
 
+test('a late fitness test projects bench points only with a matching injury flag for that fixture',async()=>{
+  const now=Date.parse('2026-12-05T21:00:00Z');
+  const date='2026-12-06', club='SUN';
+  const flag={typeId:'1',tooltip:'Thigh - Late fitness test (Game-time decision) - Expected return Dec 6'};
+  const profiles=[
+    ['Brian Brobbey',50,'d',[flag]],['Likely Starter',75,'d',[flag]],
+    ['Missing Odds',null,'d',[flag]],['Unflagged Player',25,'d',[]],
+    ['Available Player',25,'a',[flag]],['Doubtful Player',25,'d',[flag]],
+    ['News Only',50,'d',[{...flag,typeId:'9'}]]
+  ];
+  const elements=profiles.map(([name,chance,status],i)=>{
+    const [first_name,second_name]=name.split(' ');
+    return {id:i+1,team:1,opta_code:'p'+(i+1),first_name,second_name,status,
+      minutes:90,chance_of_playing_this_round:chance,chance_of_playing_next_round:75};
+  });
+  const candidates=profiles.map(([name,,,icons],i)=>({scorerId:String(i+1),teamShortName:club,name,icons}));
+  const fixture={id:140,code:140,kickoff_time:date+'T14:00:00Z',team_h:2,team_a:1,event:14};
+  const network=async url=>{
+    if(url.endsWith('bootstrap-static/'))return {teams:[{id:1,short_name:club,code:56}],elements,events:[{id:14,is_current:true}]};
+    if(url.endsWith('fixtures/'))return [fixture];
+    assert.fail('Unexpected request '+url);
+  };
+  const fixtures=new Map([[fixture.id,{state:'1',date}]]);
+  const schedule=new Map([[club,fixtures]]);
+  const {reasons}=await fetchMatchday(schedule,now,network,candidates);
+  assert.deepEqual([...reasons.entries()],[[date+'/SUN/1','fitnessTest'],[date+'/SUN/6','fitnessTest']]);
+
+  const striker={...p('1','F',0,null,'upcoming'),name:'Brian Brobbey',placeholderReason:reasons.get(date+'/SUN/1')};
+  const starters=[p('others','M',1,57),striker];
+  const bench=[p('Alysson','F',1,17),p('Igor Jesus','F',1,4),p('Midfielder','M',1,20)];
+  const team=total(starters,bench,57);
+  assert.equal(team.adjusted,74);
+  assert.deepEqual(team.changes.map(c=>[c.out.name,c.sub.name,c.provisional]),[['Brian Brobbey','Alysson',true]]);
+
+  fixtures.set('later',{state:'1',date:'2026-12-09'});
+  assert.equal((await fetchMatchday(schedule,now,network,candidates)).reasons.size,0);
+});
+
 test('year-to-date appearances use the GP column, distinguish missing stats, and validate the season',()=>{
   const selection={displayedPeriod:13,displayedSeasonOrProjection:{code:'SEASON_926_YEAR_TO_DATE',timeframeTypeCode:'YEAR_TO_DATE'}};
   const row=(id,games)=>({scorer:{scorerId:id},cells:[{content:'0'},{content:games}]});
