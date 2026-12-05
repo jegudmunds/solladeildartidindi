@@ -37,6 +37,7 @@ const shortName=name=>name.includes(' ')?name[0]+'. '+name.slice(name.indexOf(' 
 
 function availability(p) {
   if(p.placeholderReason==='injured')return 'Áætlað að hann leiki ekki vegna meiðsla.';
+  if(p.placeholderReason==='fitnessTest')return 'Þátttaka er óviss vegna meiðsla. Í stigaspánni er gert ráð fyrir að hann missi af leiknum.';
   if(p.placeholderReason==='noMinutes')return 'Hefur enn ekkert leikið með félaginu í deildinni í vetur.';
   if(p.games===0) {
     if(p.squadStatus==='out')return 'Utan leikmannahóps.';
