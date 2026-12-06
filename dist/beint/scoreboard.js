@@ -225,8 +225,9 @@ function draw(data) {
 window.addEventListener('hashchange',()=>{if(snapshot)draw(snapshot);});
 function remember(data){try{localStorage.setItem(CACHE,JSON.stringify(data));}catch{}}
 function valid(data){return Array.isArray(data?.matchups)&&data.matchups.length>0&&Number.isFinite(Date.parse(data.updatedAt))&&data.matchups.every(m=>[m.home,m.away].every(t=>Number.isFinite(t?.adjusted)&&Array.isArray(t.changes)));}
-async function loadJson(path){
-  const response=await fetch(path,{cache:'no-store',signal:AbortSignal.timeout(30000)});
+async function loadJson(path,force=false){
+  const headers=force?{'X-Solla-Refresh':'1'}:{};
+  const response=await fetch(path,{cache:'no-store',headers,signal:AbortSignal.timeout(30000)});
   if(!response.ok)throw Error('Samband náðist ekki');
   const data=await response.json();if(!valid(data))throw Error('Gögn vantar');return data;
 }
@@ -236,11 +237,14 @@ function show(data,stale){
   const note=get('notice');note.hidden=!stale;
   if(stale)note.textContent='Ekki tókst að sækja nýjustu stöðu. Hér sést síðasta staða sem tókst að sækja. Reynt verður aftur eftir 30 sekúndur.';
 }
-async function refresh(){
+async function refresh(force=false){
   if(loading)return;
-  loading=true;get('refresh').disabled=true;
+  loading=true;
+  const button=get('refresh');
+  button.disabled=true;
+  button.textContent='Sæki stöðuna…';
   try{
-    const data=await loadJson('/api/stadan');
+    const data=await loadJson('/api/stadan',force);
     const stale=data.stale||Date.now()-Date.parse(data.updatedAt)>90000;
     if(snapshot && Date.parse(data.updatedAt)<Date.parse(snapshot.updatedAt)){show(snapshot,true);}
     else {show(data,stale);remember(data);}
@@ -252,9 +256,9 @@ async function refresh(){
     }
     if(snapshot)show(snapshot,true);
     else get('status').textContent='Ekki tókst að sækja stöðuna. Reynt verður aftur eftir 30 sekúndur.';
-  }finally{loading=false;get('refresh').disabled=false;}
+  }finally{loading=false;button.disabled=false;button.textContent='Uppfæra núna';}
 }
-get('refresh').addEventListener('click',refresh);
+get('refresh').addEventListener('click',()=>refresh(true));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
 setInterval(()=>{if(!document.hidden)refresh();},30000);
 async function initial(){
