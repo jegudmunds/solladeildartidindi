@@ -1,21 +1,45 @@
-import {fetchScores,fetchLineups} from './scoreboard.mjs';
+import {fetchScores,fetchLineups,fetchStandings} from './scoreboard.mjs';
 
-let last;
-async function scoreboard() {
+import {leagueStandings} from './standings.mjs';
+
+// Worker I/O belongs to the request that starts it. Only completed data can
+// be reused by later visitors, even if an earlier refresh was interrupted.
+let last, lastTable, previewLineups;
+const json=(value,status=200)=>Response.json(value,{status,headers:{'Cache-Control':'no-store'}});
+
+async function currentScores(force=false) {
+  const now=Date.now();
+  if (!force && last && now-Date.parse(last.updatedAt)<25000) return last;
+  const board=await fetchScores(now);
+  if (!last || board.updatedAt>=last.updatedAt) last=board;
+  return last;
+}
+
+async function standingsResponse() {
   try {
-    if (!last || Date.now()-Date.parse(last.updatedAt)>=25000) last=await fetchScores();
-    return Response.json(last,{headers:{'Cache-Control':'public, max-age=25'}});
+    const now=Date.now();
+    if (!lastTable || now-Date.parse(lastTable.checkedAt)>=25000) {
+      const [records,board]=await Promise.all([fetchStandings(),currentScores().catch(()=>null)]);
+      const table=leagueStandings(records,board,new Date(now).toISOString());
+      if (!lastTable || table.checkedAt>=lastTable.checkedAt) lastTable=table;
+    }
+    return json(lastTable);
+  } catch (error) {
+    console.warn('Standings refresh:',error.message);
+    return lastTable ? json({...lastTable,stale:true}) : json({error:'Deildarstaðan er ekki tiltæk.'},503);
+  }
+}
+async function scoreboard(force) {
+  try {
+    return json(await currentScores(force));
   } catch(error) {
     console.warn('Fantrax scoreboard refresh:',error.message);
-    return last ? Response.json({...last,stale:true},{headers:{'Cache-Control':'no-store'}}) :
-      Response.json({error:'Upplýsingar frá Fantrax eru ekki tiltækar.'},{status:503,headers:{'Cache-Control':'no-store'}});
+    return last ? json({...last,stale:true}) : json({error:'Upplýsingar frá Fantrax eru ekki tiltækar.'},503);
   }
 }
 
 const lineupKey='fantrax/8qomzc1pmr4opt2u/current-lineups.json';
-let pendingLineups,previewLineups;
 async function lineupResponse(url,bucket) {
-  const json=(value,status=200)=>Response.json(value,{status,headers:{'Cache-Control':'no-store'}});
   let saved;
   try {
     const stored=bucket?await bucket.get(lineupKey):null;
@@ -24,21 +48,20 @@ async function lineupResponse(url,bucket) {
       return bucket && stored?json(saved):json({error:'Engin uppstilling hefur verið vistuð.'},404);
     const ttl=url.searchParams.get('refresh')==='1'?10000:300000;
     if(saved && Date.now()-Date.parse(saved.updatedAt)<ttl)return json(saved);
-    if(!pendingLineups) {
-      pendingLineups=(async()=>{
-        const next=await fetchLineups();
-        if(bucket) {
-          // Do not overwrite a newer fetch if two Worker instances refresh at once.
-          const result=await bucket.put(lineupKey,JSON.stringify(next),{
-            onlyIf:stored?{etagMatches:stored.etag}:{etagDoesNotMatch:'*'},
-            httpMetadata:{contentType:'application/json'}
-          });
-          if(!result)return (await bucket.get(lineupKey)).json();
-        } else previewLineups=next;
-        return next;
-      })().finally(()=>{pendingLineups=null;});
+    const next=await fetchLineups();
+    if(bucket) {
+      const result=await bucket.put(lineupKey,JSON.stringify(next),{
+        onlyIf:stored?{etagMatches:stored.etag}:{etagDoesNotMatch:'*'},
+        httpMetadata:{contentType:'application/json'}
+      });
+      if(!result) {
+        const winner=await bucket.get(lineupKey);
+        if(winner)return json(await winner.json());
+      }
+      return json(next);
     }
-    return json(await pendingLineups);
+    if(!previewLineups || next.updatedAt>=previewLineups.updatedAt)previewLineups=next;
+    return json(previewLineups);
   } catch(error) {
     console.warn('Lineup refresh:',error.message);
     return saved?json({...saved,stale:true}):json({error:'Ekki tókst að sækja uppstillingar.'},503);
@@ -49,7 +72,8 @@ export default {async fetch(request,env,ctx) {
   const url=new URL(request.url);
   if (!['GET','HEAD'].includes(request.method)) return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
   if (url.pathname==='/api/uppstillingar') return lineupResponse(url,env.BUCKET);
-  if (url.pathname==='/api/stadan') return scoreboard();
+  if (url.pathname==='/api/deildarstada') return standingsResponse();
+  if (url.pathname==='/api/stadan') return scoreboard(request.headers.get('X-Solla-Refresh')==='1');
   let path;
   try {path=decodeURIComponent(url.pathname);} catch {return new Response(null,{status:400});}
   if (path.endsWith('/')) path+='index.html';

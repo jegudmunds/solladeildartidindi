@@ -20,7 +20,9 @@ def build_worker():
             mime += '; charset=utf-8'
         assets['/'+relative.as_posix()] = [mime, '"'+sha256(data).hexdigest()[:24]+'"', b64encode(data).decode('ascii')]
     code = (root/'server'/'matchday.mjs').read_text() + '\n' + (root/'server'/'scoreboard.mjs').read_text().replace("import {fetchMatchday} from './matchday.mjs';", '')
-    entry = (root/'server'/'worker.mjs').read_text().replace("import {fetchScores,fetchLineups} from './scoreboard.mjs';", '')
+    entry = (root/'server'/'worker.mjs').read_text().replace("import {fetchScores,fetchLineups,fetchStandings} from './scoreboard.mjs';", '')
+    code += '\n' + (root/'server'/'standings.mjs').read_text()
+    entry = entry.replace("import {leagueStandings} from './standings.mjs';", '')
     output.mkdir(exist_ok=True)
     (output/'index.js').write_text('const assets='+json.dumps(assets,separators=(',',':'))+';\n'+code+entry)
     manifests = dist/'.openai'

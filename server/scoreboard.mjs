@@ -140,6 +140,10 @@ const network = async (url, options={}) => {
   return response.json();
 };
 
+export function fetchStandings() {
+  return network(ORIGIN+'/fxea/general/getStandings?leagueId='+LEAGUE);
+}
+
 async function rpc(msgs) {
   const result=await network(ORIGIN+'/fxpa/req?leagueId='+LEAGUE,
     {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({msgs})});
@@ -248,5 +252,5 @@ export async function fetchScores(now=Date.now()) {
   const candidates=Object.values(data.scorerMap.ACTIVE).flatMap(team=>Object.values(team).flat())
     .map(row=>row.scorer).filter(scorer=>games.get(scorer.scorerId)===0);
   const {sheets,reasons}=await fetchMatchday(schedule,now,network,candidates,seasonGames);
-  return readScores(data,period,new Date().toISOString(),rosters,days,sheets,schedule,reasons,games);
+  return readScores(data,period,new Date(now).toISOString(),rosters,days,sheets,schedule,reasons,games);
 }
